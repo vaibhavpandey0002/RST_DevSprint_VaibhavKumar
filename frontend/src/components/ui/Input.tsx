@@ -22,10 +22,10 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
         ref={ref}
         id={inputId}
         aria-invalid={Boolean(error)}
-        className={`w-full rounded-xl border bg-white dark:bg-slate-900 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 ${
+        className={`w-full rounded-xl border bg-white dark:bg-[#0B1020]/70 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 ${
           error
             ? 'border-rose-500 focus:ring-rose-500/30'
-            : 'border-slate-300 dark:border-slate-700 focus:border-indigo-500 focus:ring-indigo-500/30'
+            : 'border-slate-300 dark:border-slate-700/80 focus:border-indigo-500 focus:ring-indigo-500/30'
         } disabled:opacity-60 disabled:cursor-not-allowed ${className}`}
         {...props}
       />

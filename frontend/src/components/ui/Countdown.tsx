@@ -43,14 +43,14 @@ export function Countdown({
 
   const tone =
     remainingMs <= criticalUnderMs
-      ? 'bg-rose-50 text-rose-700 border-rose-300 dark:bg-rose-950/70 dark:text-rose-300 dark:border-rose-800 animate-pulse'
+      ? 'bg-rose-500/15 text-rose-700 border-rose-500/40 dark:text-rose-300 animate-pulse'
       : remainingMs <= warnUnderMs
-        ? 'bg-amber-50 text-amber-800 border-amber-300 dark:bg-amber-950/70 dark:text-amber-300 dark:border-amber-800'
-        : 'bg-slate-100 text-slate-800 border-slate-200 dark:bg-slate-800 dark:text-slate-100 dark:border-slate-700';
+        ? 'bg-amber-500/15 text-amber-800 border-amber-500/40 dark:text-amber-300'
+        : 'bg-indigo-500/10 text-indigo-700 border-indigo-500/25 dark:bg-indigo-500/15 dark:text-indigo-200';
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 font-mono text-sm font-semibold ${tone} ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-xs font-semibold tabular-nums ${tone} ${className}`}
     >
       {showIcon && <Clock className="w-4 h-4 shrink-0" aria-hidden="true" />}
       <span>{formatCountdownMs(remainingMs)}</span>

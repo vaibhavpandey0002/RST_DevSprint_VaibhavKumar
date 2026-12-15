@@ -1,5 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import { useAuth } from './store/AuthContext';
+import { useTheme } from './store/ThemeContext';
 import { ProtectedRoute } from './routes/ProtectedRoute';
 import { AppLayout } from './layouts/AppLayout';
 import { LoginPage } from './pages/LoginPage';
@@ -26,7 +28,9 @@ function HomeRedirect() {
 }
 
 export default function App() {
+  const { reduceMotion } = useTheme();
   return (
+    <MotionConfig reducedMotion={reduceMotion ? 'always' : 'user'}>
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<HomeRedirect />} />
@@ -147,5 +151,6 @@ export default function App() {
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
+    </MotionConfig>
   );
 }

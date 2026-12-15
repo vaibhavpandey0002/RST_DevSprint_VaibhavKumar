@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
 export type ThemeMode = 'light' | 'dark' | 'system';
+export type DensityMode = 'comfortable' | 'compact';
 
 interface ThemeContextValue {
   theme: ThemeMode;
@@ -10,27 +11,39 @@ interface ThemeContextValue {
   sidebarCollapsed: boolean;
   setSidebarCollapsed: (collapsed: boolean) => void;
   toggleSidebar: () => void;
+  density: DensityMode;
+  setDensity: (density: DensityMode) => void;
+  reduceMotion: boolean;
+  setReduceMotion: (reduce: boolean) => void;
 }
 
 const THEME_KEY = 'examsphere_theme';
 const SIDEBAR_KEY = 'examsphere_sidebar_collapsed';
+const DENSITY_KEY = 'examsphere_density';
+const MOTION_KEY = 'examsphere_reduce_motion';
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
 function getSystemTheme(): 'light' | 'dark' {
-  if (typeof window === 'undefined') return 'light';
+  if (typeof window === 'undefined') return 'dark';
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<ThemeMode>(() => {
     const stored = localStorage.getItem(THEME_KEY);
-    return stored === 'light' || stored === 'dark' || stored === 'system' ? stored : 'system';
+    return stored === 'light' || stored === 'dark' || stored === 'system' ? stored : 'dark';
   });
 
   const [systemTheme, setSystemTheme] = useState<'light' | 'dark'>(getSystemTheme);
   const [sidebarCollapsed, setSidebarCollapsedState] = useState<boolean>(() => {
     return localStorage.getItem(SIDEBAR_KEY) === 'true';
+  });
+  const [density, setDensityState] = useState<DensityMode>(() => {
+    return localStorage.getItem(DENSITY_KEY) === 'compact' ? 'compact' : 'comfortable';
+  });
+  const [reduceMotion, setReduceMotionState] = useState<boolean>(() => {
+    return localStorage.getItem(MOTION_KEY) === 'true';
   });
 
   useEffect(() => {
@@ -44,12 +57,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const root = document.documentElement;
-    if (resolvedTheme === 'dark') {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-  }, [resolvedTheme]);
+    root.classList.toggle('dark', resolvedTheme === 'dark');
+    root.classList.toggle('density-compact', density === 'compact');
+    root.classList.toggle('reduce-motion', reduceMotion);
+  }, [resolvedTheme, density, reduceMotion]);
 
   const setTheme = (mode: ThemeMode) => {
     setThemeState(mode);
@@ -67,6 +78,16 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   const toggleSidebar = () => setSidebarCollapsed(!sidebarCollapsed);
 
+  const setDensity = (mode: DensityMode) => {
+    setDensityState(mode);
+    localStorage.setItem(DENSITY_KEY, mode);
+  };
+
+  const setReduceMotion = (reduce: boolean) => {
+    setReduceMotionState(reduce);
+    localStorage.setItem(MOTION_KEY, String(reduce));
+  };
+
   return (
     <ThemeContext.Provider
       value={{
@@ -77,6 +98,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         sidebarCollapsed,
         setSidebarCollapsed,
         toggleSidebar,
+        density,
+        setDensity,
+        reduceMotion,
+        setReduceMotion,
       }}
     >
       {children}

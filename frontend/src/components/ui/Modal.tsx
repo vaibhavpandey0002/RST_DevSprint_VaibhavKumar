@@ -48,7 +48,7 @@ export function Modal({ open, onClose, title, description, size = 'md', children
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
             transition={{ duration: 0.18 }}
-            className={`relative z-10 w-full ${sizeClasses[size]} rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden`}
+            className={`relative z-10 w-full ${sizeClasses[size]} rounded-2xl surface-glass border border-slate-200/80 dark:border-slate-700/70 shadow-2xl overflow-hidden`}
           >
             <div className="flex items-start justify-between gap-4 border-b border-slate-200 dark:border-slate-800 px-6 py-4">
               <div>
