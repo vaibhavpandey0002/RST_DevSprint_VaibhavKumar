@@ -246,6 +246,7 @@ export interface AttemptSubmissionDto {
   finalizedReason?: FinalizedReason | null;
   submittedAtUtc?: string | null;
   isResultPublished: boolean;
+  result?: ExamResultDto | null;
 }
 
 export interface ExamResultDto {

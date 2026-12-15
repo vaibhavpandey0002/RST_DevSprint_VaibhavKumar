@@ -1,4 +1,5 @@
 using ExamSphere.Api.DTOs.Questions;
+using ExamSphere.Api.DTOs.Results;
 using ExamSphere.Api.Models.Enums;
 
 namespace ExamSphere.Api.DTOs.Attempts;
@@ -50,4 +51,5 @@ public class AttemptSubmissionDto
     public FinalizedReason? FinalizedReason { get; set; }
     public DateTime? SubmittedAtUtc { get; set; }
     public bool IsResultPublished { get; set; }
+    public ExamResultDto? Result { get; set; }
 }

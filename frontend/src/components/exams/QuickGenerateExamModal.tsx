@@ -41,6 +41,7 @@ export function QuickGenerateExamModal({ open, onClose }: QuickGenerateExamModal
   const [assignToAllStudents, setAssignToAllStudents] = useState(true);
   const [selectedStudentIds, setSelectedStudentIds] = useState<string[]>([]);
   const [publish, setPublish] = useState(true);
+  const [isResultPublished, setIsResultPublished] = useState(true);
 
   const subjectsQ = useQuery({
     queryKey: ['subjects-active'],
@@ -80,6 +81,7 @@ export function QuickGenerateExamModal({ open, onClose }: QuickGenerateExamModal
     setAssignToAllStudents(true);
     setSelectedStudentIds([]);
     setPublish(true);
+    setIsResultPublished(true);
   }, [open]);
 
   useEffect(() => {
@@ -139,6 +141,7 @@ export function QuickGenerateExamModal({ open, onClose }: QuickGenerateExamModal
         assignToAllStudents,
         studentIds: assignToAllStudents ? [] : selectedStudentIds,
         publish,
+        isResultPublished,
       }),
     onSuccess: (created) => {
       toast.success('Exam generated from question bank');
@@ -352,6 +355,15 @@ export function QuickGenerateExamModal({ open, onClose }: QuickGenerateExamModal
               className="rounded border-slate-300 text-indigo-600"
             />
             <span>Publish immediately</span>
+          </label>
+          <label className="flex items-center gap-2 text-sm">
+            <input
+              type="checkbox"
+              checked={isResultPublished}
+              onChange={(e) => setIsResultPublished(e.target.checked)}
+              className="rounded border-slate-300 text-indigo-600"
+            />
+            <span>Show results on submit</span>
           </label>
         </div>
 

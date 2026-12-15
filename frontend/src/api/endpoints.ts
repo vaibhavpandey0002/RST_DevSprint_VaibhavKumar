@@ -116,6 +116,7 @@ export interface UpsertExamPayload {
   enforceProctoring: boolean;
   maxViolations: number;
   requireFullscreen: boolean;
+  isResultPublished?: boolean;
 }
 
 export interface GenerateExamPayload {
@@ -139,6 +140,7 @@ export interface GenerateExamPayload {
   assignToAllStudents: boolean;
   studentIds: string[];
   publish: boolean;
+  isResultPublished?: boolean;
 }
 
 export const examsApi = {

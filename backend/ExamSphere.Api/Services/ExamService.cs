@@ -171,7 +171,7 @@ public class ExamService : IExamService
             MaxViolations = request.MaxViolations,
             RequireFullscreen = request.RequireFullscreen,
             IsPublished = false,
-            IsResultPublished = false,
+            IsResultPublished = request.IsResultPublished,
             CreatedAtUtc = now,
             UpdatedAtUtc = now
         };
@@ -226,7 +226,7 @@ public class ExamService : IExamService
             MaxViolations = source.MaxViolations,
             RequireFullscreen = source.RequireFullscreen,
             IsPublished = false,
-            IsResultPublished = false,
+            IsResultPublished = source.IsResultPublished,
             CreatedAtUtc = now,
             UpdatedAtUtc = now
         };
@@ -354,7 +354,7 @@ public class ExamService : IExamService
             MaxViolations = request.MaxViolations,
             RequireFullscreen = request.RequireFullscreen,
             IsPublished = request.Publish,
-            IsResultPublished = false,
+            IsResultPublished = request.IsResultPublished,
             CreatedAtUtc = now,
             UpdatedAtUtc = now
         };
@@ -475,6 +475,7 @@ public class ExamService : IExamService
         exam.EnforceProctoring = request.EnforceProctoring;
         exam.MaxViolations = request.MaxViolations;
         exam.RequireFullscreen = request.RequireFullscreen;
+        exam.IsResultPublished = request.IsResultPublished;
         exam.UpdatedAtUtc = _timeProvider.GetUtcNow().UtcDateTime;
 
         await _db.SaveChangesAsync(ct);

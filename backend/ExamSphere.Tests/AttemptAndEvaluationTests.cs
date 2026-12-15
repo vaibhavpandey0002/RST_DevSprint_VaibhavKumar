@@ -381,4 +381,36 @@ public class AttemptAndEvaluationTests
         var (cappedAttempt, _) = await service.StartOrResumeAsync(exam2.Id, student2.Id);
         Assert.Equal(cappedEnd, cappedAttempt.DeadlineUtc);
     }
+
+    [Fact]
+    public async Task SubmitAsync_ReturnsImmediateEvaluatedResult_WhenResultPublished()
+    {
+        using var testDb = new SqliteTestDb();
+        var start = new DateTime(2026, 12, 15, 10, 0, 0, DateTimeKind.Utc);
+        var end = new DateTime(2026, 12, 15, 12, 0, 0, DateTimeKind.Utc);
+        var (_, student, exam, questions) = await SeedExamScenarioAsync(testDb, start, end);
+
+        var clock = new FakeTimeProvider(start.AddMinutes(5));
+        await using var db = testDb.CreateContext();
+        var service = new AttemptService(db, clock, NullLogger<AttemptService>.Instance);
+
+        var (attempt, _) = await service.StartOrResumeAsync(exam.Id, student.Id);
+        // Answer 2 of 3 questions correctly (4 marks out of 6)
+        for (int i = 0; i < 2; i++)
+        {
+            var correctOpt = questions[i].Options.First(o => o.IsCorrect);
+            await service.SaveAnswerAsync(attempt.AttemptId, questions[i].Id, new SaveAnswerRequest { SelectedOptionId = correctOpt.Id }, student.Id);
+        }
+
+        var submission = await service.SubmitAsync(attempt.AttemptId, student.Id);
+
+        Assert.True(submission.IsResultPublished);
+        Assert.NotNull(submission.Result);
+        Assert.Equal(4m, submission.Result!.MarksObtained);
+        Assert.Equal(6m, submission.Result.TotalMarks);
+        Assert.Equal(2, submission.Result.CorrectCount);
+        Assert.Equal(0, submission.Result.WrongCount);
+        Assert.Equal(1, submission.Result.UnansweredCount);
+        Assert.True(submission.Result.IsPassed);
+    }
 }

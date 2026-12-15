@@ -262,7 +262,7 @@ public static class AssessmentSeeder
             MaxViolations = maxViolations,
             RequireFullscreen = requireFullscreen,
             IsPublished = true,
-            IsResultPublished = false,
+            IsResultPublished = true,
             CreatedAtUtc = now,
             UpdatedAtUtc = now
         };

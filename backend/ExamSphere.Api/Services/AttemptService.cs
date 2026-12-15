@@ -1,6 +1,7 @@
 using ExamSphere.Api.Data;
 using ExamSphere.Api.DTOs.Attempts;
 using ExamSphere.Api.DTOs.Questions;
+using ExamSphere.Api.DTOs.Results;
 using ExamSphere.Api.Middleware;
 using ExamSphere.Api.Models.Entities;
 using ExamSphere.Api.Models.Enums;
@@ -243,8 +244,43 @@ public class AttemptService : IAttemptService
 
         var finalized = await _db.ExamAttempts
             .AsNoTracking()
-            .Include(a => a.Examination)
+            .Include(a => a.Examination).ThenInclude(e => e.Subject)
+            .Include(a => a.Student)
+            .Include(a => a.ExamResult)
             .FirstAsync(a => a.Id == attemptId, ct);
+
+        ExamResultDto? resultDto = null;
+        if (finalized.Examination.IsResultPublished && finalized.ExamResult is not null)
+        {
+            var r = finalized.ExamResult;
+            resultDto = new ExamResultDto
+            {
+                Id = r.Id,
+                AttemptId = r.AttemptId,
+                ExamId = r.ExamId,
+                ExamTitle = finalized.Examination.Title,
+                SubjectName = finalized.Examination.Subject.Name,
+                StudentId = r.StudentId,
+                StudentName = finalized.Student.FullName,
+                StudentEmail = finalized.Student.Email,
+                TotalMarks = r.TotalMarks,
+                PassingMarks = finalized.Examination.PassingMarks,
+                MarksObtained = r.MarksObtained,
+                Percentage = r.Percentage,
+                IsPassed = r.IsPassed,
+                CorrectCount = r.CorrectCount,
+                WrongCount = r.WrongCount,
+                UnansweredCount = r.UnansweredCount,
+                IsTerminated = r.IsTerminated,
+                TerminationReason = finalized.TerminationReason,
+                AttemptStatus = finalized.Status,
+                FinalizedReason = finalized.FinalizedReason,
+                ViolationCount = finalized.ViolationCount,
+                StartedAtUtc = finalized.StartedAtUtc,
+                SubmittedAtUtc = finalized.SubmittedAtUtc,
+                EvaluatedAtUtc = r.EvaluatedAtUtc
+            };
+        }
 
         return new AttemptSubmissionDto
         {
@@ -253,7 +289,8 @@ public class AttemptService : IAttemptService
             Status = finalized.Status,
             FinalizedReason = finalized.FinalizedReason,
             SubmittedAtUtc = finalized.SubmittedAtUtc,
-            IsResultPublished = finalized.Examination.IsResultPublished
+            IsResultPublished = finalized.Examination.IsResultPublished,
+            Result = resultDto
         };
     }
 

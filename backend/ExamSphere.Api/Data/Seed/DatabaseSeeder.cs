@@ -188,7 +188,7 @@ public static class DatabaseSeeder
             "Data Structures Assessment",
             "Live assessment covering trees, graphs, sorting, and complexity analysis.",
             subjectDsa.Id, examiner1.Id, now.AddHours(-1), now.AddHours(4),
-            TimingMode.FixedWindow, null, 6m, 0m, 0m, true, 2, true, true, false, now,
+            TimingMode.FixedWindow, null, 6m, 0m, 0m, true, 2, true, true, true, now,
             dsaQs.Take(6).ToList(),
             students.Take(6).ToList());
 
@@ -198,7 +198,7 @@ public static class DatabaseSeeder
             "Database Systems Final",
             "Per-student timed assessment on PostgreSQL indexing and concurrency.",
             subjectDb.Id, examiner1.Id, now.AddDays(1), now.AddDays(1).AddHours(3),
-            TimingMode.PerStudentDuration, 60, 2m, 0m, 0m, true, 2, true, true, false, now,
+            TimingMode.PerStudentDuration, 60, 2m, 0m, 0m, true, 2, true, true, true, now,
             examiner1DbQs,
             students.ToList());
 
@@ -208,7 +208,7 @@ public static class DatabaseSeeder
             "Live Auto-Finalize Demo Exam",
             "Short fixed-window exam ending ~10 minutes after startup to demonstrate server-side auto-submission.",
             subjectCSharp.Id, examiner1.Id, now.AddMinutes(-5), now.AddMinutes(10),
-            TimingMode.FixedWindow, null, 4m, 0m, 0m, false, 3, false, true, false, now,
+            TimingMode.FixedWindow, null, 4m, 0m, 0m, false, 3, false, true, true, now,
             csharpQs.Skip(6).Take(4).ToList(),
             students.Take(4).ToList());
 
@@ -218,7 +218,7 @@ public static class DatabaseSeeder
             "Strict Proctoring Certification",
             "Zero-tolerance exam: any single tab switch, blur, fullscreen exit, or copy/paste terminates immediately.",
             subjectDsa.Id, examiner1.Id, now.AddMinutes(-30), now.AddHours(4),
-            TimingMode.FixedWindow, null, 6m, 0m, 0m, true, 1, true, true, false, now,
+            TimingMode.FixedWindow, null, 6m, 0m, 0m, true, 1, true, true, true, now,
             dsaQs.Skip(6).Take(5).ToList(),
             students.Take(4).ToList());
 
@@ -228,7 +228,7 @@ public static class DatabaseSeeder
             "Lenient Warning Flow Quiz",
             "Proctored exam allowing up to 3 violations with warnings before termination.",
             subjectCSharp.Id, examiner1.Id, now.AddMinutes(-30), now.AddHours(4),
-            TimingMode.PerStudentDuration, 45, 4m, 0m, 0m, true, 3, true, true, false, now,
+            TimingMode.PerStudentDuration, 45, 4m, 0m, 0m, true, 3, true, true, true, now,
             csharpQs.Take(5).ToList(),
             students.Take(4).ToList());
 
@@ -238,7 +238,7 @@ public static class DatabaseSeeder
             "PostgreSQL Architecture Quiz",
             "Owned exclusively by Examiner 2 for ownership isolation verification.",
             subjectDb.Id, examiner2.Id, now.AddMinutes(-30), now.AddHours(4),
-            TimingMode.FixedWindow, null, 6m, 0m, 0m, true, 2, true, true, false, now,
+            TimingMode.FixedWindow, null, 6m, 0m, 0m, true, 2, true, true, true, now,
             dbQs.Take(5).ToList(),
             students.Skip(6).Take(2).ToList());
 

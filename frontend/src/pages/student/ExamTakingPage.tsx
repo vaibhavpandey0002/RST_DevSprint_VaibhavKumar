@@ -214,9 +214,13 @@ export function ExamTakingPage() {
       if (document.fullscreenElement) {
         document.exitFullscreen().catch(() => undefined);
       }
-      toast.success('Examination submitted!');
+      toast.success('Examination submitted! Showing your result.');
       queryClient.invalidateQueries({ queryKey: ['student-exams'] });
       queryClient.invalidateQueries({ queryKey: ['my-results'] });
+      queryClient.invalidateQueries({ queryKey: ['my-result-detail', attemptId] });
+      queryClient.invalidateQueries({ queryKey: ['student-dashboard'] });
+      queryClient.invalidateQueries({ queryKey: ['student-analytics'] });
+      queryClient.invalidateQueries({ queryKey: ['student-subjects'] });
       navigate(`/student/results/${attemptId}`, { replace: true });
     } catch (err) {
       toast.error(getApiErrorMessage(err, 'Submission failed.'));
@@ -239,6 +243,9 @@ export function ExamTakingPage() {
     }
     setAutoSubmitted(true);
     queryClient.invalidateQueries({ queryKey: ['student-exams'] });
+    queryClient.invalidateQueries({ queryKey: ['my-results'] });
+    queryClient.invalidateQueries({ queryKey: ['student-dashboard'] });
+    queryClient.invalidateQueries({ queryKey: ['student-analytics'] });
   }, [attemptId, queryClient]);
 
   const enterFullscreen = async () => {
@@ -301,7 +308,7 @@ export function ExamTakingPage() {
               My Exams
             </Button>
             <Button onClick={() => navigate(`/student/results/${attemptId}`, { replace: true })}>
-              View Result Status
+              View My Result
             </Button>
           </div>
         </div>

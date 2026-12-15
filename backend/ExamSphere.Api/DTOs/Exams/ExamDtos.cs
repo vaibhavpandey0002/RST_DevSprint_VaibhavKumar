@@ -98,6 +98,7 @@ public class CreateExamRequest
     public bool EnforceProctoring { get; set; } = true;
     public int MaxViolations { get; set; } = 1;
     public bool RequireFullscreen { get; set; } = true;
+    public bool IsResultPublished { get; set; } = true;
 }
 
 public class UpdateExamRequest : CreateExamRequest
@@ -195,4 +196,5 @@ public class GenerateExamRequest
     public bool AssignToAllStudents { get; set; } = true;
     public List<Guid> StudentIds { get; set; } = new();
     public bool Publish { get; set; } = true;
+    public bool IsResultPublished { get; set; } = true;
 }

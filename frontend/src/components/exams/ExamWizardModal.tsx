@@ -45,6 +45,7 @@ export function ExamWizardModal({ open, onClose, existingExam, onSaved }: ExamWi
   const [enforceProctoring, setEnforceProctoring] = useState(true);
   const [maxViolations, setMaxViolations] = useState(1);
   const [requireFullscreen, setRequireFullscreen] = useState(true);
+  const [isResultPublished, setIsResultPublished] = useState(true);
 
   // Step 3
   const [questionSearch, setQuestionSearch] = useState('');
@@ -84,6 +85,7 @@ export function ExamWizardModal({ open, onClose, existingExam, onSaved }: ExamWi
       setEnforceProctoring(existingExam.enforceProctoring);
       setMaxViolations(existingExam.maxViolations);
       setRequireFullscreen(existingExam.requireFullscreen);
+      setIsResultPublished(existingExam.isResultPublished);
       setSelectedQuestionIds(existingExam.questions.map((q) => q.questionId));
       setPassingMarks(existingExam.passingMarks);
       setSelectedStudentIds(existingExam.participants.map((p) => p.studentId));
@@ -104,6 +106,7 @@ export function ExamWizardModal({ open, onClose, existingExam, onSaved }: ExamWi
       setEnforceProctoring(true);
       setMaxViolations(1);
       setRequireFullscreen(true);
+      setIsResultPublished(true);
       setSelectedQuestionIds([]);
       setPassingMarks(0);
       setSelectedStudentIds([]);
@@ -203,6 +206,7 @@ export function ExamWizardModal({ open, onClose, existingExam, onSaved }: ExamWi
         enforceProctoring,
         maxViolations: Number(maxViolations),
         requireFullscreen,
+        isResultPublished,
       };
 
       let saved: ExamDetailDto;
@@ -421,6 +425,15 @@ export function ExamWizardModal({ open, onClose, existingExam, onSaved }: ExamWi
                 <span>Require fullscreen during attempt</span>
               </label>
             </div>
+            <label className="flex items-center gap-2.5 text-sm">
+              <input
+                type="checkbox"
+                checked={isResultPublished}
+                onChange={(e) => setIsResultPublished(e.target.checked)}
+                className="rounded border-slate-300 text-indigo-600"
+              />
+              <span>Publish results immediately upon submission (students see score right away)</span>
+            </label>
           </div>
         </div>
       )}

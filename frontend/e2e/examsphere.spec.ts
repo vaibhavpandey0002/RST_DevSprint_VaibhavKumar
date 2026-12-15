@@ -212,13 +212,11 @@ test.describe('ExamSphere E2E Flows', () => {
     await page.getByRole('button', { name: 'Submit Exam' }).click();
     await page.getByRole('button', { name: 'Confirm Submit' }).click();
     await expect(page).toHaveURL(/\/student\/results\//);
-    await expect(page.getByText('Results Not Published Yet')).toBeVisible();
+    await expect(page.getByText('Marks')).toBeVisible();
+    await expect(page.getByText('Correct')).toBeVisible();
+    await expect(page.getByText('Results Not Published Yet')).toHaveCount(0);
 
-    // Publish results & verify Performance Analytics reflects the submitted attempt
-    const pubRes = await request.patch(`${API_BASE}/exams/${normalExamId}/publish-results`, {
-      headers: { Authorization: `Bearer ${examinerAuthToken}` },
-    });
-    expect(pubRes.ok()).toBeTruthy();
+    // Verify Performance Analytics reflects the submitted attempt immediately
 
     await page.goto('/student/performance');
     await expect(page.getByText('Score Trend Over Time (%)')).toBeVisible();
