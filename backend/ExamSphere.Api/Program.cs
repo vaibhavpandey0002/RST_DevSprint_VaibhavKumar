@@ -223,6 +223,8 @@ if (app.Environment.IsDevelopment())
             await DatabaseSeeder.SeedAsync(db, timeProvider);
             var questionsDir = QuestionBankSeeder.ResolveQuestionsDirectory(app.Environment.ContentRootPath);
             await QuestionBankSeeder.SeedFromDirectoryAsync(db, timeProvider, questionsDir);
+            var windowDays = app.Configuration.GetValue("Seed:WindowDays", 14);
+            await AssessmentSeeder.SeedAsync(db, timeProvider, windowDays);
         }
     }
 }
