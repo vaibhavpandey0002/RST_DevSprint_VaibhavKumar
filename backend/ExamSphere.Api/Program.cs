@@ -2,6 +2,7 @@ using System.Security.Claims;
 using System.Text;
 using System.Text.Json.Serialization;
 using System.Threading.RateLimiting;
+using ExamSphere.Api.BackgroundServices;
 using ExamSphere.Api.Data;
 using ExamSphere.Api.Data.Seed;
 using ExamSphere.Api.Middleware;
@@ -39,6 +40,9 @@ builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<ISubjectService, SubjectService>();
 builder.Services.AddScoped<IQuestionService, QuestionService>();
 builder.Services.AddScoped<IExamService, ExamService>();
+builder.Services.AddScoped<IAttemptService, AttemptService>();
+builder.Services.AddScoped<IResultService, ResultService>();
+builder.Services.AddHostedService<ExamFinalizationWorker>();
 
 var jwtSecret = builder.Configuration["Jwt:SecretKey"]
     ?? throw new InvalidOperationException("Jwt:SecretKey is not configured.");
