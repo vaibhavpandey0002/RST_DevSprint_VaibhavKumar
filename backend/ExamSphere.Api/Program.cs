@@ -42,6 +42,8 @@ builder.Services.AddScoped<IQuestionService, QuestionService>();
 builder.Services.AddScoped<IExamService, ExamService>();
 builder.Services.AddScoped<IAttemptService, AttemptService>();
 builder.Services.AddScoped<IResultService, ResultService>();
+builder.Services.AddScoped<IProctoringService, ProctoringService>();
+builder.Services.AddScoped<IDashboardService, DashboardService>();
 builder.Services.AddHostedService<ExamFinalizationWorker>();
 
 var jwtSecret = builder.Configuration["Jwt:SecretKey"]

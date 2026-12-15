@@ -21,6 +21,20 @@ public sealed class FakeTimeProvider : TimeProvider
     public void Advance(TimeSpan delta) => _utcNow = _utcNow.Add(delta);
 }
 
+public sealed class SqliteAppDbContext : AppDbContext
+{
+    public SqliteAppDbContext(DbContextOptions<AppDbContext> options) : base(options)
+    {
+    }
+
+    protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
+    {
+        // SQLite binds CLR decimal as TEXT, causing lexicographic CHECK failures ("2" > "10").
+        // Mapping decimal to double in test contexts ensures numeric SQL comparisons match PostgreSQL.
+        configurationBuilder.Properties<decimal>().HaveConversion<double>();
+    }
+}
+
 public sealed class SqliteTestDb : IDisposable
 {
     private readonly SqliteConnection _connection;
@@ -40,7 +54,7 @@ public sealed class SqliteTestDb : IDisposable
         db.Database.EnsureCreated();
     }
 
-    public AppDbContext CreateContext() => new(Options);
+    public AppDbContext CreateContext() => new SqliteAppDbContext(Options);
 
     public void Dispose()
     {
