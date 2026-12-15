@@ -1,0 +1,366 @@
+{
+  "subjectCode": "CPP",
+  "subjectName": "C++",
+  "questions": [
+    {
+      "text": "Which header provides std::vector in C++?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "The standard dynamic array container std::vector is defined in <vector>.",
+      "options": [
+        { "text": "<vector>", "isCorrect": true },
+        { "text": "<array>", "isCorrect": false },
+        { "text": "<list>", "isCorrect": false },
+        { "text": "<iostream>", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of:\nint a = 7, b = 2;\nstd::cout << (a / b);",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "Integer division of 7 by 2 truncates toward zero, printing 3.",
+      "options": [
+        { "text": "3.5", "isCorrect": false },
+        { "text": "3", "isCorrect": true },
+        { "text": "4", "isCorrect": false },
+        { "text": "1", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which operator accesses a member through a pointer to a struct or class?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "The arrow operator -> dereferences the pointer and accesses the member.",
+      "options": [
+        { "text": ".", "isCorrect": false },
+        { "text": "::", "isCorrect": false },
+        { "text": "->", "isCorrect": true },
+        { "text": "&", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the default access level for members inside a C++ 'struct'?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "In C++, struct members default to public whereas class members default to private.",
+      "options": [
+        { "text": "private", "isCorrect": false },
+        { "text": "protected", "isCorrect": false },
+        { "text": "internal", "isCorrect": false },
+        { "text": "public", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What is the output of:\nint x = 10;\nint& r = x;\nr = 25;\nstd::cout << x;",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "r is an alias (reference) to x, so assigning 25 to r updates x to 25.",
+      "options": [
+        { "text": "25", "isCorrect": true },
+        { "text": "10", "isCorrect": false },
+        { "text": "0", "isCorrect": false },
+        { "text": "Compile error", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which keyword indicates a pointer does not point to any valid object in modern C++?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "nullptr is the type-safe null pointer literal introduced in C++11.",
+      "options": [
+        { "text": "nil", "isCorrect": false },
+        { "text": "nullptr", "isCorrect": true },
+        { "text": "void", "isCorrect": false },
+        { "text": "empty", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which function cleans up resources when a C++ class instance goes out of scope?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "The destructor (~ClassName) runs automatically when an object's lifetime ends.",
+      "options": [
+        { "text": "Constructor", "isCorrect": false },
+        { "text": "Operator=", "isCorrect": false },
+        { "text": "Destructor", "isCorrect": true },
+        { "text": "Allocator", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of:\nstd::vector<int> v = {10, 20, 30};\nstd::cout << v.size();",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "The vector contains 3 elements, so size() returns 3.",
+      "options": [
+        { "text": "2", "isCorrect": false },
+        { "text": "30", "isCorrect": false },
+        { "text": "12", "isCorrect": false },
+        { "text": "3", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "Which keyword prevents a function from modifying an object passed by reference?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "Passing by const T& avoids copying while prohibiting mutation through that reference.",
+      "options": [
+        { "text": "const", "isCorrect": true },
+        { "text": "mutable", "isCorrect": false },
+        { "text": "volatile", "isCorrect": false },
+        { "text": "static", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What does std::vector::push_back() do?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "push_back appends a new element at the end of the vector, growing capacity if needed.",
+      "options": [
+        { "text": "Inserts at the front of the vector", "isCorrect": false },
+        { "text": "Appends an element to the end of the vector", "isCorrect": true },
+        { "text": "Removes the last element", "isCorrect": false },
+        { "text": "Sorts the vector in place", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of:\nint arr[] = {2, 4, 6, 8};\nint* p = arr;\nstd::cout << *(p + 2);",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Pointer arithmetic p + 2 advances by two ints to index 2, whose value is 6.",
+      "options": [
+        { "text": "4", "isCorrect": false },
+        { "text": "8", "isCorrect": false },
+        { "text": "6", "isCorrect": true },
+        { "text": "2", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What does RAII (Resource Acquisition Is Initialization) mean in C++?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "RAII ties resource ownership to object lifetime so destructors automatically release resources on scope exit.",
+      "options": [
+        { "text": "All variables must be global", "isCorrect": false },
+        { "text": "Memory is garbage collected asynchronously", "isCorrect": false },
+        { "text": "Exceptions are disabled at compile time", "isCorrect": false },
+        { "text": "Resources are acquired in constructors and automatically released in destructors", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "Which smart pointer represents exclusive ownership and cannot be copied (only moved)?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "std::unique_ptr enforces single ownership by deleting its copy constructor and copy assignment.",
+      "options": [
+        { "text": "std::unique_ptr", "isCorrect": true },
+        { "text": "std::shared_ptr", "isCorrect": false },
+        { "text": "std::weak_ptr", "isCorrect": false },
+        { "text": "void*", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What happens when you access v.at(10) on a std::vector<int> of size 3?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Unlike operator[], vector::at performs bounds checking and throws std::out_of_range.",
+      "options": [
+        { "text": "Returns 0", "isCorrect": false },
+        { "text": "Throws std::out_of_range", "isCorrect": true },
+        { "text": "Resizes the vector to 11", "isCorrect": false },
+        { "text": "Returns the last element", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of:\nclass Base {\npublic:\n    virtual int val() const { return 1; }\n};\nclass Derived : public Base {\npublic:\n    int val() const override { return 2; }\n};\nDerived d;\nBase& b = d;\nstd::cout << b.val();",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Because val() is virtual and b refers to a Derived object, Derived::val() returns 2.",
+      "options": [
+        { "text": "1", "isCorrect": false },
+        { "text": "0", "isCorrect": false },
+        { "text": "2", "isCorrect": true },
+        { "text": "Compile error", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Why should a polymorphic base class declare its destructor 'virtual'?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Deleting a Derived object via a Base* pointer invokes Derived's destructor only if ~Base() is virtual.",
+      "options": [
+        { "text": "To allow multiple inheritance without templates", "isCorrect": false },
+        { "text": "To prevent stack allocation", "isCorrect": false },
+        { "text": "To automatically zero-initialize member fields", "isCorrect": false },
+        { "text": "To ensure derived destructors run when deleting through a base pointer", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What is the output of:\nstd::string s = \"abc\";\nstd::string t = std::move(s);\nstd::cout << t;",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "std::move transfers ownership of s's contents into t, so t prints \"abc\".",
+      "options": [
+        { "text": "abc", "isCorrect": true },
+        { "text": "Empty string", "isCorrect": false },
+        { "text": "cba", "isCorrect": false },
+        { "text": "Compile error", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the lookup time complexity of std::unordered_map vs std::map on average?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "std::unordered_map uses hashing for O(1) average lookup, while std::map uses a balanced BST with O(log n) lookup.",
+      "options": [
+        { "text": "O(log n) for unordered_map, O(1) for map", "isCorrect": false },
+        { "text": "O(1) average for unordered_map, O(log n) for map", "isCorrect": true },
+        { "text": "O(n) for both", "isCorrect": false },
+        { "text": "O(1) for both", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of:\nauto add = [](int x, int y = 5) { return x + y; };\nstd::cout << add(3) << \" \" << add(3, 7);",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "C++14+ lambdas support default parameter values, yielding 8 and 10.",
+      "options": [
+        { "text": "8 8", "isCorrect": false },
+        { "text": "Compile error", "isCorrect": false },
+        { "text": "8 10", "isCorrect": true },
+        { "text": "3 10", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What does 'std::optional<int>' introduced in C++17 represent?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "std::optional<T> models a value that may or may not be present without dynamic allocation.",
+      "options": [
+        { "text": "A heap-allocated pointer to int", "isCorrect": false },
+        { "text": "A thread-safe atomic integer", "isCorrect": false },
+        { "text": "A variable-length array of ints", "isCorrect": false },
+        { "text": "A stack-friendly wrapper holding either an int value or no value (std::nullopt)", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What is the output of:\nint x = 1;\nauto f = [x]() mutable { x += 5; return x; };\nstd::cout << f() << \" \" << x;",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "The mutable lambda modifies its own copy of x (returning 6) while the outer x remains 1.",
+      "options": [
+        { "text": "6 1", "isCorrect": true },
+        { "text": "6 6", "isCorrect": false },
+        { "text": "1 1", "isCorrect": false },
+        { "text": "Compile error", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What problem does std::weak_ptr solve when used alongside std::shared_ptr?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "std::weak_ptr observes a shared_ptr-managed object without incrementing its reference count, breaking reference cycles.",
+      "options": [
+        { "text": "Improves sorting speed of vectors", "isCorrect": false },
+        { "text": "Breaks cyclic reference counts that would otherwise leak memory", "isCorrect": true },
+        { "text": "Eliminates the need for constructors", "isCorrect": false },
+        { "text": "Allows raw pointer arithmetic on shared_ptr", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of:\nstruct Base { int a = 1; };\nstruct Derived : Base { int b = 2; };\nvoid show(Base obj) { std::cout << obj.a; }\nDerived d;\nshow(d);",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "Passing Derived by value to a Base parameter slices off the Derived part, copying only Base (a = 1).",
+      "options": [
+        { "text": "2", "isCorrect": false },
+        { "text": "Compile error", "isCorrect": false },
+        { "text": "1 (with object slicing of Derived)", "isCorrect": true },
+        { "text": "Undefined behavior", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of:\nclass A {\npublic:\n    A() { std::cout << \"A\"; }\n    ~A() { std::cout << \"~A\"; }\n};\nclass B : public A {\npublic:\n    B() { std::cout << \"B\"; }\n    ~B() { std::cout << \"~B\"; }\n};\n{ B b; }",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "Construction runs base-then-derived (A then B), while destruction runs in reverse order (~B then ~A).",
+      "options": [
+        { "text": "AB~A~B", "isCorrect": false },
+        { "text": "BA~B~A", "isCorrect": false },
+        { "text": "BA~A~B", "isCorrect": false },
+        { "text": "AB~B~A", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What does 'constexpr' enable in modern C++?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "constexpr indicates a value or function can be evaluated at compile time when given constant inputs.",
+      "options": [
+        { "text": "Compile-time evaluation when invoked with constant expressions", "isCorrect": true },
+        { "text": "Thread-local heap allocation", "isCorrect": false },
+        { "text": "Dynamic runtime reflection", "isCorrect": false },
+        { "text": "Disabling move semantics", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What does the C++ Rule of Five state for a class manually managing a raw resource?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "If you define or delete any of destructor, copy constructor, copy assignment, move constructor, or move assignment, consider all five.",
+      "options": [
+        { "text": "Every class must have at least five member variables", "isCorrect": false },
+        { "text": "Custom destructor, copy constructor, copy assignment, move constructor, and move assignment should be defined together", "isCorrect": true },
+        { "text": "A class cannot inherit from more than five interfaces", "isCorrect": false },
+        { "text": "Templates are limited to five type parameters", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What happens when a std::vector reallocates its internal buffer during push_back()?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "Reallocation moves or copies elements to a larger buffer, invalidating all existing pointers, references, and iterators into the vector.",
+      "options": [
+        { "text": "Existing pointers and iterators remain valid", "isCorrect": false },
+        { "text": "Only end() is invalidated", "isCorrect": false },
+        { "text": "All existing iterators, pointers, and references to elements are invalidated", "isCorrect": true },
+        { "text": "The vector throws std::bad_alloc", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What does 'std::string_view' (C++17) avoid compared to 'const std::string&' when passed a string literal?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "std::string_view borrows a pointer and length without allocating a temporary std::string for string literals.",
+      "options": [
+        { "text": "It automatically null-terminates substrings", "isCorrect": false },
+        { "text": "It makes strings mutable in place", "isCorrect": false },
+        { "text": "It automatically owns the underlying heap memory", "isCorrect": false },
+        { "text": "It avoids constructing and allocating a temporary std::string for literals or slices", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What is the output of:\ntemplate <typename T>\nT pick(T a, T b) { return a > b ? a : b; }\nstd::cout << pick<double>(3, 4.5);",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "Explicitly specifying <double> converts 3 to 3.0 and returns 4.5.",
+      "options": [
+        { "text": "4.5", "isCorrect": true },
+        { "text": "4", "isCorrect": false },
+        { "text": "3", "isCorrect": false },
+        { "text": "Compile error: ambiguous deduction", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Why does returning a reference to a local stack variable cause undefined behavior in C++?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "The local variable is destroyed when the function returns, leaving a dangling reference.",
+      "options": [
+        { "text": "References cannot bind to stack variables", "isCorrect": false },
+        { "text": "The local variable's lifetime ends on return, creating a dangling reference", "isCorrect": true },
+        { "text": "The compiler converts it into a null pointer", "isCorrect": false },
+        { "text": "C++ forbids returning references from any function", "isCorrect": false }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,366 @@
+{
+  "subjectCode": "JS",
+  "subjectName": "JavaScript",
+  "questions": [
+    {
+      "text": "What is the output of console.log(typeof null)?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "Due to a longstanding specification quirk, typeof null evaluates to 'object'.",
+      "options": [
+        { "text": "object", "isCorrect": true },
+        { "text": "null", "isCorrect": false },
+        { "text": "undefined", "isCorrect": false },
+        { "text": "boolean", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which operator checks both value and type equality without coercion in JavaScript?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "The strict equality operator === compares both value and type without implicit conversion.",
+      "options": [
+        { "text": "==", "isCorrect": false },
+        { "text": "===", "isCorrect": true },
+        { "text": "=", "isCorrect": false },
+        { "text": "~=", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of console.log([1, 2, 3].length)?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "The array has 3 elements, so .length returns 3.",
+      "options": [
+        { "text": "2", "isCorrect": false },
+        { "text": "4", "isCorrect": false },
+        { "text": "3", "isCorrect": true },
+        { "text": "undefined", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which keyword declares a block-scoped variable that cannot be reassigned?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "const declares a block-scoped binding whose reference cannot be reassigned.",
+      "options": [
+        { "text": "var", "isCorrect": false },
+        { "text": "let", "isCorrect": false },
+        { "text": "static", "isCorrect": false },
+        { "text": "const", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What is the output of console.log(Boolean(''))?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "An empty string '' is falsy in JavaScript, so Boolean('') returns false.",
+      "options": [
+        { "text": "false", "isCorrect": true },
+        { "text": "true", "isCorrect": false },
+        { "text": "null", "isCorrect": false },
+        { "text": "TypeError", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which Array method creates a new array containing only elements that pass a predicate?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "Array.prototype.filter returns a new array of items for which the callback returns truthy.",
+      "options": [
+        { "text": "forEach", "isCorrect": false },
+        { "text": "filter", "isCorrect": true },
+        { "text": "push", "isCorrect": false },
+        { "text": "join", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of console.log(JSON.stringify({ a: 1, b: undefined }))?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "JSON.stringify omits object properties whose value is undefined.",
+      "options": [
+        { "text": "{\"a\":1,\"b\":undefined}", "isCorrect": false },
+        { "text": "{\"a\":1,\"b\":null}", "isCorrect": false },
+        { "text": "{\"a\":1}", "isCorrect": true },
+        { "text": "Throws TypeError", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which method converts a JSON string into a JavaScript value?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "JSON.parse parses a valid JSON string into the corresponding JavaScript value.",
+      "options": [
+        { "text": "JSON.stringify()", "isCorrect": false },
+        { "text": "JSON.decode()", "isCorrect": false },
+        { "text": "JSON.toObject()", "isCorrect": false },
+        { "text": "JSON.parse()", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What is the output of console.log(2 ** 3)?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "The exponentiation operator ** raises 2 to the power 3, returning 8.",
+      "options": [
+        { "text": "8", "isCorrect": true },
+        { "text": "6", "isCorrect": false },
+        { "text": "9", "isCorrect": false },
+        { "text": "5", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What does Array.isArray({}) return?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "A plain object literal is not an Array instance, so Array.isArray({}) returns false.",
+      "options": [
+        { "text": "true", "isCorrect": false },
+        { "text": "false", "isCorrect": true },
+        { "text": "undefined", "isCorrect": false },
+        { "text": "object", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of console.log(0 ?? 42, null ?? 42)?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Nullish coalescing ?? only falls back on null or undefined, so 0 stays 0 and null becomes 42.",
+      "options": [
+        { "text": "42 42", "isCorrect": false },
+        { "text": "0 null", "isCorrect": false },
+        { "text": "0 42", "isCorrect": true },
+        { "text": "undefined 42", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of console.log([1, 2, 3].reduce((acc, n) => acc + n, 10))?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Starting with initial accumulator 10, adding 1 + 2 + 3 produces 16.",
+      "options": [
+        { "text": "6", "isCorrect": false },
+        { "text": "10", "isCorrect": false },
+        { "text": "13", "isCorrect": false },
+        { "text": "16", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What is the output of:\nconst user = { name: 'Riya' };\nconsole.log(user?.profile?.city);",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Optional chaining ?. short-circuits and returns undefined instead of throwing TypeError.",
+      "options": [
+        { "text": "undefined", "isCorrect": true },
+        { "text": "null", "isCorrect": false },
+        { "text": "Throws TypeError", "isCorrect": false },
+        { "text": "''", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of:\nconst a = [1, 2];\nconst b = [...a, 3];\nconsole.log(a.length, b.length);",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Spread syntax creates a new array b of length 3 while leaving a at length 2.",
+      "options": [
+        { "text": "3 3", "isCorrect": false },
+        { "text": "2 3", "isCorrect": true },
+        { "text": "2 2", "isCorrect": false },
+        { "text": "3 2", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of:\nconst s = new Set([1, 2, 2, 3]);\nconsole.log(s.size);",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Set deduplicates repeated values, leaving 3 unique elements.",
+      "options": [
+        { "text": "4", "isCorrect": false },
+        { "text": "2", "isCorrect": false },
+        { "text": "3", "isCorrect": true },
+        { "text": "undefined", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What happens when accessing a 'let' variable inside its block before its declaration line?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "let bindings are in the Temporal Dead Zone until their declaration is evaluated, throwing ReferenceError.",
+      "options": [
+        { "text": "It evaluates to undefined", "isCorrect": false },
+        { "text": "It evaluates to null", "isCorrect": false },
+        { "text": "It reads the outer global variable instead", "isCorrect": false },
+        { "text": "It throws a ReferenceError due to the Temporal Dead Zone", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What is the output of:\nconst obj = { a: 1, b: 2 };\nconst { a, b: renamed } = obj;\nconsole.log(a, renamed);",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Object destructuring extracts a as 1 and binds property b to the variable renamed (2).",
+      "options": [
+        { "text": "1 2", "isCorrect": true },
+        { "text": "1 undefined", "isCorrect": false },
+        { "text": "undefined 2", "isCorrect": false },
+        { "text": "ReferenceError", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which Promise combinator settles as soon as all promises fulfill OR rejects as soon as any single promise rejects?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Promise.all fails fast on the first rejection or resolves with all values once all fulfill.",
+      "options": [
+        { "text": "Promise.allSettled", "isCorrect": false },
+        { "text": "Promise.all", "isCorrect": true },
+        { "text": "Promise.any", "isCorrect": false },
+        { "text": "Promise.resolve", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of console.log([10, 2, 1].sort((a, b) => a - b))?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Providing numeric comparator (a, b) => a - b sorts numbers in ascending order: [1, 2, 10].",
+      "options": [
+        { "text": "[1, 10, 2]", "isCorrect": false },
+        { "text": "[10, 2, 1]", "isCorrect": false },
+        { "text": "[1, 2, 10]", "isCorrect": true },
+        { "text": "[2, 1, 10]", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of:\nfunction makeCounter() {\n  let n = 0;\n  return () => ++n;\n}\nconst c = makeCounter();\nconsole.log(c(), c());",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "The returned closure retains access to n across calls, returning 1 then 2.",
+      "options": [
+        { "text": "1 1", "isCorrect": false },
+        { "text": "0 1", "isCorrect": false },
+        { "text": "0 0", "isCorrect": false },
+        { "text": "1 2", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "Which method attaches an event listener on a parent element to handle clicks on dynamically added child buttons?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Event delegation relies on event bubbling via addEventListener on a common ancestor.",
+      "options": [
+        { "text": "Event bubbling with addEventListener on the parent container", "isCorrect": true },
+        { "text": "Calling preventDefault() inside window.onload", "isCorrect": false },
+        { "text": "Using setInterval to re-query the DOM", "isCorrect": false },
+        { "text": "Calling stopPropagation() on document.body", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of console.log('5' + 3, '5' - 3)?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "+ concatenates when one operand is a string ('53'), whereas - coerces to numbers (2).",
+      "options": [
+        { "text": "8 2", "isCorrect": false },
+        { "text": "53 2", "isCorrect": true },
+        { "text": "53 NaN", "isCorrect": false },
+        { "text": "8 53", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output order of:\nconsole.log('A');\nsetTimeout(() => console.log('B'), 0);\nPromise.resolve().then(() => console.log('C'));\nconsole.log('D');",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "Synchronous logs A and D run first, then the microtask C, then the macrotask timer B.",
+      "options": [
+        { "text": "A B C D", "isCorrect": false },
+        { "text": "A D B C", "isCorrect": false },
+        { "text": "A D C B", "isCorrect": true },
+        { "text": "C A D B", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of:\nconst person = {\n  name: 'Kabir',\n  greet() { return this.name; }\n};\nconst fn = person.greet;\nconsole.log(fn());",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "Detaching person.greet loses its receiver; in ES modules / strict mode this is undefined, throwing TypeError.",
+      "options": [
+        { "text": "Kabir", "isCorrect": false },
+        { "text": "null", "isCorrect": false },
+        { "text": "global", "isCorrect": false },
+        { "text": "Throws TypeError in strict mode (or undefined in sloppy mode)", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What is the output of:\nconst out = [];\nfor (var i = 0; i < 3; i++) {\n  out.push(() => i);\n}\nconsole.log(out.map(f => f()).join(','));",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "var is function-scoped, so all three closures reference the same i whose final value is 3.",
+      "options": [
+        { "text": "3,3,3", "isCorrect": true },
+        { "text": "0,1,2", "isCorrect": false },
+        { "text": "2,2,2", "isCorrect": false },
+        { "text": "undefined,undefined,undefined", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of:\nconst frozen = Object.freeze({ nested: { x: 1 } });\nfrozen.nested.x = 2;\nconsole.log(frozen.nested.x);",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "Object.freeze is shallow, so nested objects remain mutable unless frozen recursively.",
+      "options": [
+        { "text": "1", "isCorrect": false },
+        { "text": "2", "isCorrect": true },
+        { "text": "undefined", "isCorrect": false },
+        { "text": "Throws TypeError", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of:\nasync function f() { return 42; }\nconsole.log(f() instanceof Promise);",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "An async function always wraps its return value in a Promise.",
+      "options": [
+        { "text": "false", "isCorrect": false },
+        { "text": "42", "isCorrect": false },
+        { "text": "true", "isCorrect": true },
+        { "text": "Throws SyntaxError", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of console.log(Object.is(NaN, NaN), Object.is(+0, -0))?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "Object.is treats NaN as equal to NaN (true) and distinguishes +0 from -0 (false).",
+      "options": [
+        { "text": "false true", "isCorrect": false },
+        { "text": "true true", "isCorrect": false },
+        { "text": "false false", "isCorrect": false },
+        { "text": "true false", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "Why does structuredClone() fail when given an object containing a function property?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "Functions are not structured-cloneable, so structuredClone throws a DataCloneError.",
+      "options": [
+        { "text": "The structured clone algorithm rejects functions and throws DataCloneError", "isCorrect": true },
+        { "text": "structuredClone only accepts arrays, not plain objects", "isCorrect": false },
+        { "text": "structuredClone converts functions into empty strings", "isCorrect": false },
+        { "text": "structuredClone only works inside Web Workers", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of:\nconst map = new Map();\nmap.set('1', 'str');\nmap.set(1, 'num');\nconsole.log(map.size, map.get(1));",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "Map preserves key types using SameValueZero, storing both '1' and 1 separately.",
+      "options": [
+        { "text": "1 num", "isCorrect": false },
+        { "text": "2 num", "isCorrect": true },
+        { "text": "2 str", "isCorrect": false },
+        { "text": "1 str", "isCorrect": false }
+      ]
+    }
+  ]
+}

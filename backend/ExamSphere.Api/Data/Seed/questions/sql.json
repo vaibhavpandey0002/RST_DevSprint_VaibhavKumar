@@ -1,0 +1,366 @@
+{
+  "subjectCode": "SQL",
+  "subjectName": "SQL & Databases",
+  "questions": [
+    {
+      "text": "Which SQL keyword removes duplicate rows from a SELECT query result?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "SELECT DISTINCT eliminates duplicate result rows.",
+      "options": [
+        { "text": "DISTINCT", "isCorrect": true },
+        { "text": "UNIQUE", "isCorrect": false },
+        { "text": "GROUP", "isCorrect": false },
+        { "text": "FILTER", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which SQL clause sorts returned rows in ascending or descending order?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "ORDER BY specifies the sort column(s) and direction (ASC/DESC).",
+      "options": [
+        { "text": "SORT BY", "isCorrect": false },
+        { "text": "ORDER BY", "isCorrect": true },
+        { "text": "GROUP BY", "isCorrect": false },
+        { "text": "HAVING", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which PostgreSQL data type stores timezone-aware UTC timestamps cleanly?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "timestamptz (timestamp with time zone) stores instants in UTC cleanly.",
+      "options": [
+        { "text": "varchar", "isCorrect": false },
+        { "text": "interval", "isCorrect": false },
+        { "text": "timestamptz", "isCorrect": true },
+        { "text": "serial", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What does a PRIMARY KEY constraint enforce on a table column?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "A primary key guarantees every row has a non-null, unique identifier.",
+      "options": [
+        { "text": "Allows NULL values as long as non-nulls are unique", "isCorrect": false },
+        { "text": "Automatically sorts rows alphabetically on disk", "isCorrect": false },
+        { "text": "Allows duplicate values for archived rows", "isCorrect": false },
+        { "text": "Both uniqueness and NOT NULL", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "Which SQL aggregate function returns the number of rows in a group?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "COUNT(*) counts every row in the group, including rows with NULL columns.",
+      "options": [
+        { "text": "COUNT(*)", "isCorrect": true },
+        { "text": "SUM(*)", "isCorrect": false },
+        { "text": "TOTAL()", "isCorrect": false },
+        { "text": "LEN()", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which SQL statement adds new rows into an existing table?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "INSERT INTO appends new rows to a table.",
+      "options": [
+        { "text": "ADD ROW", "isCorrect": false },
+        { "text": "INSERT INTO", "isCorrect": true },
+        { "text": "UPDATE", "isCorrect": false },
+        { "text": "ALTER TABLE", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which operator tests whether a column value is NULL in SQL?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "SQL uses IS NULL (not = NULL) because NULL represents an unknown value.",
+      "options": [
+        { "text": "= NULL", "isCorrect": false },
+        { "text": "== NULL", "isCorrect": false },
+        { "text": "IS NULL", "isCorrect": true },
+        { "text": "LIKE NULL", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which JOIN returns all rows from the left table and matching rows from the right table (or NULL when unmatched)?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "LEFT JOIN (LEFT OUTER JOIN) preserves every left-table row.",
+      "options": [
+        { "text": "INNER JOIN", "isCorrect": false },
+        { "text": "CROSS JOIN", "isCorrect": false },
+        { "text": "RIGHT JOIN", "isCorrect": false },
+        { "text": "LEFT JOIN", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What does the ACID property 'Atomicity' guarantee for a database transaction?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "Atomicity ensures a transaction executes all-or-nothing: either all changes commit or all roll back.",
+      "options": [
+        { "text": "Either all operations in the transaction succeed or none take effect", "isCorrect": true },
+        { "text": "Transactions execute without disk writes", "isCorrect": false },
+        { "text": "Queries always return results in O(1) time", "isCorrect": false },
+        { "text": "Tables are automatically normalized to 3NF", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which SQL command permanently removes a table and its data from the schema?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "DROP TABLE deletes the table definition and all of its rows.",
+      "options": [
+        { "text": "DELETE FROM", "isCorrect": false },
+        { "text": "DROP TABLE", "isCorrect": true },
+        { "text": "TRUNCATE TABLE", "isCorrect": false },
+        { "text": "REMOVE TABLE", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the difference between WHERE and HAVING in SQL?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "WHERE filters individual rows before grouping, whereas HAVING filters grouped aggregate results after GROUP BY.",
+      "options": [
+        { "text": "HAVING runs before FROM", "isCorrect": false },
+        { "text": "WHERE can filter on COUNT(*) while HAVING cannot", "isCorrect": false },
+        { "text": "WHERE filters rows before grouping; HAVING filters groups after GROUP BY", "isCorrect": true },
+        { "text": "They are identical aliases", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "In SQL, if a table has 5 rows where column 'score' has values (10, 20, NULL, 30, NULL), what does COUNT(score) return?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "COUNT(column) ignores NULL values, returning 3 (whereas COUNT(*) returns 5).",
+      "options": [
+        { "text": "5", "isCorrect": false },
+        { "text": "2", "isCorrect": false },
+        { "text": "60", "isCorrect": false },
+        { "text": "3", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What does ON DELETE RESTRICT on a foreign key constraint do?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "RESTRICT prevents deleting a parent row while any child row still references it.",
+      "options": [
+        { "text": "Blocks deleting the parent row if child rows reference it", "isCorrect": true },
+        { "text": "Cascades deletes to all child rows", "isCorrect": false },
+        { "text": "Sets child foreign key columns to NULL", "isCorrect": false },
+        { "text": "Deletes only the child rows", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the difference between UNION and UNION ALL?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "UNION removes duplicate rows across result sets (requiring a distinct/sort step), while UNION ALL keeps all rows.",
+      "options": [
+        { "text": "UNION ALL sorts results alphabetically; UNION does not", "isCorrect": false },
+        { "text": "UNION removes duplicate rows; UNION ALL retains all rows including duplicates", "isCorrect": true },
+        { "text": "UNION ALL requires identical table names", "isCorrect": false },
+        { "text": "UNION only works on numeric columns", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which normal form eliminates transitive dependencies of non-key attributes on a candidate key?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Third Normal Form (3NF) requires 2NF plus no transitive dependency of non-prime attributes on the key.",
+      "options": [
+        { "text": "First Normal Form (1NF)", "isCorrect": false },
+        { "text": "Second Normal Form (2NF)", "isCorrect": false },
+        { "text": "Third Normal Form (3NF)", "isCorrect": true },
+        { "text": "Denormalized Form", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "In PostgreSQL, what does the 'jsonb' column type offer over 'json'?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "jsonb stores a decomposed binary representation that avoids reparsing on reads and supports GIN indexing.",
+      "options": [
+        { "text": "jsonb preserves insignificant whitespace and duplicate keys", "isCorrect": false },
+        { "text": "jsonb only stores arrays, not objects", "isCorrect": false },
+        { "text": "jsonb stores raw ASCII text without validation", "isCorrect": false },
+        { "text": "jsonb stores pre-parsed binary JSON supporting fast queries and GIN indexes", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What is the purpose of a composite B-tree index on (status, deadline_utc)?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "It accelerates queries filtering by status (leading column) and range-scanning deadline_utc.",
+      "options": [
+        { "text": "Accelerates lookups filtering on status and ordering/ranging on deadline_utc", "isCorrect": true },
+        { "text": "Guarantees rows are unique across the entire table", "isCorrect": false },
+        { "text": "Automatically archives expired rows", "isCorrect": false },
+        { "text": "Speeds up full-table TRUNCATE statements", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which SQL pattern cannot efficiently use a standard B-tree index on column 'email'?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "A leading wildcard LIKE '%@gmail.com' prevents B-tree prefix lookup and forces a full scan.",
+      "options": [
+        { "text": "WHERE email = 'a@b.com'", "isCorrect": false },
+        { "text": "WHERE email LIKE '%@gmail.com'", "isCorrect": true },
+        { "text": "WHERE email LIKE 'student%'", "isCorrect": false },
+        { "text": "WHERE email >= 'a' AND email < 'b'", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Why do parameterized SQL queries prevent SQL injection?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Parameters are transmitted separately as typed data values and never parsed as SQL syntax.",
+      "options": [
+        { "text": "They encrypt the entire database file on disk", "isCorrect": false },
+        { "text": "They disable DELETE statements", "isCorrect": false },
+        { "text": "The database treats parameter values strictly as literal data, never executable SQL", "isCorrect": true },
+        { "text": "They automatically strip all vowels from user input", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the execution order of logical clauses in a standard SQL SELECT query?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "SQL evaluates FROM/JOIN, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, and finally LIMIT.",
+      "options": [
+        { "text": "SELECT -> FROM -> WHERE -> GROUP BY -> ORDER BY", "isCorrect": false },
+        { "text": "ORDER BY -> SELECT -> FROM -> WHERE", "isCorrect": false },
+        { "text": "WHERE -> SELECT -> FROM -> GROUP BY", "isCorrect": false },
+        { "text": "FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What does TRUNCATE TABLE do compared to DELETE FROM table without a WHERE clause?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "TRUNCATE quickly deallocates table data pages with minimal logging rather than scanning and logging every row.",
+      "options": [
+        { "text": "TRUNCATE deallocates table data pages quickly without per-row scan/logging", "isCorrect": true },
+        { "text": "TRUNCATE drops the table definition from the catalog", "isCorrect": false },
+        { "text": "DELETE cannot be rolled back inside a transaction", "isCorrect": false },
+        { "text": "TRUNCATE only deletes rows where id > 0", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What does a UNIQUE constraint on (exam_id, student_id) prevent?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "A composite unique index allows a student to take multiple different exams, but at most once per exam.",
+      "options": [
+        { "text": "A student taking more than one exam overall", "isCorrect": false },
+        { "text": "Inserting two rows with the same exam_id AND the same student_id", "isCorrect": true },
+        { "text": "More than one student taking the same exam", "isCorrect": false },
+        { "text": "Updating any column on the table", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "In PostgreSQL, what does a partial unique index 'CREATE UNIQUE INDEX ix ON question_options(question_id) WHERE is_correct = true' enforce?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "A partial unique index restricts uniqueness to matching rows, guaranteeing at most one correct option per question while allowing multiple incorrect options.",
+      "options": [
+        { "text": "Only one option per question can have is_correct = false", "isCorrect": false },
+        { "text": "Every question can have at most one option total", "isCorrect": false },
+        { "text": "At most one option per question can have is_correct = true, while allowing multiple false rows", "isCorrect": true },
+        { "text": "Options cannot be deleted once inserted", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What anomaly does the PostgreSQL 'Repeatable Read' isolation level prevent that 'Read Committed' allows?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "Repeatable Read uses a transaction-start snapshot, preventing non-repeatable reads and phantom reads within the transaction.",
+      "options": [
+        { "text": "Foreign key constraint checking", "isCorrect": false },
+        { "text": "Syntax errors in prepared statements", "isCorrect": false },
+        { "text": "Write-ahead log disk flushing", "isCorrect": false },
+        { "text": "Reading different committed versions of the same row across two SELECTs in one transaction", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What happens when two concurrent transactions execute UPDATE exam_attempts SET status = 'Submitted' WHERE id = $1 AND status = 'InProgress'?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "PostgreSQL acquires a row lock; the first transaction updates 1 row, and once committed the second re-evaluates WHERE and updates 0 rows.",
+      "options": [
+        { "text": "The first updates 1 row; the second sees status already changed and updates 0 rows", "isCorrect": true },
+        { "text": "Both transactions update 1 row and both succeed simultaneously", "isCorrect": false },
+        { "text": "PostgreSQL drops the table index", "isCorrect": false },
+        { "text": "The database switches to Read Uncommitted automatically", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What does a SQL window function like 'ROW_NUMBER() OVER (PARTITION BY exam_id ORDER BY marks_obtained DESC)' do?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "Window functions compute rankings or aggregates across a partition while preserving individual rows rather than collapsing them like GROUP BY.",
+      "options": [
+        { "text": "Collapses each exam_id into a single summary row", "isCorrect": false },
+        { "text": "Assigns a per-exam rank to each row without collapsing rows", "isCorrect": true },
+        { "text": "Deletes tied rows from the table", "isCorrect": false },
+        { "text": "Creates a physical materialized view", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Why does PostgreSQL's MVCC allow readers not to block writers and writers not to block readers?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "MVCC maintains row versions tagged with transaction IDs so each transaction reads a consistent snapshot without read locks.",
+      "options": [
+        { "text": "PostgreSQL disables all locks during writes", "isCorrect": false },
+        { "text": "All queries execute sequentially on a single thread", "isCorrect": false },
+        { "text": "Readers read consistent row snapshots via tuple versions while writers create new versions", "isCorrect": true },
+        { "text": "PostgreSQL stores tables exclusively in browser localStorage", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the N+1 query problem in ORMs like Entity Framework Core?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "Loading N parent records in 1 query and then issuing N separate lazy/looped queries for child records causes N+1 round trips.",
+      "options": [
+        { "text": "Creating N+1 database migrations per table", "isCorrect": false },
+        { "text": "Returning N+1 columns in a SELECT *", "isCorrect": false },
+        { "text": "Using N+1 unique indexes on a single foreign key", "isCorrect": false },
+        { "text": "Executing 1 query for N parent rows followed by N separate round-trip queries for their children", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "In PostgreSQL, when is 'SELECT ... FOR UPDATE' used inside a transaction?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "FOR UPDATE locks selected rows until commit/rollback so concurrent writers cannot modify them before the transaction completes.",
+      "options": [
+        { "text": "To acquire row-level locks on read rows that the transaction intends to update before committing", "isCorrect": true },
+        { "text": "To bypass primary key validation", "isCorrect": false },
+        { "text": "To execute a query outside any transaction", "isCorrect": false },
+        { "text": "To convert a SELECT into a DDL statement", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Why does 'SELECT NULL = NULL' evaluate to NULL (unknown) rather than TRUE in SQL three-valued logic?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "NULL means unknown; comparing two unknown values yields unknown (NULL), which WHERE treats as false.",
+      "options": [
+        { "text": "Because NULL equals empty string in SQL", "isCorrect": false },
+        { "text": "Because NULL represents unknown, so comparing two unknowns yields UNKNOWN (NULL)", "isCorrect": true },
+        { "text": "Because SQL does not support the = operator on columns", "isCorrect": false },
+        { "text": "Because PostgreSQL converts NULL to 0", "isCorrect": false }
+      ]
+    }
+  ]
+}

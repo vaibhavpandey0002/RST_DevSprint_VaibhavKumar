@@ -1,0 +1,366 @@
+{
+  "subjectCode": "PY",
+  "subjectName": "Python",
+  "questions": [
+    {
+      "text": "What is the output of print(type([]))?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "[] creates a list literal, so type() returns <class 'list'>.",
+      "options": [
+        { "text": "<class 'list'>", "isCorrect": true },
+        { "text": "<class 'tuple'>", "isCorrect": false },
+        { "text": "<class 'dict'>", "isCorrect": false },
+        { "text": "<class 'set'>", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which keyword defines an anonymous single-expression function in Python?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "The lambda keyword creates small anonymous functions.",
+      "options": [
+        { "text": "def", "isCorrect": false },
+        { "text": "lambda", "isCorrect": true },
+        { "text": "func", "isCorrect": false },
+        { "text": "inline", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of print(17 // 5)?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "The // operator performs floor division, returning the integer quotient 3.",
+      "options": [
+        { "text": "3.4", "isCorrect": false },
+        { "text": "2", "isCorrect": false },
+        { "text": "3", "isCorrect": true },
+        { "text": "4", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which built-in collection stores unordered unique elements and forbids duplicates?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "A Python set stores unique hashable elements without duplicate entries.",
+      "options": [
+        { "text": "list", "isCorrect": false },
+        { "text": "tuple", "isCorrect": false },
+        { "text": "deque", "isCorrect": false },
+        { "text": "set", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What is the output of print('python'[1:4])?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "String slicing [1:4] includes indices 1, 2, and 3, producing 'yth'.",
+      "options": [
+        { "text": "yth", "isCorrect": true },
+        { "text": "pyth", "isCorrect": false },
+        { "text": "ytho", "isCorrect": false },
+        { "text": "tho", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "How do you create an empty dictionary in Python?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "Empty curly braces {} create an empty dict, whereas set() creates an empty set.",
+      "options": [
+        { "text": "[]", "isCorrect": false },
+        { "text": "{}", "isCorrect": true },
+        { "text": "()", "isCorrect": false },
+        { "text": "set()", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What does the len() function return for {'a': 1, 'b': 2, 'c': 3}?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "len() on a dictionary returns the number of key-value pairs, which is 3.",
+      "options": [
+        { "text": "6", "isCorrect": false },
+        { "text": "2", "isCorrect": false },
+        { "text": "3", "isCorrect": true },
+        { "text": "1", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which statement is used to handle exceptions raised inside a try block?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "Python uses except clauses to catch exceptions raised in a try block.",
+      "options": [
+        { "text": "catch", "isCorrect": false },
+        { "text": "rescue", "isCorrect": false },
+        { "text": "handle", "isCorrect": false },
+        { "text": "except", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What is the output of print(bool('False'))?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "Any non-empty string is truthy in Python, so bool('False') evaluates to True.",
+      "options": [
+        { "text": "True", "isCorrect": true },
+        { "text": "False", "isCorrect": false },
+        { "text": "None", "isCorrect": false },
+        { "text": "ValueError", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which list method removes and returns the last element when called with no arguments?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "list.pop() removes and returns the final item in the list.",
+      "options": [
+        { "text": "remove()", "isCorrect": false },
+        { "text": "pop()", "isCorrect": true },
+        { "text": "clear()", "isCorrect": false },
+        { "text": "discard()", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of:\na = [1, 2, 3]\nb = a\nb.append(4)\nprint(a)",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Assignment binds b to the same list object as a, so mutating b also mutates a.",
+      "options": [
+        { "text": "[1, 2, 3]", "isCorrect": false },
+        { "text": "[4]", "isCorrect": false },
+        { "text": "[1, 2, 3, 4]", "isCorrect": true },
+        { "text": "TypeError", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of print([x * 2 for x in range(4) if x % 2 == 1])?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Odd integers in range(4) are 1 and 3; doubling them yields [2, 6].",
+      "options": [
+        { "text": "[0, 2, 4, 6]", "isCorrect": false },
+        { "text": "[1, 3]", "isCorrect": false },
+        { "text": "[2, 4]", "isCorrect": false },
+        { "text": "[2, 6]", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What does dict.get('missing', 10) return when 'missing' is not in the dictionary?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "dict.get(key, default) returns the provided default value 10 instead of raising KeyError.",
+      "options": [
+        { "text": "10", "isCorrect": true },
+        { "text": "None", "isCorrect": false },
+        { "text": "Raises KeyError", "isCorrect": false },
+        { "text": "False", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of:\nt = (1, 2, [3, 4])\nt[2].append(5)\nprint(t)",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "A tuple is immutable in its references, but a mutable list inside it can still be modified.",
+      "options": [
+        { "text": "Raises TypeError", "isCorrect": false },
+        { "text": "(1, 2, [3, 4, 5])", "isCorrect": true },
+        { "text": "(1, 2, [3, 4])", "isCorrect": false },
+        { "text": "(1, 2, 3, 4, 5)", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of print({1, 2, 3} & {2, 3, 4})?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "The & operator on sets computes their intersection, returning {2, 3}.",
+      "options": [
+        { "text": "{1, 2, 3, 4}", "isCorrect": false },
+        { "text": "{1, 4}", "isCorrect": false },
+        { "text": "{2, 3}", "isCorrect": true },
+        { "text": "{1}", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which statement accurately describes a Python generator function using yield?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Calling a generator function returns an iterator that produces values lazily on each next() call.",
+      "options": [
+        { "text": "It evaluates all items into memory immediately", "isCorrect": false },
+        { "text": "It can only yield numeric values", "isCorrect": false },
+        { "text": "It automatically caches every yielded value forever", "isCorrect": false },
+        { "text": "It returns a lazy iterator that pauses and resumes state between yields", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What is the output of:\nx = 10\ndef f():\n    x = 20\nf()\nprint(x)",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Assigning x inside f() creates a local variable without modifying the global x.",
+      "options": [
+        { "text": "10", "isCorrect": true },
+        { "text": "20", "isCorrect": false },
+        { "text": "None", "isCorrect": false },
+        { "text": "UnboundLocalError", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of print(list(zip([1, 2, 3], ['a', 'b'])))?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "zip() stops when the shortest iterable is exhausted, producing two tuples.",
+      "options": [
+        { "text": "[(1, 'a'), (2, 'b'), (3, None)]", "isCorrect": false },
+        { "text": "[(1, 'a'), (2, 'b')]", "isCorrect": true },
+        { "text": "Raises ValueError", "isCorrect": false },
+        { "text": "([1, 2], ['a', 'b'])", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What does the 'with' statement guarantee when opening a file in Python?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "A context manager calls __exit__ to close the file even if an exception occurs inside the block.",
+      "options": [
+        { "text": "The file is locked exclusively across all OS processes", "isCorrect": false },
+        { "text": "The file contents are loaded into a list automatically", "isCorrect": false },
+        { "text": "The context manager's cleanup runs automatically on block exit", "isCorrect": true },
+        { "text": "All file I/O becomes asynchronous", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of print('-'.join(['2026', '12', '15']))?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "str.join concatenates string elements separated by '-'.",
+      "options": [
+        { "text": "2026 12 15", "isCorrect": false },
+        { "text": "['2026-12-15']", "isCorrect": false },
+        { "text": "-2026-12-15-", "isCorrect": false },
+        { "text": "2026-12-15", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What is the output of:\nfor i in range(3):\n    if i == 5:\n        break\nelse:\n    print('done')",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "A loop's else clause executes when the loop finishes normally without hitting break.",
+      "options": [
+        { "text": "done", "isCorrect": true },
+        { "text": "Nothing is printed", "isCorrect": false },
+        { "text": "0 1 2", "isCorrect": false },
+        { "text": "SyntaxError", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which dunder method controls the formal string representation returned by repr(obj)?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Implementing __repr__ defines the output of repr(obj).",
+      "options": [
+        { "text": "__display__", "isCorrect": false },
+        { "text": "__repr__", "isCorrect": true },
+        { "text": "__format__", "isCorrect": false },
+        { "text": "__bytes__", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of:\ndef add_item(val, bucket=[]):\n    bucket.append(val)\n    return bucket\nprint(add_item(1), add_item(2))",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "Default mutable arguments are evaluated once at function definition time and shared across calls.",
+      "options": [
+        { "text": "[1] [2]", "isCorrect": false },
+        { "text": "[1] [1, 2]", "isCorrect": false },
+        { "text": "[1, 2] [1, 2]", "isCorrect": true },
+        { "text": "Raises TypeError", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of:\nfuncs = [lambda: i for i in range(3)]\nprint([f() for f in funcs])",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "Late binding in closures causes all lambdas to look up the final value of i, which is 2.",
+      "options": [
+        { "text": "[0, 1, 2]", "isCorrect": false },
+        { "text": "[0, 0, 0]", "isCorrect": false },
+        { "text": "[3, 3, 3]", "isCorrect": false },
+        { "text": "[2, 2, 2]", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What is the output of:\nclass A:\n    def who(self): return 'A'\nclass B(A):\n    def who(self): return 'B'\nclass C(A):\n    def who(self): return 'C'\nclass D(B, C): pass\nprint(D().who())",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "C3 Method Resolution Order checks D, then B, before C and A, so B.who() runs.",
+      "options": [
+        { "text": "B", "isCorrect": true },
+        { "text": "C", "isCorrect": false },
+        { "text": "A", "isCorrect": false },
+        { "text": "Raises TypeError", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of:\na = [1, 2, 3]\nb = a[:]\nb[0] = 99\nprint(a[0], b[0])",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "Slicing [:] creates a shallow copy of the list, so replacing index 0 in b does not affect a.",
+      "options": [
+        { "text": "99 99", "isCorrect": false },
+        { "text": "1 99", "isCorrect": true },
+        { "text": "99 1", "isCorrect": false },
+        { "text": "1 1", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of:\nprint(True + True + False)",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "bool subclasses int in Python where True equals 1 and False equals 0, summing to 2.",
+      "options": [
+        { "text": "True", "isCorrect": false },
+        { "text": "Raises TypeError", "isCorrect": false },
+        { "text": "2", "isCorrect": true },
+        { "text": "1", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of:\nx = 5\ndef outer():\n    x = 10\n    def inner():\n        nonlocal x\n        x += 1\n    inner()\n    return x\nprint(outer(), x)",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "nonlocal binds x to outer's scope (10 -> 11) while leaving module-level x at 5.",
+      "options": [
+        { "text": "11 6", "isCorrect": false },
+        { "text": "10 5", "isCorrect": false },
+        { "text": "6 6", "isCorrect": false },
+        { "text": "11 5", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "Why does asyncio.gather(*tasks) improve throughput for I/O-bound coroutines without creating OS threads?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "The single-threaded event loop switches to other coroutines whenever one awaits non-blocking I/O.",
+      "options": [
+        { "text": "The event loop multiplexes coroutines cooperatively during await points", "isCorrect": true },
+        { "text": "asyncio automatically compiles Python bytecode to native GPU kernels", "isCorrect": false },
+        { "text": "asyncio disables the GIL across CPU-bound loops", "isCorrect": false },
+        { "text": "Each coroutine runs inside a separate OS process", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of:\nfrom functools import wraps\ndef dec(fn):\n    @wraps(fn)\n    def wrapper(*args, **kwargs): return fn(*args, **kwargs)\n    return wrapper\n@dec\ndef greet(): pass\nprint(greet.__name__)",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "@wraps(fn) copies metadata such as __name__ from the wrapped function onto wrapper.",
+      "options": [
+        { "text": "wrapper", "isCorrect": false },
+        { "text": "greet", "isCorrect": true },
+        { "text": "dec", "isCorrect": false },
+        { "text": "None", "isCorrect": false }
+      ]
+    }
+  ]
+}

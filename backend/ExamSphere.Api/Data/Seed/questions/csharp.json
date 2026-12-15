@@ -1,0 +1,366 @@
+{
+  "subjectCode": "CS",
+  "subjectName": "C#",
+  "questions": [
+    {
+      "text": "Which keyword prevents a C# class from being inherited?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "The sealed modifier forbids other classes from deriving from the marked class.",
+      "options": [
+        { "text": "sealed", "isCorrect": true },
+        { "text": "static", "isCorrect": false },
+        { "text": "readonly", "isCorrect": false },
+        { "text": "abstract", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the default access modifier for fields and methods declared directly inside a C# class?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "Class members default to private unless an explicit accessibility modifier is given.",
+      "options": [
+        { "text": "internal", "isCorrect": false },
+        { "text": "private", "isCorrect": true },
+        { "text": "protected", "isCorrect": false },
+        { "text": "public", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of Console.WriteLine(7 / 2); in C#?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "Dividing two int literals performs integer division and truncates toward zero, printing 3.",
+      "options": [
+        { "text": "3.5", "isCorrect": false },
+        { "text": "4", "isCorrect": false },
+        { "text": "3", "isCorrect": true },
+        { "text": "3.0", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which interface must a type implement to support deterministic cleanup with a 'using' statement?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "The using statement automatically invokes IDisposable.Dispose when leaving scope.",
+      "options": [
+        { "text": "ICloneable", "isCorrect": false },
+        { "text": "IEnumerable", "isCorrect": false },
+        { "text": "IComparable", "isCorrect": false },
+        { "text": "IDisposable", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What is the output of Console.WriteLine(\"Hello\".Length);?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "The string \"Hello\" has 5 UTF-16 characters, so Length is 5.",
+      "options": [
+        { "text": "5", "isCorrect": true },
+        { "text": "4", "isCorrect": false },
+        { "text": "6", "isCorrect": false },
+        { "text": "10", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which collection in System.Collections.Generic stores key-value pairs with O(1) average lookup?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "Dictionary<TKey, TValue> uses a hash table for O(1) average-case key lookup.",
+      "options": [
+        { "text": "List<T>", "isCorrect": false },
+        { "text": "Dictionary<TKey, TValue>", "isCorrect": true },
+        { "text": "Queue<T>", "isCorrect": false },
+        { "text": "LinkedList<T>", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which keyword is used in a derived class to replace a base class method marked 'virtual'?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "A subclass uses override to provide a new implementation of a virtual or abstract member.",
+      "options": [
+        { "text": "virtual", "isCorrect": false },
+        { "text": "extern", "isCorrect": false },
+        { "text": "override", "isCorrect": true },
+        { "text": "sealed", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What does the ?? operator do in C#?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "The null-coalescing operator ?? returns the left operand if non-null, otherwise the right operand.",
+      "options": [
+        { "text": "Performs bitwise XOR", "isCorrect": false },
+        { "text": "Throws NullReferenceException if null", "isCorrect": false },
+        { "text": "Checks reference equality", "isCorrect": false },
+        { "text": "Returns the right-hand fallback value when the left operand is null", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "Which type is a value type stored inline rather than allocated as a heap object by default?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "struct defines a value type in C#, whereas class and delegate are reference types.",
+      "options": [
+        { "text": "struct", "isCorrect": true },
+        { "text": "class", "isCorrect": false },
+        { "text": "interface", "isCorrect": false },
+        { "text": "delegate", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of:\nint? x = null;\nConsole.WriteLine(x ?? 99);",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "Since x is null, the null-coalescing operator evaluates to 99.",
+      "options": [
+        { "text": "0", "isCorrect": false },
+        { "text": "99", "isCorrect": true },
+        { "text": "null", "isCorrect": false },
+        { "text": "Throws InvalidOperationException", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of:\nvar nums = new[] { 1, 2, 3, 4 };\nvar sum = nums.Where(n => n % 2 == 0).Sum();\nConsole.WriteLine(sum);",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Filtering even numbers selects 2 and 4, whose sum is 6.",
+      "options": [
+        { "text": "10", "isCorrect": false },
+        { "text": "4", "isCorrect": false },
+        { "text": "6", "isCorrect": true },
+        { "text": "2", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the key difference between 'record class' and 'class' in C#?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Records synthesize value-based Equals/GetHashCode implementations and concise positional syntax.",
+      "options": [
+        { "text": "Records cannot implement interfaces", "isCorrect": false },
+        { "text": "Records are always allocated on the stack", "isCorrect": false },
+        { "text": "Records cannot contain methods", "isCorrect": false },
+        { "text": "Records provide synthesized value-based equality by default", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What is the output of:\nrecord Point(int X, int Y);\nvar p1 = new Point(1, 2);\nvar p2 = new Point(1, 2);\nConsole.WriteLine(p1 == p2);",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Record types overload == to compare property values, so p1 == p2 prints True.",
+      "options": [
+        { "text": "True", "isCorrect": true },
+        { "text": "False", "isCorrect": false },
+        { "text": "Compile error", "isCorrect": false },
+        { "text": "Throws NullReferenceException", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "In ASP.NET Core dependency injection, which lifetime creates one instance per HTTP request?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "AddScoped creates a single service instance shared throughout an HTTP request scope.",
+      "options": [
+        { "text": "Transient", "isCorrect": false },
+        { "text": "Scoped", "isCorrect": true },
+        { "text": "Singleton", "isCorrect": false },
+        { "text": "Hosted", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What does calling .AsNoTracking() on an EF Core query achieve?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "AsNoTracking skips ChangeTracker snapshot overhead for read-only queries.",
+      "options": [
+        { "text": "Executes the SQL query without a database connection", "isCorrect": false },
+        { "text": "Disables SQL parameterization", "isCorrect": false },
+        { "text": "Prevents EF Core from tracking returned entities in the change tracker", "isCorrect": true },
+        { "text": "Automatically commits pending SaveChanges", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of:\nstring a = \"hi\";\nstring b = a;\na = \"bye\";\nConsole.WriteLine(b);",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Strings are immutable; reassigning a points a to a new string while b still references \"hi\".",
+      "options": [
+        { "text": "bye", "isCorrect": false },
+        { "text": "hibye", "isCorrect": false },
+        { "text": "null", "isCorrect": false },
+        { "text": "hi", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "Which interface allows asynchronous streaming iteration with 'await foreach'?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "IAsyncEnumerable<T> enables asynchronous pull-based streams consumed via await foreach.",
+      "options": [
+        { "text": "IAsyncEnumerable<T>", "isCorrect": true },
+        { "text": "IQueryable<T>", "isCorrect": false },
+        { "text": "IObservable<T>", "isCorrect": false },
+        { "text": "IEnumerator<T>", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the difference between FirstOrDefault() and SingleOrDefault() in LINQ?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "SingleOrDefault throws an InvalidOperationException if more than one matching element exists, whereas FirstOrDefault returns the first.",
+      "options": [
+        { "text": "FirstOrDefault throws when the sequence is empty", "isCorrect": false },
+        { "text": "SingleOrDefault throws if more than one element matches; FirstOrDefault returns the first", "isCorrect": true },
+        { "text": "SingleOrDefault only works on arrays", "isCorrect": false },
+        { "text": "FirstOrDefault returns the last element when sorted", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What does the 'init' accessor on a C# property allow?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "init permits setting the property during object construction or object initialization, then makes it read-only.",
+      "options": [
+        { "text": "Mutating the property from any method at runtime", "isCorrect": false },
+        { "text": "Bypassing nullability checks", "isCorrect": false },
+        { "text": "Assigning the property only during construction or object initializer", "isCorrect": true },
+        { "text": "Sharing the property across all instances statically", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of:\nvar list = new List<int> { 1, 2, 3 };\nvar q = list.Where(x => x > 1);\nlist.Add(4);\nConsole.WriteLine(string.Join(\",\", q));",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "LINQ Where uses deferred execution, so list.Add(4) is visible when q is enumerated.",
+      "options": [
+        { "text": "2,3", "isCorrect": false },
+        { "text": "1,2,3,4", "isCorrect": false },
+        { "text": "4", "isCorrect": false },
+        { "text": "2,3,4", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "Why should 'CancellationToken' be forwarded into async EF Core methods like ToListAsync(ct)?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Passing CancellationToken lets the runtime abort in-flight database work when the HTTP request is aborted.",
+      "options": [
+        { "text": "It cancels in-flight async work if the caller disconnects or times out", "isCorrect": true },
+        { "text": "It encrypts the connection string", "isCorrect": false },
+        { "text": "It converts the query into a stored procedure", "isCorrect": false },
+        { "text": "It bypasses database transactions", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What does 'readonly struct' enforce in C#?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "A readonly struct guarantees all instance fields are readonly, preventing defensive copies.",
+      "options": [
+        { "text": "The struct is allocated on the managed heap", "isCorrect": false },
+        { "text": "All instance fields are immutable, avoiding defensive copies", "isCorrect": true },
+        { "text": "The struct can inherit from another struct", "isCorrect": false },
+        { "text": "The struct cannot define constructors", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of:\nstruct Box { public int V; }\nvar b1 = new Box { V = 1 };\nvar b2 = b1;\nb2.V = 9;\nConsole.WriteLine($\"{b1.V} {b2.V}\");",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "Assigning a struct copies its value, so modifying b2.V leaves b1.V as 1.",
+      "options": [
+        { "text": "9 9", "isCorrect": false },
+        { "text": "9 1", "isCorrect": false },
+        { "text": "1 9", "isCorrect": true },
+        { "text": "1 1", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Why is 'async void' discouraged in ASP.NET Core except for top-level UI event handlers?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "Callers cannot await an async void method, and unhandled exceptions crash the process rather than surfacing on a Task.",
+      "options": [
+        { "text": "async void methods always execute synchronously", "isCorrect": false },
+        { "text": "async void methods cannot use await inside their body", "isCorrect": false },
+        { "text": "async void methods allocate two threads per call", "isCorrect": false },
+        { "text": "Callers cannot await it and unhandled exceptions cannot be caught via a returned Task", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "Which restriction applies to a 'ref struct' such as Span<T> in C#?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "A ref struct must remain on the stack, so it cannot be boxed, stored in a class field, or captured across await.",
+      "options": [
+        { "text": "It cannot be boxed or stored as a field of a non-ref class or async state machine", "isCorrect": true },
+        { "text": "It can only wrap primitive int values", "isCorrect": false },
+        { "text": "It can only be used inside unsafe blocks", "isCorrect": false },
+        { "text": "It automatically implements IDisposable", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "In C# 12, what does 'IEnumerable<T>' vs 'IQueryable<T>' differ on when querying EF Core?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "IQueryable<T> builds an expression tree translated to SQL on the DB, whereas IEnumerable<T> filters in memory after fetching rows.",
+      "options": [
+        { "text": "IEnumerable<T> compiles predicates into PostgreSQL stored functions", "isCorrect": false },
+        { "text": "IQueryable<T> translates expression trees to SQL; IEnumerable<T> evaluates predicates in memory", "isCorrect": true },
+        { "text": "IQueryable<T> cannot filter with Where()", "isCorrect": false },
+        { "text": "Both always fetch all table rows before filtering", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What happens when a Singleton service in ASP.NET Core directly injects a Scoped service like AppDbContext?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "Captive dependency: DI scope validation throws InvalidOperationException because a Scoped DbContext cannot safely live inside a Singleton.",
+      "options": [
+        { "text": "ASP.NET Core converts AppDbContext into a thread-safe Singleton", "isCorrect": false },
+        { "text": "EF Core creates a new database per request", "isCorrect": false },
+        { "text": "Scope validation throws an InvalidOperationException due to a captive dependency", "isCorrect": true },
+        { "text": "The Scoped service is automatically disposed after each LINQ query", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of:\nvar actions = new List<Func<int>>();\nfor (int i = 0; i < 3; i++)\n    actions.Add(() => i);\nConsole.WriteLine(string.Join(\",\", actions.Select(a => a())));",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "In a C# for-loop, all iterations share the single loop variable i, so each lambda reads 3 after the loop completes.",
+      "options": [
+        { "text": "0,1,2", "isCorrect": false },
+        { "text": "2,2,2", "isCorrect": false },
+        { "text": "0,0,0", "isCorrect": false },
+        { "text": "3,3,3", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What does 'ConfigureAwait(false)' do on an awaited Task in library code?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "ConfigureAwait(false) tells the awaiter not to capture or resume on the original SynchronizationContext.",
+      "options": [
+        { "text": "Avoids capturing and marshaling the continuation back to the original SynchronizationContext", "isCorrect": true },
+        { "text": "Disables exception propagation from the Task", "isCorrect": false },
+        { "text": "Forces the Task to run on the UI thread", "isCorrect": false },
+        { "text": "Cancels the Task if it takes longer than 100ms", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of:\nclass Base { public virtual string Name() => \"Base\"; }\nclass Sub : Base { public new string Name() => \"Sub\"; }\nBase obj = new Sub();\nConsole.WriteLine(obj.Name());",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "Using 'new' hides rather than overrides Base.Name, so calling through a Base reference dispatches to Base.Name().",
+      "options": [
+        { "text": "Sub", "isCorrect": false },
+        { "text": "Base", "isCorrect": true },
+        { "text": "Compile error", "isCorrect": false },
+        { "text": "Throws MissingMethodException", "isCorrect": false }
+      ]
+    }
+  ]
+}

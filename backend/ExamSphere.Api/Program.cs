@@ -199,20 +199,31 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 
-    using var scope = app.Services.CreateScope();
-    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-    var timeProvider = scope.ServiceProvider.GetRequiredService<TimeProvider>();
-    var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
-    try
+    var seedEnabled = app.Configuration.GetValue("Seed:Enabled", true);
+    if (seedEnabled)
     {
-        if (await db.Database.CanConnectAsync())
+        using var scope = app.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        var timeProvider = scope.ServiceProvider.GetRequiredService<TimeProvider>();
+        var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
+
+        bool canConnect;
+        try
+        {
+            canConnect = await db.Database.CanConnectAsync();
+        }
+        catch (Exception ex)
+        {
+            logger.LogWarning(ex, "Skipped development seeding because database is not reachable.");
+            canConnect = false;
+        }
+
+        if (canConnect)
         {
             await DatabaseSeeder.SeedAsync(db, timeProvider);
+            var questionsDir = QuestionBankSeeder.ResolveQuestionsDirectory(app.Environment.ContentRootPath);
+            await QuestionBankSeeder.SeedFromDirectoryAsync(db, timeProvider, questionsDir);
         }
-    }
-    catch (Exception ex)
-    {
-        logger.LogWarning(ex, "Skipped development seeding because database is not reachable.");
     }
 }
 

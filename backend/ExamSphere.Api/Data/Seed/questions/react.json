@@ -1,0 +1,366 @@
+{
+  "subjectCode": "REACT",
+  "subjectName": "React",
+  "questions": [
+    {
+      "text": "Which React hook declares reactive state inside a functional component?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "useState returns the current state value and a setter function that triggers re-renders.",
+      "options": [
+        { "text": "useState", "isCorrect": true },
+        { "text": "useMemo", "isCorrect": false },
+        { "text": "useRef", "isCorrect": false },
+        { "text": "useId", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Why does React require a unique 'key' prop on elements rendered from array.map()?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "Keys help React identify which list items changed, moved, or were removed during reconciliation.",
+      "options": [
+        { "text": "To sort the array alphabetically", "isCorrect": false },
+        { "text": "To help React track item identity across re-renders during reconciliation", "isCorrect": true },
+        { "text": "To automatically persist the list to localStorage", "isCorrect": false },
+        { "text": "To enable CSS Grid layout on the list", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "In JSX, how do you apply a CSS class to a DOM element?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "React uses the camelCase prop className because 'class' is a reserved JavaScript keyword.",
+      "options": [
+        { "text": "class=\"card\"", "isCorrect": false },
+        { "text": "cssClass=\"card\"", "isCorrect": false },
+        { "text": "className=\"card\"", "isCorrect": true },
+        { "text": "styleClass=\"card\"", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which React hook runs side effects such as subscribing to browser events or timers after render?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "useEffect executes side effects after commit and supports returning a cleanup function.",
+      "options": [
+        { "text": "useReducer", "isCorrect": false },
+        { "text": "useContext", "isCorrect": false },
+        { "text": "useCallback", "isCorrect": false },
+        { "text": "useEffect", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What happens when a parent component passes a prop 'title' down to a child component in React?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "Props flow downward and are read-only inside the child component.",
+      "options": [
+        { "text": "Props are read-only inputs passed from parent to child", "isCorrect": true },
+        { "text": "The child can directly mutate props.title to update the parent", "isCorrect": false },
+        { "text": "Props are stored globally across all browser tabs", "isCorrect": false },
+        { "text": "Props must always be strings", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What does passing an empty dependency array [] to useEffect(() => { ... }, []) do?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "An empty dependency array runs the effect on mount and its cleanup on unmount (plus StrictMode dev check).",
+      "options": [
+        { "text": "Runs the effect after every single render", "isCorrect": false },
+        { "text": "Runs the effect on mount and cleans up on unmount", "isCorrect": true },
+        { "text": "Never runs the effect", "isCorrect": false },
+        { "text": "Prevents the component from rendering JSX", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which syntax groups multiple sibling JSX elements without adding an extra DOM node?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "A React Fragment (<>...</> or <React.Fragment>) groups children without emitting a wrapper element.",
+      "options": [
+        { "text": "<group>...</group>", "isCorrect": false },
+        { "text": "<template>...</template>", "isCorrect": false },
+        { "text": "<>...</> (React Fragment)", "isCorrect": true },
+        { "text": "<portal>...</portal>", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which hook reads the current value provided by a React Context?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "useContext(MyContext) subscribes the component to the nearest matching Provider above it.",
+      "options": [
+        { "text": "useProvider", "isCorrect": false },
+        { "text": "useStore", "isCorrect": false },
+        { "text": "useRef", "isCorrect": false },
+        { "text": "useContext", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What is a 'controlled input' in React?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "A controlled input derives its value from React state and updates state via onChange.",
+      "options": [
+        { "text": "An input whose value is driven by React state and updated via onChange", "isCorrect": true },
+        { "text": "An input that has the disabled attribute set", "isCorrect": false },
+        { "text": "An input managed outside React via document.getElementById", "isCorrect": false },
+        { "text": "An input that skips form validation", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Why must React component names start with an uppercase letter?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "JSX treats lowercase tags like <div> as built-in DOM elements and PascalCase tags like <Card> as custom components.",
+      "options": [
+        { "text": "JavaScript requires all functions to be capitalized", "isCorrect": false },
+        { "text": "JSX differentiates custom components (PascalCase) from built-in HTML tags (lowercase)", "isCorrect": true },
+        { "text": "Vite fails to bundle lowercase filenames", "isCorrect": false },
+        { "text": "Lowercase components cannot use props", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What happens if you mutate a React state array directly via items.push(x) and call setItems(items)?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Object.is sees the exact same array reference, so React skips re-rendering.",
+      "options": [
+        { "text": "React automatically deep-clones items", "isCorrect": false },
+        { "text": "React throws a SyntaxError", "isCorrect": false },
+        { "text": "React sees the same object reference via Object.is and may skip re-rendering", "isCorrect": true },
+        { "text": "items is reset to []", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "When calling setCount twice in one click handler: setCount(count + 1); setCount(count + 1); (where count is 0), what is the next rendered count?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Both calls read the same snapshot count (0), so count becomes 1; use functional updater c => c + 1 to increment twice.",
+      "options": [
+        { "text": "2", "isCorrect": false },
+        { "text": "0", "isCorrect": false },
+        { "text": "3", "isCorrect": false },
+        { "text": "1", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What is the key difference between useRef and useState in React?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Mutating ref.current persists across renders without triggering a re-render, unlike calling a useState setter.",
+      "options": [
+        { "text": "Updating ref.current persists across renders without triggering a re-render", "isCorrect": true },
+        { "text": "useRef resets to initialValue on every render", "isCorrect": false },
+        { "text": "useState values are lost between renders", "isCorrect": false },
+        { "text": "useRef can only store numbers", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Why does React 18 <StrictMode> invoke effects (mount -> cleanup -> remount) twice in Development?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "StrictMode double-invokes setup and cleanup in Development to surface missing cleanup bugs (like leaked timers or listeners).",
+      "options": [
+        { "text": "To double API throughput in production", "isCorrect": false },
+        { "text": "To stress-test cleanup functions and catch non-idempotent effects during development", "isCorrect": true },
+        { "text": "Because React Router renders every route twice", "isCorrect": false },
+        { "text": "To bypass browser CORS checks", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What does calling queryClient.invalidateQueries({ queryKey: ['exams'] }) in TanStack Query accomplish after a mutation?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Invalidation marks matching queries stale and triggers active queries to refetch fresh server data automatically.",
+      "options": [
+        { "text": "Deletes localStorage JWT tokens", "isCorrect": false },
+        { "text": "Reloads the entire browser window", "isCorrect": false },
+        { "text": "Marks cached 'exams' queries stale and refetches active ones so the UI updates without manual refresh", "isCorrect": true },
+        { "text": "Clears all React Hook Form errors", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What does React Router 6's <Outlet /> render inside a parent layout route?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "<Outlet /> acts as the placeholder where the matched nested child route element is rendered.",
+      "options": [
+        { "text": "Always renders the 404 page", "isCorrect": false },
+        { "text": "Redirects the user to /login", "isCorrect": false },
+        { "text": "Renders the global CSS stylesheet", "isCorrect": false },
+        { "text": "Renders the currently matched nested child route inside the layout", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "When is useMemo beneficial in a React component?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "useMemo caches an expensive derived computation between renders until one of its dependencies changes.",
+      "options": [
+        { "text": "Caching an expensive derived calculation across renders until its dependencies change", "isCorrect": true },
+        { "text": "Making HTTP POST requests to the backend", "isCorrect": false },
+        { "text": "Replacing all useState hooks", "isCorrect": false },
+        { "text": "Attaching DOM event listeners", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Why is using the array index as a React 'key' problematic when items can be reordered, inserted, or deleted?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Index keys shift with array positions, causing React to pair existing DOM/component state with the wrong item.",
+      "options": [
+        { "text": "Array indices are not valid numbers in JSX", "isCorrect": false },
+        { "text": "Shifting indices cause React to reuse DOM/state on the wrong list item", "isCorrect": true },
+        { "text": "React refuses to render arrays longer than 10 items with index keys", "isCorrect": false },
+        { "text": "Index keys cause infinite useEffect loops", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the purpose of a cleanup function returned from useEffect?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "React invokes the cleanup function before re-running the effect and on unmount to clear intervals, listeners, or abort requests.",
+      "options": [
+        { "text": "To reset all useState hooks to undefined", "isCorrect": false },
+        { "text": "To serialize component props to JSON", "isCorrect": false },
+        { "text": "To remove timers, subscriptions, or event listeners before re-running or unmounting", "isCorrect": true },
+        { "text": "To force an extra synchronous re-render", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Why can hooks never be called conditionally inside an 'if' statement in React?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "React tracks hooks by their exact call order across renders; conditional hooks shift positions and corrupt hook state.",
+      "options": [
+        { "text": "TypeScript forbids if statements inside components", "isCorrect": false },
+        { "text": "Conditional hooks freeze browser timers", "isCorrect": false },
+        { "text": "Hooks can only be called inside class constructors", "isCorrect": false },
+        { "text": "React relies on consistent hook call order across renders to match state slots", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What does useCallback(fn, deps) preserve across re-renders?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "useCallback memoizes the function reference itself until deps change, helping memoized children or effects avoid unnecessary work.",
+      "options": [
+        { "text": "The same function reference across renders until dependencies change", "isCorrect": true },
+        { "text": "The return value of calling fn() on mount", "isCorrect": false },
+        { "text": "The browser's URL history", "isCorrect": false },
+        { "text": "A deep clone of all props", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "In React, what does 'lifting state up' solve?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Moving shared state to the closest common ancestor lets sibling components stay synchronized from one source of truth.",
+      "options": [
+        { "text": "Sharing and synchronizing state between sibling components via their common parent", "isCorrect": false },
+        { "text": "Moving state to the closest common ancestor so sibling components stay synchronized", "isCorrect": true },
+        { "text": "Encrypting state in sessionStorage", "isCorrect": false },
+        { "text": "Rendering components outside document.body", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What causes a 'stale closure' bug inside a setInterval created in useEffect(..., [])?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "If the effect only runs on mount with [] and references a state variable directly, the callback closes over the initial render's value forever.",
+      "options": [
+        { "text": "Using functional state updaters like setCount(c => c + 1)", "isCorrect": false },
+        { "text": "Clearing the interval in the cleanup function", "isCorrect": false },
+        { "text": "The callback closes over the initial render's state snapshot because [] never re-subscribes", "isCorrect": true },
+        { "text": "Storing the latest callback inside a ref", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "In React 18, what does automatic batching do for multiple setState calls inside a setTimeout or Promise callback?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "React 18 batches state updates across events, timeouts, and promises into a single re-render by default.",
+      "options": [
+        { "text": "Triggers a separate synchronous render for each setState call", "isCorrect": false },
+        { "text": "Defers all renders until the browser tab loses focus", "isCorrect": false },
+        { "text": "Discards intermediate updates inside Promises", "isCorrect": false },
+        { "text": "Groups multiple state updates inside async callbacks/timeouts into one re-render", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "Why should an async fetch inside useEffect use an AbortController (or cancellation flag) in its cleanup?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "If a dependency changes quickly or the component unmounts, aborting prevents stale out-of-order responses from overwriting newer state.",
+      "options": [
+        { "text": "To cancel stale in-flight requests so out-of-order responses do not overwrite newer state", "isCorrect": true },
+        { "text": "Because fetch() throws if called without an AbortSignal", "isCorrect": false },
+        { "text": "To cache responses in PostgreSQL", "isCorrect": false },
+        { "text": "To bypass JWT authentication headers", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What does React.memo(Component) check before skipping a re-render?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "React.memo performs a shallow comparison of previous and next props (unless a custom comparator is provided).",
+      "options": [
+        { "text": "A deep recursive comparison of all nested objects", "isCorrect": false },
+        { "text": "A shallow Object.is comparison of previous and next props", "isCorrect": true },
+        { "text": "Whether the component uses useEffect", "isCorrect": false },
+        { "text": "Whether the URL pathname changed", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "When is useReducer preferable to useState?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "useReducer centralizes complex multi-field state transitions and next-state logic depending on previous state into a pure reducer.",
+      "options": [
+        { "text": "For storing a single boolean toggle", "isCorrect": false },
+        { "text": "For reading DOM scroll positions", "isCorrect": false },
+        { "text": "When state transitions involve multiple interdependent sub-values or complex action logic", "isCorrect": true },
+        { "text": "When avoiding React re-renders completely", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What happens if an inline object literal style={{ color: 'red' }} or inline arrow function is passed to a React.memo child on every parent render?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "New object/function identities fail shallow equality in React.memo, causing the child to re-render anyway.",
+      "options": [
+        { "text": "React.memo ignores objects and functions automatically", "isCorrect": false },
+        { "text": "React throws a warning in the console", "isCorrect": false },
+        { "text": "The child caches the first object forever", "isCorrect": false },
+        { "text": "The new reference fails shallow comparison on each render, defeating React.memo", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What does <Navigate to=\"/login\" replace /> do in React Router 6?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "The replace prop replaces the current history stack entry instead of pushing a new one, so Back does not bounce back to the protected route.",
+      "options": [
+        { "text": "Replaces the current history entry so pressing Back does not return to the guarded route", "isCorrect": true },
+        { "text": "Clears all cookies and localStorage", "isCorrect": false },
+        { "text": "Performs a full page reload to the server", "isCorrect": false },
+        { "text": "Opens /login in a new browser tab", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Why does calling 'document.documentElement.requestFullscreen()' fail if triggered asynchronously inside a delayed setTimeout instead of directly inside a click handler?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "Browsers require transient user activation (direct user gesture) for requestFullscreen(); losing gesture context causes it to reject.",
+      "options": [
+        { "text": "Fullscreen API is synchronous and ignores Promises", "isCorrect": false },
+        { "text": "Browsers require an active user gesture; delayed async callbacks lose transient user activation", "isCorrect": true },
+        { "text": "React blocks requestFullscreen inside components", "isCorrect": false },
+        { "text": "requestFullscreen only works in production HTTPS builds", "isCorrect": false }
+      ]
+    }
+  ]
+}

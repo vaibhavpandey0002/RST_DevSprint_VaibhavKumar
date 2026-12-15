@@ -1,0 +1,366 @@
+{
+  "subjectCode": "WEB",
+  "subjectName": "HTML & CSS",
+  "questions": [
+    {
+      "text": "Which HTML5 element represents the main, dominant content unique to the document?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "The semantic <main> landmark identifies the primary content of the page.",
+      "options": [
+        { "text": "<main>", "isCorrect": true },
+        { "text": "<section>", "isCorrect": false },
+        { "text": "<div>", "isCorrect": false },
+        { "text": "<aside>", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which HTML attribute provides alternative text when an <img> fails to load and for screen readers?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "The alt attribute supplies accessible descriptive text for images.",
+      "options": [
+        { "text": "title", "isCorrect": false },
+        { "text": "alt", "isCorrect": true },
+        { "text": "caption", "isCorrect": false },
+        { "text": "aria-src", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which CSS property changes the text color of an element?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "The 'color' property sets foreground text color, while 'background-color' sets background.",
+      "options": [
+        { "text": "font-color", "isCorrect": false },
+        { "text": "text-style", "isCorrect": false },
+        { "text": "color", "isCorrect": true },
+        { "text": "foreground", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which CSS unit is relative to the font size of the root <html> element?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "1rem equals the computed font-size of the root element (<html>).",
+      "options": [
+        { "text": "em", "isCorrect": false },
+        { "text": "px", "isCorrect": false },
+        { "text": "vh", "isCorrect": false },
+        { "text": "rem", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "Which HTML element creates an interactive button inside a form without reloading if type='button'?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "<button type=\"button\"> acts as a clickable button without triggering form submission.",
+      "options": [
+        { "text": "<button type=\"button\">", "isCorrect": true },
+        { "text": "<label>", "isCorrect": false },
+        { "text": "<legend>", "isCorrect": false },
+        { "text": "<span>", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which CSS property creates space inside an element's border, around its content?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "padding adds inner spacing between content and border; margin adds outer spacing.",
+      "options": [
+        { "text": "margin", "isCorrect": false },
+        { "text": "padding", "isCorrect": true },
+        { "text": "gap", "isCorrect": false },
+        { "text": "outline", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which HTML tag links an external CSS stylesheet inside <head>?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "<link rel=\"stylesheet\" href=\"...\"> loads an external stylesheet.",
+      "options": [
+        { "text": "<style src=\"...\">", "isCorrect": false },
+        { "text": "<script rel=\"css\">", "isCorrect": false },
+        { "text": "<link rel=\"stylesheet\" href=\"...\">", "isCorrect": true },
+        { "text": "<meta name=\"css\">", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which <input> type masks typed characters for sensitive credentials?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "type=\"password\" obscures characters entered into the input field.",
+      "options": [
+        { "text": "secret", "isCorrect": false },
+        { "text": "hidden", "isCorrect": false },
+        { "text": "masked", "isCorrect": false },
+        { "text": "password", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "Which CSS property turns an element into a flex container?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "display: flex enables Flexbox layout for direct children.",
+      "options": [
+        { "text": "display: flex;", "isCorrect": true },
+        { "text": "float: flex;", "isCorrect": false },
+        { "text": "position: flex;", "isCorrect": false },
+        { "text": "align: flex;", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "How do you explicitly associate a <label> with an <input id=\"email\"> for accessibility?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "Setting for=\"email\" on <label> binds it to the input with id=\"email\".",
+      "options": [
+        { "text": "Set name=\"email\" on <label>", "isCorrect": false },
+        { "text": "Set for=\"email\" on <label>", "isCorrect": true },
+        { "text": "Set target=\"email\" on <label>", "isCorrect": false },
+        { "text": "Set rel=\"email\" on <label>", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What does 'box-sizing: border-box;' change in the CSS box model?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "With border-box, declared width and height include content, padding, and border.",
+      "options": [
+        { "text": "Excludes margins from document flow", "isCorrect": false },
+        { "text": "Forces elements to ignore padding", "isCorrect": false },
+        { "text": "Includes padding and border inside the element's declared width and height", "isCorrect": true },
+        { "text": "Converts inline elements to grid items", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "In CSS Flexbox with default 'flex-direction: row', what do 'justify-content' and 'align-items' align along?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "justify-content aligns along the main axis (horizontal in row), and align-items aligns along the cross axis (vertical).",
+      "options": [
+        { "text": "Both align vertically", "isCorrect": false },
+        { "text": "justify-content aligns vertically; align-items aligns horizontally", "isCorrect": false },
+        { "text": "Both align horizontally", "isCorrect": false },
+        { "text": "justify-content aligns along the horizontal main axis; align-items along the vertical cross axis", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "Which CSS selector has the highest specificity among '#nav', '.menu-item', 'nav ul li', and 'div'?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "An ID selector (#nav) has specificity (1,0,0), which outweighs class (0,1,0) and type selectors.",
+      "options": [
+        { "text": "#nav", "isCorrect": true },
+        { "text": ".menu-item", "isCorrect": false },
+        { "text": "nav ul li", "isCorrect": false },
+        { "text": "div", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the behavior of 'position: sticky; top: 0;' on a header element?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "A sticky element behaves like relative until scrolling reaches top: 0, then sticks within its scrolling ancestor.",
+      "options": [
+        { "text": "It is removed from document flow at all times like fixed", "isCorrect": false },
+        { "text": "It scrolls normally until reaching top: 0, then sticks within its container", "isCorrect": true },
+        { "text": "It floats to the right edge of the screen", "isCorrect": false },
+        { "text": "It hides the element during scrolling", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What does 'grid-template-columns: repeat(3, minmax(0, 1fr));' create in CSS Grid?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "It creates 3 equal-width columns that can shrink cleanly to 0 without overflowing on long content.",
+      "options": [
+        { "text": "3 rows of fixed 1px height", "isCorrect": false },
+        { "text": "A single column repeated 3 times vertically", "isCorrect": false },
+        { "text": "3 equal flexible columns that can shrink down to 0 without content overflow", "isCorrect": true },
+        { "text": "3 columns that never wrap or shrink below 300px", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the purpose of '@media print { ... }' in CSS?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "A print media query applies rules only when the document is printed or previewed for printing.",
+      "options": [
+        { "text": "Applies styles only on mobile touchscreens", "isCorrect": false },
+        { "text": "Logs CSS variables to the browser console", "isCorrect": false },
+        { "text": "Preloads web fonts in the background", "isCorrect": false },
+        { "text": "Applies styles specifically when the page is printed or exported to PDF", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "Which CSS property prevents users from highlighting and copying text inside an exam question box?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "user-select: none disables text selection interactions in the browser.",
+      "options": [
+        { "text": "user-select: none;", "isCorrect": true },
+        { "text": "pointer-events: auto;", "isCorrect": false },
+        { "text": "visibility: hidden;", "isCorrect": false },
+        { "text": "overflow: clip;", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What does ':focus-visible' target compared to ':focus'?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": ":focus-visible matches when the browser heuristics indicate focus should be visibly shown (such as keyboard navigation), avoiding noisy rings on mouse clicks.",
+      "options": [
+        { "text": "Only disabled form elements", "isCorrect": false },
+        { "text": "Elements focused via keyboard/assistive navigation rather than routine pointer clicks", "isCorrect": true },
+        { "text": "Elements hovered with a mouse", "isCorrect": false },
+        { "text": "Elements scrolled off-screen", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What happens when two adjacent vertical blocks have top and bottom margins of 20px and 30px in normal block flow?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Vertical margins collapse in normal block flow to the larger of the two (30px).",
+      "options": [
+        { "text": "The gap becomes 50px", "isCorrect": false },
+        { "text": "The gap becomes 10px", "isCorrect": false },
+        { "text": "Margin collapsing produces a 30px gap", "isCorrect": true },
+        { "text": "Both margins become 0px", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Why should clickable actions use <button> instead of <div onClick={...}>?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Native <button> provides keyboard activation (Enter/Space), focusability, and screen-reader button role automatically.",
+      "options": [
+        { "text": "<div> cannot receive CSS classes", "isCorrect": false },
+        { "text": "<button> disables event bubbling", "isCorrect": false },
+        { "text": "<div> cannot fire click events in modern browsers", "isCorrect": false },
+        { "text": "<button> provides built-in keyboard focus, Enter/Space activation, and ARIA button semantics", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What does 'aria-live=\"polite\"' on a status region communicate to screen readers?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "aria-live=\"polite\" announces dynamic text updates when the user is idle without interrupting current speech.",
+      "options": [
+        { "text": "Announces dynamic updates gently at the next pause in speech", "isCorrect": true },
+        { "text": "Hides the element from all assistive technologies", "isCorrect": false },
+        { "text": "Moves keyboard focus onto the element immediately", "isCorrect": false },
+        { "text": "Pauses CSS animations", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What does 'prefers-color-scheme: dark' detect in CSS?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "This media feature reflects whether the user's OS or browser prefers a dark color theme.",
+      "options": [
+        { "text": "Whether the monitor brightness is below 50%", "isCorrect": false },
+        { "text": "Whether the user's OS/browser preference is set to dark mode", "isCorrect": true },
+        { "text": "Whether the page uses Tailwind CSS", "isCorrect": false },
+        { "text": "Whether hardware acceleration is enabled", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What creates a new CSS stacking context, affecting how z-index layers behave?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "Properties like position: relative/fixed with z-index, opacity < 1, transform, or filter establish a new stacking context.",
+      "options": [
+        { "text": "Setting color: red on a paragraph", "isCorrect": false },
+        { "text": "Adding margin-top: 16px to a block", "isCorrect": false },
+        { "text": "Setting opacity < 1, transform, or position with a non-auto z-index", "isCorrect": true },
+        { "text": "Changing font-weight to 700", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Why does 'height: 100%' often fail to stretch a child div unless its parent has a definite height?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "Percentage heights compute relative to the containing block's definite height; if the parent is auto-sized, 100% resolves to auto.",
+      "options": [
+        { "text": "CSS does not support % units on height", "isCorrect": false },
+        { "text": "100% only works on inline elements", "isCorrect": false },
+        { "text": "height: 100% defaults to 100px in HTML5", "isCorrect": false },
+        { "text": "Percentage heights require the containing block to have an explicit/definite height", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What is the purpose of 'min-width: 0' on a flex or grid item containing long truncated text?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "Flex and grid items default to min-width: auto, which prevents shrinking below content size; min-width: 0 lets text-overflow: ellipsis work.",
+      "options": [
+        { "text": "Overrides default min-width: auto so the item can shrink and truncate/wrap cleanly", "isCorrect": true },
+        { "text": "Hides the flex item completely", "isCorrect": false },
+        { "text": "Forces the flex item to take 100vw width", "isCorrect": false },
+        { "text": "Disables flexbox wrapping on all siblings", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "In CSS Custom Properties, how does '--accent: #4f46e5;' differ from a Sass $accent variable?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "CSS custom properties participate in the DOM cascade and can be updated dynamically at runtime (e.g., for dark mode) without recompiling.",
+      "options": [
+        { "text": "CSS custom properties cannot hold color hex values", "isCorrect": false },
+        { "text": "CSS custom properties cascade through the DOM and can be changed live at runtime", "isCorrect": true },
+        { "text": "Sass variables work directly in the browser without compilation", "isCorrect": false },
+        { "text": "CSS custom properties only work inside @keyframes", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the difference between '<script defer>' and '<script async>' in HTML?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "Both download asynchronously, but defer executes in document order after HTML parsing completes, whereas async executes immediately upon download.",
+      "options": [
+        { "text": "defer blocks HTML parsing while downloading", "isCorrect": false },
+        { "text": "async guarantees scripts run in exact HTML order", "isCorrect": false },
+        { "text": "defer preserves script order and runs after parsing; async runs immediately once downloaded", "isCorrect": true },
+        { "text": "defer only works for inline scripts", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which CSS rule prevents Cumulative Layout Shift (CLS) when loading responsive images?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "Providing explicit width/height attributes or CSS aspect-ratio lets the browser reserve space before the image finishes downloading.",
+      "options": [
+        { "text": "Omitting width and height attributes", "isCorrect": false },
+        { "text": "Using display: inline on <img>", "isCorrect": false },
+        { "text": "Setting z-index: 999 on <img>", "isCorrect": false },
+        { "text": "Providing width/height attributes or CSS aspect-ratio to reserve layout space", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "Why does 'overflow: hidden' on an ancestor break 'position: sticky' inside it?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "A sticky element sticks relative to its nearest scrolling ancestor; overflow: hidden creates a scroll container that traps sticking within that ancestor.",
+      "options": [
+        { "text": "overflow: hidden establishes a scroll container, making sticky attach to that box instead of the viewport", "isCorrect": true },
+        { "text": "overflow: hidden disables CSS Grid", "isCorrect": false },
+        { "text": "overflow: hidden converts position: sticky to position: static", "isCorrect": false },
+        { "text": "Browsers ignore sticky elements whenever padding is non-zero", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which ARIA pattern correctly builds an accessible modal dialog?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "A modal requires role=\"dialog\", aria-modal=\"true\", a labelled heading (aria-labelledby), Escape key dismissal, and focus management.",
+      "options": [
+        { "text": "A <div> with z-index: 50 and no ARIA attributes", "isCorrect": false },
+        { "text": "role=\"dialog\", aria-modal=\"true\", aria-labelledby, focus management, and Escape close", "isCorrect": true },
+        { "text": "aria-hidden=\"true\" on the dialog itself", "isCorrect": false },
+        { "text": "role=\"tooltip\" with display: inline", "isCorrect": false }
+      ]
+    }
+  ]
+}

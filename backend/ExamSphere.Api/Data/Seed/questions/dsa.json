@@ -1,0 +1,366 @@
+{
+  "subjectCode": "DSA",
+  "subjectName": "Data Structures & Algorithms",
+  "questions": [
+    {
+      "text": "What is the worst-case time complexity of binary search on a sorted array of n elements?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "Binary search halves the search interval on each comparison, taking O(log n) time.",
+      "options": [
+        { "text": "O(log n)", "isCorrect": true },
+        { "text": "O(n)", "isCorrect": false },
+        { "text": "O(n log n)", "isCorrect": false },
+        { "text": "O(1)", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which data structure follows Last-In, First-Out (LIFO) ordering?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "A Stack pushes and pops from the same top end, enforcing LIFO order.",
+      "options": [
+        { "text": "Queue", "isCorrect": false },
+        { "text": "Stack", "isCorrect": true },
+        { "text": "Min-Heap", "isCorrect": false },
+        { "text": "Hash Table", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which data structure is naturally used to implement Breadth-First Search (BFS)?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "BFS explores vertices level by level using a FIFO Queue.",
+      "options": [
+        { "text": "Stack", "isCorrect": false },
+        { "text": "Trie", "isCorrect": false },
+        { "text": "Queue", "isCorrect": true },
+        { "text": "Disjoint Set", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which traversal of a Binary Search Tree (BST) visits keys in non-decreasing sorted order?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "In-order traversal visits Left subtree, Root, then Right subtree, producing sorted keys in a BST.",
+      "options": [
+        { "text": "Pre-order", "isCorrect": false },
+        { "text": "Post-order", "isCorrect": false },
+        { "text": "Level-order", "isCorrect": false },
+        { "text": "In-order", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What is the average-case time complexity of inserting or looking up a key in a hash table?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "With a good hash function and bounded load factor, hash table operations take O(1) expected time.",
+      "options": [
+        { "text": "O(1)", "isCorrect": true },
+        { "text": "O(log n)", "isCorrect": false },
+        { "text": "O(n)", "isCorrect": false },
+        { "text": "O(n^2)", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the time complexity of accessing the k-th element in a contiguous array by index?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "Arrays compute baseAddress + k * elementSize directly in O(1) time.",
+      "options": [
+        { "text": "O(k)", "isCorrect": false },
+        { "text": "O(1)", "isCorrect": true },
+        { "text": "O(log n)", "isCorrect": false },
+        { "text": "O(n)", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "How many edges does a tree with V vertices always have?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "Any connected acyclic undirected graph (tree) with V vertices has exactly V - 1 edges.",
+      "options": [
+        { "text": "V", "isCorrect": false },
+        { "text": "V + 1", "isCorrect": false },
+        { "text": "V - 1", "isCorrect": true },
+        { "text": "2V", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which sorting algorithm always runs in O(n log n) time in best, average, and worst cases?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "Merge Sort always divides in half and merges linearly, guaranteeing O(n log n) worst-case time.",
+      "options": [
+        { "text": "Quick Sort", "isCorrect": false },
+        { "text": "Insertion Sort", "isCorrect": false },
+        { "text": "Bubble Sort", "isCorrect": false },
+        { "text": "Merge Sort", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What is the time complexity of peeking at the minimum element in a Binary Min-Heap?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "The minimum element sits at the heap root (index 0), giving O(1) peek access.",
+      "options": [
+        { "text": "O(1)", "isCorrect": true },
+        { "text": "O(log n)", "isCorrect": false },
+        { "text": "O(n)", "isCorrect": false },
+        { "text": "O(n log n)", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which algorithm is best suited to find the connected components or detect cycles in an undirected graph as edges arrive?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "Disjoint Set Union (Union-Find) tracks connected components and detects cycles in near-constant amortized time.",
+      "options": [
+        { "text": "Binary Search", "isCorrect": false },
+        { "text": "Disjoint Set Union (Union-Find)", "isCorrect": true },
+        { "text": "Counting Sort", "isCorrect": false },
+        { "text": "Rabin-Karp", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Why does Quick Sort degrade to O(n^2) worst-case time?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "If every pivot is the smallest or largest element, partitions become (n - 1) and 0, creating n recursion levels.",
+      "options": [
+        { "text": "Because it allocates an extra O(n^2) matrix", "isCorrect": false },
+        { "text": "Because merging takes O(n^2) comparisons", "isCorrect": false },
+        { "text": "When pivot choices repeatedly produce maximally unbalanced partitions of size n - 1 and 0", "isCorrect": true },
+        { "text": "When all array elements are distinct", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the amortized time complexity of appending n elements to a dynamic array that doubles capacity when full?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Doubling capacity keeps total copied elements below 2n across n appends, giving O(1) amortized cost per append.",
+      "options": [
+        { "text": "O(n) per append", "isCorrect": false },
+        { "text": "O(log n) per append", "isCorrect": false },
+        { "text": "O(n log n) per append", "isCorrect": false },
+        { "text": "O(1) per append", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "Which data structure most efficiently supports prefix autocomplete over a dictionary of strings?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "A Trie indexes strings character by character so all words sharing a prefix lie in one subtree.",
+      "options": [
+        { "text": "Trie (Prefix Tree)", "isCorrect": true },
+        { "text": "Circular Queue", "isCorrect": false },
+        { "text": "Min-Heap", "isCorrect": false },
+        { "text": "Doubly Linked List", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which shortest-path algorithm works correctly on graphs with non-negative edge weights in O((V + E) log V) with a binary heap?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Dijkstra's algorithm greedily settles the closest vertex using a min-priority queue assuming non-negative weights.",
+      "options": [
+        { "text": "Prim's algorithm", "isCorrect": false },
+        { "text": "Dijkstra's algorithm", "isCorrect": true },
+        { "text": "Kruskal's algorithm", "isCorrect": false },
+        { "text": "Topological sort", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What condition must hold for a directed graph to admit a valid topological ordering?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Only a Directed Acyclic Graph (DAG) has a linear ordering where every edge u -> v has u before v.",
+      "options": [
+        { "text": "It must be undirected", "isCorrect": false },
+        { "text": "All edge weights must be positive", "isCorrect": false },
+        { "text": "It must be acyclic (a DAG)", "isCorrect": true },
+        { "text": "Every vertex must have equal in-degree and out-degree", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What does Floyd's Cycle Detection (tortoise and hare) algorithm use for space complexity?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Using two pointers moving at speeds 1 and 2 detects a linked-list cycle in O(1) auxiliary space.",
+      "options": [
+        { "text": "O(n)", "isCorrect": false },
+        { "text": "O(log n)", "isCorrect": false },
+        { "text": "O(n^2)", "isCorrect": false },
+        { "text": "O(1)", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What is the time complexity of building a binary heap in place from an unsorted array of n elements (Floyd's heapify)?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Bottom-up heapify sifts down from n/2 to 0, taking O(n) linear time overall.",
+      "options": [
+        { "text": "O(n)", "isCorrect": true },
+        { "text": "O(n log n)", "isCorrect": false },
+        { "text": "O(log n)", "isCorrect": false },
+        { "text": "O(n^2)", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which property defines a 'stable' sorting algorithm?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "A stable sort preserves the original relative order of elements that have equal sort keys.",
+      "options": [
+        { "text": "It uses O(1) extra memory", "isCorrect": false },
+        { "text": "Equal-key elements preserve their original relative order", "isCorrect": true },
+        { "text": "It never swaps adjacent items", "isCorrect": false },
+        { "text": "It only sorts integers", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which data structure combination implements an LRU Cache with O(1) get and O(1) put?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "A hash map gives O(1) node lookup while a doubly linked list gives O(1) move-to-front and tail eviction.",
+      "options": [
+        { "text": "Stack + Binary Search Tree", "isCorrect": false },
+        { "text": "Min-Heap + Singly Linked List", "isCorrect": false },
+        { "text": "Hash Map + Doubly Linked List", "isCorrect": true },
+        { "text": "Trie + Adjacency Matrix", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the time complexity of Kadane's algorithm for finding the maximum subarray sum?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Kadane's algorithm makes a single linear pass tracking the best ending-here sum in O(n) time and O(1) space.",
+      "options": [
+        { "text": "O(n^2)", "isCorrect": false },
+        { "text": "O(n log n)", "isCorrect": false },
+        { "text": "O(log n)", "isCorrect": false },
+        { "text": "O(n)", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "When is the Sliding Window technique applicable on an array?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Sliding window works for contiguous subarrays/substrings when expanding/shrinking endpoints monotonically updates the window condition.",
+      "options": [
+        { "text": "Contiguous subarray/substring problems where window state updates incrementally as pointers advance", "isCorrect": true },
+        { "text": "Finding arbitrary non-contiguous subsequences in unsorted graphs", "isCorrect": false },
+        { "text": "Computing all-pairs shortest paths with negative cycles", "isCorrect": false },
+        { "text": "Rotating a balanced AVL tree", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the space complexity of storing a sparse graph with V vertices and E edges using an adjacency list vs an adjacency matrix?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "An adjacency list uses O(V + E) space, whereas an adjacency matrix always allocates O(V^2).",
+      "options": [
+        { "text": "O(V^2) for adjacency list, O(V + E) for adjacency matrix", "isCorrect": false },
+        { "text": "O(V + E) for adjacency list, O(V^2) for adjacency matrix", "isCorrect": true },
+        { "text": "O(E log V) for both", "isCorrect": false },
+        { "text": "O(V) for both", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Why does Dijkstra's algorithm fail on graphs containing negative edge weights?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "Dijkstra assumes once a vertex is popped with minimum distance, no future path through unvisited vertices can shorten it; negative edges break this invariant.",
+      "options": [
+        { "text": "Priority queues cannot store negative integers", "isCorrect": false },
+        { "text": "Negative weights turn undirected edges into directed cycles", "isCorrect": false },
+        { "text": "A later path using a negative edge can reduce an already-settled vertex's distance", "isCorrect": true },
+        { "text": "Adjacency lists forbid negative weights", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which algorithm computes single-source shortest paths while supporting negative edge weights and detecting negative-weight cycles?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "Bellman-Ford relaxes all E edges V - 1 times and checks on a V-th pass for negative cycles.",
+      "options": [
+        { "text": "Kruskal's algorithm", "isCorrect": false },
+        { "text": "Prim's algorithm", "isCorrect": false },
+        { "text": "Kahn's algorithm", "isCorrect": false },
+        { "text": "Bellman-Ford algorithm", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What is the worst-case time complexity of each operation in Union-Find using both path compression and union by rank?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "Combining path compression and union by rank yields O(alpha(n)) amortized time per operation, where alpha is the inverse Ackermann function.",
+      "options": [
+        { "text": "O(alpha(n)) amortized (inverse Ackermann, effectively constant)", "isCorrect": true },
+        { "text": "O(n) amortized", "isCorrect": false },
+        { "text": "O(log^2 n) amortized", "isCorrect": false },
+        { "text": "O(sqrt(n)) amortized", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "In the 0/1 Knapsack problem with n items and integer capacity W, what is the dynamic programming time complexity?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "Standard bottom-up DP fills a state space of size n x W, taking O(nW) pseudo-polynomial time.",
+      "options": [
+        { "text": "O(n log W)", "isCorrect": false },
+        { "text": "O(nW) pseudo-polynomial time", "isCorrect": true },
+        { "text": "O(n + W)", "isCorrect": false },
+        { "text": "O(W^2)", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What does a Monotonic Stack find in O(n) time across an array of n integers?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "Each element is pushed and popped at most once, solving Next Greater/Smaller Element and largest histogram rectangle in O(n).",
+      "options": [
+        { "text": "All-pairs shortest paths", "isCorrect": false },
+        { "text": "Prime factorization of each array item", "isCorrect": false },
+        { "text": "Nearest greater/smaller element to the left or right for every index in O(n)", "isCorrect": true },
+        { "text": "Minimum spanning tree of a weighted graph", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which algorithm builds a Minimum Spanning Tree by sorting all edges by weight and greedily adding edges that do not form a cycle?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "Kruskal's algorithm sorts edges in O(E log E) and joins components using Union-Find.",
+      "options": [
+        { "text": "Bellman-Ford", "isCorrect": false },
+        { "text": "Floyd-Warshall", "isCorrect": false },
+        { "text": "Tarjan's SCC", "isCorrect": false },
+        { "text": "Kruskal's algorithm", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What is the time complexity of finding the Lowest Common Ancestor (LCA) of two nodes in a rooted tree of n nodes after O(n log n) binary-lifting preprocessing?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "Binary lifting stores 2^k-th ancestors and answers each LCA query in O(log n) time.",
+      "options": [
+        { "text": "O(log n) per query", "isCorrect": true },
+        { "text": "O(n) per query", "isCorrect": false },
+        { "text": "O(n^2) per query", "isCorrect": false },
+        { "text": "O(n log n) per query", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Why is the KMP (Knuth-Morris-Pratt) string-matching algorithm O(n + m) in the worst case?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "KMP precomputes the Longest Proper Prefix-Suffix (LPS) table in O(m) so the text pointer never moves backward on mismatches.",
+      "options": [
+        { "text": "It hashes every substring using floating point math", "isCorrect": false },
+        { "text": "Its prefix function (LPS table) ensures the text index never backtracks on mismatch", "isCorrect": true },
+        { "text": "It sorts the pattern characters before matching", "isCorrect": false },
+        { "text": "It checks only the first and last character of the pattern", "isCorrect": false }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,366 @@
+{
+  "subjectCode": "JAVA",
+  "subjectName": "Java",
+  "questions": [
+    {
+      "text": "Which keyword is used to inherit from a class in Java?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "A subclass uses 'extends' to inherit from a superclass, and 'implements' for interfaces.",
+      "options": [
+        { "text": "extends", "isCorrect": true },
+        { "text": "implements", "isCorrect": false },
+        { "text": "inherits", "isCorrect": false },
+        { "text": "super", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the size in bits of the 'int' primitive type in Java?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "Java specifies int as a signed 32-bit two's-complement integer across all platforms.",
+      "options": [
+        { "text": "16 bits", "isCorrect": false },
+        { "text": "32 bits", "isCorrect": true },
+        { "text": "64 bits", "isCorrect": false },
+        { "text": "8 bits", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of System.out.println(10 / 3); in Java?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "Dividing two int values performs integer division, yielding 3.",
+      "options": [
+        { "text": "3.3333", "isCorrect": false },
+        { "text": "4", "isCorrect": false },
+        { "text": "3", "isCorrect": true },
+        { "text": "3.0", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which keyword prevents a Java method from being overridden by subclasses?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "Declaring a method final forbids overriding in derived classes.",
+      "options": [
+        { "text": "const", "isCorrect": false },
+        { "text": "private", "isCorrect": false },
+        { "text": "abstract", "isCorrect": false },
+        { "text": "final", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What is the output of System.out.println(\"Java\".length());?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "\"Java\" has 4 characters, so String.length() returns 4.",
+      "options": [
+        { "text": "4", "isCorrect": true },
+        { "text": "3", "isCorrect": false },
+        { "text": "5", "isCorrect": false },
+        { "text": "8", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which collection maintains insertion order and allows duplicate elements?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "ArrayList implements List, preserving insertion order and permitting duplicates.",
+      "options": [
+        { "text": "HashSet", "isCorrect": false },
+        { "text": "ArrayList", "isCorrect": true },
+        { "text": "TreeSet", "isCorrect": false },
+        { "text": "HashMap", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which method is the entry point of a standalone Java application?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "The JVM invokes public static void main(String[] args) to start execution.",
+      "options": [
+        { "text": "public void start()", "isCorrect": false },
+        { "text": "public static int run(String[] args)", "isCorrect": false },
+        { "text": "public static void main(String[] args)", "isCorrect": true },
+        { "text": "private static void init()", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which statement compares the character contents of two Java String objects reliably?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "s1.equals(s2) compares string contents, whereas == compares object references.",
+      "options": [
+        { "text": "s1 == s2", "isCorrect": false },
+        { "text": "s1 === s2", "isCorrect": false },
+        { "text": "s1.same(s2)", "isCorrect": false },
+        { "text": "s1.equals(s2)", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What is the default value of an uninitialized boolean instance field in a Java class?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "Instance boolean fields default to false when no explicit value is assigned.",
+      "options": [
+        { "text": "false", "isCorrect": true },
+        { "text": "true", "isCorrect": false },
+        { "text": "null", "isCorrect": false },
+        { "text": "Compile error", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which block in exception handling always runs regardless of whether an exception was thrown?",
+      "difficulty": "Easy",
+      "marks": 1,
+      "explanation": "The finally block executes after try/catch completes (unless the JVM exits).",
+      "options": [
+        { "text": "catch", "isCorrect": false },
+        { "text": "finally", "isCorrect": true },
+        { "text": "throws", "isCorrect": false },
+        { "text": "assert", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of:\nString s1 = new String(\"hi\");\nString s2 = new String(\"hi\");\nSystem.out.println((s1 == s2) + \" \" + s1.equals(s2));",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "new String creates two distinct objects (== is false) with identical contents (equals is true).",
+      "options": [
+        { "text": "true true", "isCorrect": false },
+        { "text": "false false", "isCorrect": false },
+        { "text": "false true", "isCorrect": true },
+        { "text": "true false", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which Java 17 feature lets a class hierarchy restrict which subclasses are permitted to extend it?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Sealed classes use 'sealed' and 'permits' to whitelist allowed direct subclasses.",
+      "options": [
+        { "text": "var local inference", "isCorrect": false },
+        { "text": "Anonymous inner classes", "isCorrect": false },
+        { "text": "Default interface methods", "isCorrect": false },
+        { "text": "Sealed classes (sealed / permits)", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What is the output of:\nList<Integer> nums = List.of(1, 2, 3, 4);\nlong count = nums.stream().filter(n -> n > 2).count();\nSystem.out.println(count);",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Numbers greater than 2 are 3 and 4, so count() returns 2.",
+      "options": [
+        { "text": "2", "isCorrect": true },
+        { "text": "3", "isCorrect": false },
+        { "text": "4", "isCorrect": false },
+        { "text": "7", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What distinguishes a checked exception from an unchecked exception in Java?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Checked exceptions must be caught or declared with 'throws', whereas RuntimeException subclasses need not be.",
+      "options": [
+        { "text": "Checked exceptions cannot be caught in a try/catch block", "isCorrect": false },
+        { "text": "Checked exceptions must be caught or declared in the method's throws clause", "isCorrect": true },
+        { "text": "Unchecked exceptions extend IOException", "isCorrect": false },
+        { "text": "Checked exceptions terminate the JVM immediately", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What happens if you try to call .add(4) on a list created by List.of(1, 2, 3)?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "List.of returns an unmodifiable list, so mutating it throws UnsupportedOperationException.",
+      "options": [
+        { "text": "4 is appended cleanly", "isCorrect": false },
+        { "text": "It silently ignores the call", "isCorrect": false },
+        { "text": "Throws UnsupportedOperationException", "isCorrect": true },
+        { "text": "Compile-time error", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of:\nStringBuilder sb = new StringBuilder(\"ab\");\nsb.append(\"cd\").reverse();\nSystem.out.println(sb);",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Appending \"cd\" gives \"abcd\", and reverse() mutates it in place to \"dcba\".",
+      "options": [
+        { "text": "abcd", "isCorrect": false },
+        { "text": "bacd", "isCorrect": false },
+        { "text": "cdab", "isCorrect": false },
+        { "text": "dcba", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What does try-with-resources require on the declared resource type?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "The resource must implement java.lang.AutoCloseable (which Closeable extends).",
+      "options": [
+        { "text": "Implementing AutoCloseable", "isCorrect": true },
+        { "text": "Implementing Serializable", "isCorrect": false },
+        { "text": "Extending Thread", "isCorrect": false },
+        { "text": "Implementing Cloneable", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of:\nOptional<String> opt = Optional.empty();\nSystem.out.println(opt.orElse(\"fallback\"));",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "orElse returns the provided default \"fallback\" when the Optional is empty.",
+      "options": [
+        { "text": "null", "isCorrect": false },
+        { "text": "fallback", "isCorrect": true },
+        { "text": "Throws NoSuchElementException", "isCorrect": false },
+        { "text": "Optional.empty", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Which contract must hold between equals() and hashCode() in Java?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "If a.equals(b) is true, a.hashCode() must equal b.hashCode() for hash-based collections to work.",
+      "options": [
+        { "text": "Different objects must never share the same hashCode", "isCorrect": false },
+        { "text": "hashCode() must return a negative value when equals() is false", "isCorrect": false },
+        { "text": "If two objects are equal according to equals(), they must return the same hashCode()", "isCorrect": true },
+        { "text": "equals() is ignored by HashMap if hashCode() is overridden", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of:\nrecord User(String name, int age) {}\nvar u = new User(\"Ananya\", 21);\nSystem.out.println(u.name() + \":\" + u.age());",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Java 17 records generate accessor methods matching component names: name() and age().",
+      "options": [
+        { "text": "Compile error: getter must be getName()", "isCorrect": false },
+        { "text": "User[name=Ananya]", "isCorrect": false },
+        { "text": "null:0", "isCorrect": false },
+        { "text": "Ananya:21", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What does the 'volatile' keyword guarantee for a shared field in Java?",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "volatile ensures reads/writes go directly to main memory and establishes happens-before visibility across threads.",
+      "options": [
+        { "text": "Cross-thread visibility and ordering of reads/writes to that variable", "isCorrect": true },
+        { "text": "Atomicity of compound operations like count++", "isCorrect": false },
+        { "text": "Mutual exclusion like a synchronized block", "isCorrect": false },
+        { "text": "Immutable field behavior after construction", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of:\nint x = 5;\nint y = switch (x) {\n    case 1, 2 -> 10;\n    case 5 -> 50;\n    default -> 0;\n};\nSystem.out.println(y);",
+      "difficulty": "Medium",
+      "marks": 2,
+      "explanation": "Arrow switch expressions return the matching branch value directly without fall-through.",
+      "options": [
+        { "text": "10", "isCorrect": false },
+        { "text": "50", "isCorrect": true },
+        { "text": "0", "isCorrect": false },
+        { "text": "Compile error", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of:\nInteger a = 127, b = 127;\nInteger c = 128, d = 128;\nSystem.out.println((a == b) + \" \" + (c == d));",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "Java caches boxed Integer instances from -128 to 127, so 127 shares one object while 128 creates two distinct objects.",
+      "options": [
+        { "text": "true true", "isCorrect": false },
+        { "text": "false false", "isCorrect": false },
+        { "text": "true false", "isCorrect": true },
+        { "text": "false true", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "Why does 'List<String>' fail to assign to 'List<Object>' in Java generics?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "Java generics are invariant: List<String> is not a subtype of List<Object>, preventing heap pollution.",
+      "options": [
+        { "text": "String does not extend Object", "isCorrect": false },
+        { "text": "Lists only hold primitive types", "isCorrect": false },
+        { "text": "Type erasure removes String at compile time", "isCorrect": false },
+        { "text": "Generics are invariant in Java to preserve type safety against inserting non-Strings", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "What is the output of:\nclass Parent {\n    String msg() { return \"P\"; }\n}\nclass Child extends Parent {\n    @Override String msg() { return \"C\"; }\n}\nParent p = new Child();\nSystem.out.println(p.msg());",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "Instance methods in Java are dynamically dispatched on the runtime object type (Child).",
+      "options": [
+        { "text": "C", "isCorrect": true },
+        { "text": "P", "isCorrect": false },
+        { "text": "PC", "isCorrect": false },
+        { "text": "Compile error", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of:\nclass A {\n    static String tag() { return \"A\"; }\n}\nclass B extends A {\n    static String tag() { return \"B\"; }\n}\nA ref = new B();\nSystem.out.println(ref.tag());",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "Static methods are bound at compile time by the reference type (A), not polymorphically.",
+      "options": [
+        { "text": "B", "isCorrect": false },
+        { "text": "A", "isCorrect": true },
+        { "text": "Compile error", "isCorrect": false },
+        { "text": "Throws ClassCastException", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What happens in a ConcurrentHashMap when one thread iterates its keySet while another thread inserts a new entry?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "ConcurrentHashMap iterators are weakly consistent and do not throw ConcurrentModificationException.",
+      "options": [
+        { "text": "It always throws ConcurrentModificationException", "isCorrect": false },
+        { "text": "It locks the entire JVM until iteration finishes", "isCorrect": false },
+        { "text": "It uses weakly consistent iteration without throwing ConcurrentModificationException", "isCorrect": true },
+        { "text": "It clears the map automatically", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of:\nint r = 0;\ntry {\n    r = 1;\n    throw new RuntimeException();\n} catch (RuntimeException e) {\n    r = 2;\n} finally {\n    r = 3;\n}\nSystem.out.println(r);",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "catch sets r to 2, then finally runs and updates r to 3 before printing.",
+      "options": [
+        { "text": "1", "isCorrect": false },
+        { "text": "2", "isCorrect": false },
+        { "text": "0", "isCorrect": false },
+        { "text": "3", "isCorrect": true }
+      ]
+    },
+    {
+      "text": "In Java generics, when should you use 'List<? extends Number>' vs 'List<? super Integer>'?",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "By the PECS principle (Producer Extends, Consumer Super), ? extends reads Number safely and ? super accepts Integer writes.",
+      "options": [
+        { "text": "Use ? extends when reading Number values (producer) and ? super when adding Integer values (consumer)", "isCorrect": true },
+        { "text": "Use ? extends when adding values and ? super when reading", "isCorrect": false },
+        { "text": "? extends and ? super behave identically at runtime", "isCorrect": false },
+        { "text": "? super only works with primitive arrays", "isCorrect": false }
+      ]
+    },
+    {
+      "text": "What is the output of:\nvar stream = Stream.of(1, 2, 3).peek(System.out::print);\nSystem.out.print(\"-\");\nstream.forEach(x -> {});",
+      "difficulty": "Hard",
+      "marks": 3,
+      "explanation": "Intermediate operations like peek are lazy and only execute when the terminal operation forEach runs, so '-' prints first.",
+      "options": [
+        { "text": "123-", "isCorrect": false },
+        { "text": "-123", "isCorrect": true },
+        { "text": "-", "isCorrect": false },
+        { "text": "1-23", "isCorrect": false }
+      ]
+    }
+  ]
+}
