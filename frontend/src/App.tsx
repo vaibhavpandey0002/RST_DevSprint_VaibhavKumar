@@ -19,12 +19,18 @@ import { MyExamsPage } from './pages/student/MyExamsPage';
 import { ExamInstructionsPage } from './pages/student/ExamInstructionsPage';
 import { ExamTakingPage } from './pages/student/ExamTakingPage';
 import { StudentResultsPage } from './pages/student/StudentResultsPage';
+import { StudentDashboardPage } from './pages/student/StudentDashboardPage';
+import { StudentSubjectsPage } from './pages/student/StudentSubjectsPage';
+import { StudentSchedulePage } from './pages/student/StudentSchedulePage';
+import { StudentPerformancePage } from './pages/student/StudentPerformancePage';
+import { StudentSystemCheckPage } from './pages/student/StudentSystemCheckPage';
+import { NotificationsPage } from './pages/NotificationsPage';
 
 function HomeRedirect() {
   const { isAuthenticated, isLoading, user } = useAuth();
   if (isLoading) return null;
   if (!isAuthenticated || !user) return <Navigate to="/login" replace />;
-  return <Navigate to={user.role === 'Student' ? '/student/exams' : '/dashboard'} replace />;
+  return <Navigate to={user.role === 'Student' ? '/student/dashboard' : '/dashboard'} replace />;
 }
 
 export default function App() {
@@ -113,10 +119,66 @@ export default function App() {
           />
 
           <Route
+            path="/student/dashboard"
+            element={
+              <ProtectedRoute allowedRoles={['Student']}>
+                <StudentDashboardPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
             path="/student/exams"
             element={
               <ProtectedRoute allowedRoles={['Student']}>
                 <MyExamsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/student/subjects"
+            element={
+              <ProtectedRoute allowedRoles={['Student']}>
+                <StudentSubjectsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/student/schedule"
+            element={
+              <ProtectedRoute allowedRoles={['Student']}>
+                <StudentSchedulePage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/student/performance"
+            element={
+              <ProtectedRoute allowedRoles={['Student']}>
+                <StudentPerformancePage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/student/notifications"
+            element={
+              <ProtectedRoute allowedRoles={['Student']}>
+                <NotificationsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/student/system-check"
+            element={
+              <ProtectedRoute allowedRoles={['Student']}>
+                <StudentSystemCheckPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/notifications"
+            element={
+              <ProtectedRoute allowedRoles={['Administrator', 'Examiner']}>
+                <NotificationsPage />
               </ProtectedRoute>
             }
           />

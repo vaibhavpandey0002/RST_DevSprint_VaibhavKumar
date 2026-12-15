@@ -58,7 +58,7 @@ export function LoginPage() {
   });
 
   if (!isLoading && isAuthenticated && user) {
-    return <Navigate to={user.role === 'Student' ? '/student/exams' : '/dashboard'} replace />;
+    return <Navigate to={user.role === 'Student' ? '/student/dashboard' : '/dashboard'} replace />;
   }
 
   const fillDemo = (email: string, password: string) => {
@@ -73,7 +73,7 @@ export function LoginPage() {
     try {
       const profile = await login(data.email, data.password, data.rememberMe);
       toast.success(`Welcome back, ${profile.fullName}`);
-      navigate(profile.role === 'Student' ? '/student/exams' : '/dashboard', { replace: true });
+      navigate(profile.role === 'Student' ? '/student/dashboard' : '/dashboard', { replace: true });
     } catch (err) {
       const msg = getApiErrorMessage(err, 'Invalid email or password.');
       setServerError(msg);

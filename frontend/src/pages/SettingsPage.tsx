@@ -4,16 +4,18 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import toast from 'react-hot-toast';
 import { useNavigate } from 'react-router-dom';
-import { Globe, KeyRound, Monitor, Moon, PanelLeft, Sun, User } from 'lucide-react';
+import { Globe, KeyRound, Monitor, Moon, PanelLeft, Sparkles, Sun, User } from 'lucide-react';
 import { authApi } from '../api/endpoints';
 import { useAuth } from '../store/AuthContext';
-import { useTheme, type ThemeMode } from '../store/ThemeContext';
+import { useTheme, type DensityMode, type ThemeMode } from '../store/ThemeContext';
 import { useServerClock } from '../hooks/useServerClock';
 import { formatUtcInTimezone } from '../utils/time';
 import { getApiErrorMessage } from '../utils/errors';
+import { Avatar } from '../components/ui/Avatar';
 import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
 import { Badge } from '../components/ui/Badge';
+import { SegmentedControl } from '../components/ui/SegmentedControl';
 
 const changePasswordSchema = z
   .object({
@@ -49,7 +51,7 @@ function computeStrength(pw: string): { score: number; label: string; color: str
 
 export function SettingsPage() {
   const { user, logout } = useAuth();
-  const { theme, setTheme, sidebarCollapsed, setSidebarCollapsed } = useTheme();
+  const { theme, setTheme, sidebarCollapsed, setSidebarCollapsed, density, setDensity, reduceMotion, setReduceMotion } = useTheme();
   const { displayTimezone } = useServerClock();
   const navigate = useNavigate();
   const [serverError, setServerError] = useState<string | null>(null);
@@ -100,13 +102,13 @@ export function SettingsPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Profile Card */}
-        <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm space-y-4">
+        <section className="surface-card rounded-2xl p-6 space-y-4">
           <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-indigo-50 dark:bg-indigo-950/60 p-2.5 text-indigo-600 dark:text-indigo-400">
-              <User className="w-5 h-5" />
-            </div>
+            <Avatar name={user?.fullName ?? 'User'} size="lg" />
             <div>
-              <h2 className="text-base font-semibold">Profile</h2>
+              <h2 className="text-base font-semibold flex items-center gap-2">
+                <User className="w-4 h-4 text-indigo-500" /> Profile
+              </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400">Your ExamSphere account details</p>
             </div>
           </div>
@@ -194,6 +196,55 @@ export function SettingsPage() {
               <span
                 className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition ${
                   sidebarCollapsed ? 'translate-x-5' : 'translate-x-0'
+                }`}
+              />
+            </button>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 dark:border-slate-800 p-3.5">
+            <div>
+              <p className="text-sm font-medium">Interface density</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Adjust card padding across tables and views</p>
+            </div>
+            <SegmentedControl<DensityMode>
+              ariaLabel="Interface density"
+              value={density}
+              onChange={(d) => {
+                setDensity(d);
+                toast.success(`Density set to ${d}`);
+              }}
+              options={[
+                { value: 'comfortable', label: 'Comfortable' },
+                { value: 'compact', label: 'Compact' },
+              ]}
+            />
+          </div>
+
+          <div className="flex items-center justify-between rounded-xl border border-slate-200 dark:border-slate-800 p-3.5">
+            <div className="flex items-center gap-3">
+              <Sparkles className="w-4 h-4 text-slate-500" />
+              <div>
+                <p className="text-sm font-medium">Reduce motion</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">Minimize animations and disable celebratory confetti</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={reduceMotion}
+              aria-label="Toggle reduce motion"
+              onClick={() => {
+                const next = !reduceMotion;
+                setReduceMotion(next);
+                toast.success(next ? 'Reduced motion enabled' : 'Standard motion enabled');
+              }}
+              className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors ${
+                reduceMotion ? 'bg-indigo-600' : 'bg-slate-300 dark:bg-slate-700'
+              }`}
+            >
+              <span
+                className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition ${
+                  reduceMotion ? 'translate-x-5' : 'translate-x-0'
                 }`}
               />
             </button>

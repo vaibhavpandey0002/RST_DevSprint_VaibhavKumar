@@ -1,29 +1,28 @@
+import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { useNavigate } from 'react-router-dom';
-import { Award, CalendarClock, FileCheck2, Play, RotateCcw, ShieldAlert } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { FileCheck2, LayoutGrid, List, Search } from 'lucide-react';
 import { studentExamsApi } from '../../api/endpoints';
 import { useServerClock } from '../../hooks/useServerClock';
-import { formatUtcInTimezone } from '../../utils/time';
-import { Badge, type BadgeTone } from '../../components/ui/Badge';
-import { Button } from '../../components/ui/Button';
-import { Countdown } from '../../components/ui/Countdown';
+import { PageHeader } from '../../components/ui/Card';
+import { Tabs } from '../../components/ui/Tabs';
+import { Select } from '../../components/ui/Select';
+import { SegmentedControl } from '../../components/ui/SegmentedControl';
 import { CardSkeletonGrid } from '../../components/ui/Skeleton';
 import { EmptyState } from '../../components/ui/EmptyState';
-import type { StudentExamStatus } from '../../types';
-
-const statusTone: Record<StudentExamStatus, BadgeTone> = {
-  Upcoming: 'indigo',
-  Available: 'emerald',
-  InProgress: 'sky',
-  Completed: 'neutral',
-  Terminated: 'rose',
-  Missed: 'amber',
-};
+import { Button } from '../../components/ui/Button';
+import { ExamCard } from '../../components/exams/ExamCard';
 
 export function MyExamsPage() {
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { getServerNowMs, displayTimezone, syncFromServerTimestamp } = useServerClock();
+
+  const [statusTab, setStatusTab] = useState<string>('all');
+  const [search, setSearch] = useState('');
+  const [subjectFilter, setSubjectFilter] = useState<string>(() => searchParams.get('subject') ?? '');
+  const [sortBy, setSortBy] = useState<'soonest' | 'duration' | 'marks'>('soonest');
+  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
 
   const examsQ = useQuery({
     queryKey: ['student-exams'],
@@ -34,155 +33,182 @@ export function MyExamsPage() {
       }
       return list;
     },
-    refetchInterval: 30000,
+    refetchInterval: 30_000,
   });
+
+  const subjectOptions = useMemo(() => {
+    const seen = new Map<string, string>();
+    for (const exam of examsQ.data ?? []) {
+      seen.set(exam.subjectCode, `${exam.subjectCode} — ${exam.subjectName}`);
+    }
+    return [
+      { value: '', label: 'All Subjects' },
+      ...Array.from(seen.entries())
+        .sort((a, b) => a[0].localeCompare(b[0]))
+        .map(([value, label]) => ({ value, label })),
+    ];
+  }, [examsQ.data]);
+
+  const counts = useMemo(() => {
+    const items = examsQ.data ?? [];
+    return {
+      all: items.length,
+      Available: items.filter((e) => e.status === 'Available').length,
+      Upcoming: items.filter((e) => e.status === 'Upcoming').length,
+      InProgress: items.filter((e) => e.status === 'InProgress').length,
+      Completed: items.filter((e) => e.status === 'Completed').length,
+      Missed: items.filter((e) => e.status === 'Missed').length,
+      Terminated: items.filter((e) => e.status === 'Terminated').length,
+    };
+  }, [examsQ.data]);
+
+  const filteredExams = useMemo(() => {
+    let items = [...(examsQ.data ?? [])];
+
+    if (statusTab !== 'all') {
+      items = items.filter((e) => e.status === statusTab);
+    }
+    if (subjectFilter) {
+      items = items.filter((e) => e.subjectCode.toLowerCase() === subjectFilter.toLowerCase());
+    }
+    if (search.trim()) {
+      const q = search.trim().toLowerCase();
+      items = items.filter(
+        (e) =>
+          e.title.toLowerCase().includes(q) ||
+          e.subjectName.toLowerCase().includes(q) ||
+          e.subjectCode.toLowerCase().includes(q)
+      );
+    }
+
+    items.sort((a, b) => {
+      if (sortBy === 'duration') {
+        return (a.durationMinutes ?? 9999) - (b.durationMinutes ?? 9999);
+      }
+      if (sortBy === 'marks') {
+        return b.totalMarks - a.totalMarks;
+      }
+      return new Date(a.endTimeUtc).getTime() - new Date(b.endTimeUtc).getTime();
+    });
+
+    return items;
+  }, [examsQ.data, statusTab, subjectFilter, search, sortBy]);
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight">My Examinations</h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400">
-          All scheduled times are displayed in {displayTimezone} and synchronized with server UTC time.
-        </p>
+      <PageHeader
+        title="My Examinations"
+        subtitle={`Assigned assessments synchronized to server UTC (${displayTimezone}).`}
+        actions={
+          <SegmentedControl
+            value={viewMode}
+            onChange={setViewMode}
+            ariaLabel="Exam layout"
+            options={[
+              { value: 'grid', label: 'Cards', icon: <LayoutGrid className="w-3.5 h-3.5" /> },
+              { value: 'list', label: 'List', icon: <List className="w-3.5 h-3.5" /> },
+            ]}
+          />
+        }
+      />
+
+      {/* Status Filter Tabs */}
+      <div className="overflow-x-auto pb-1">
+        <Tabs
+          activeTab={statusTab}
+          onChange={setStatusTab}
+          tabs={[
+            { id: 'all', label: 'All', count: counts.all },
+            { id: 'Available', label: 'Available', count: counts.Available },
+            { id: 'InProgress', label: 'In Progress', count: counts.InProgress },
+            { id: 'Upcoming', label: 'Upcoming', count: counts.Upcoming },
+            { id: 'Completed', label: 'Completed', count: counts.Completed },
+            { id: 'Missed', label: 'Missed', count: counts.Missed },
+            { id: 'Terminated', label: 'Terminated', count: counts.Terminated },
+          ]}
+        />
+      </div>
+
+      {/* Search, Subject & Sort Controls */}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
+        <div className="md:col-span-2 relative">
+          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
+          <input
+            type="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search exams by title or subject..."
+            aria-label="Search assigned examinations"
+            className="w-full rounded-xl border border-slate-300 dark:border-slate-700/80 bg-white dark:bg-[#121A33] pl-10 pr-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+          />
+        </div>
+        <Select
+          aria-label="Filter by subject"
+          value={subjectFilter}
+          onChange={(e) => {
+            const val = e.target.value;
+            setSubjectFilter(val);
+            if (val) setSearchParams({ subject: val });
+            else setSearchParams({});
+          }}
+          options={subjectOptions}
+        />
+        <Select
+          aria-label="Sort exams"
+          value={sortBy}
+          onChange={(e) => setSortBy(e.target.value as 'soonest' | 'duration' | 'marks')}
+          options={[
+            { value: 'soonest', label: 'Sort: Soonest Closing' },
+            { value: 'duration', label: 'Sort: Shortest Duration' },
+            { value: 'marks', label: 'Sort: Highest Marks' },
+          ]}
+        />
       </div>
 
       {examsQ.isLoading ? (
         <CardSkeletonGrid count={4} />
-      ) : !examsQ.data || examsQ.data.length === 0 ? (
+      ) : examsQ.isError ? (
+        <EmptyState
+          title="Could not load examinations"
+          description="Check your connection and retry."
+          action={<Button onClick={() => examsQ.refetch()}>Retry</Button>}
+        />
+      ) : filteredExams.length === 0 ? (
         <EmptyState
           icon={<FileCheck2 className="w-6 h-6" />}
-          title="No assigned examinations"
-          description="You do not have any published examinations assigned to your account right now."
+          title="No matching examinations"
+          description="Try clearing your search or status filter."
+          action={
+            (statusTab !== 'all' || subjectFilter || search) ? (
+              <Button
+                variant="outline"
+                onClick={() => {
+                  setStatusTab('all');
+                  setSubjectFilter('');
+                  setSearch('');
+                  setSearchParams({});
+                }}
+              >
+                Reset Filters
+              </Button>
+            ) : undefined
+          }
         />
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {examsQ.data.map((exam, idx) => (
-            <motion.div
+        <div className={viewMode === 'grid' ? 'grid grid-cols-1 md:grid-cols-2 gap-5' : 'space-y-4'}>
+          {filteredExams.map((exam, idx) => (
+            <ExamCard
               key={exam.id}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: idx * 0.04 }}
-              className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm flex flex-col justify-between gap-5"
-            >
-              <div className="space-y-3">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <span className="text-xs font-mono font-semibold text-indigo-600 dark:text-indigo-400">
-                      {exam.subjectCode} · {exam.subjectName}
-                    </span>
-                    <h2 className="mt-1 text-lg font-bold">{exam.title}</h2>
-                  </div>
-                  <Badge tone={statusTone[exam.status]}>{exam.status}</Badge>
-                </div>
-
-                {exam.description && (
-                  <p className="text-sm text-slate-600 dark:text-slate-400 line-clamp-2">{exam.description}</p>
-                )}
-
-                <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3.5 text-xs space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-slate-500 flex items-center gap-1.5">
-                      <CalendarClock className="w-3.5 h-3.5" /> Window
-                    </span>
-                    <span className="font-mono">
-                      {formatUtcInTimezone(exam.startTimeUtc, displayTimezone)} →{' '}
-                      {formatUtcInTimezone(exam.endTimeUtc, displayTimezone)}
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-slate-500">Format</span>
-                    <span>
-                      {exam.timingMode === 'FixedWindow' ? 'Fixed Window' : `${exam.durationMinutes} min`} ·{' '}
-                      {exam.questionCount} questions · {exam.totalMarks} marks
-                    </span>
-                  </div>
-                  {exam.enforceProctoring && (
-                    <div className="flex items-center justify-between text-rose-600 dark:text-rose-400">
-                      <span className="flex items-center gap-1">
-                        <ShieldAlert className="w-3.5 h-3.5" /> Proctoring
-                      </span>
-                      <span>
-                        Max {exam.maxViolations} violation{exam.maxViolations > 1 ? 's' : ''} ·{' '}
-                        {exam.requireFullscreen ? 'Fullscreen required' : 'Monitored'}
-                      </span>
-                    </div>
-                  )}
-                </div>
-
-                {exam.status === 'Terminated' && exam.terminationReason && (
-                  <div className="rounded-xl border border-rose-200 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 px-3.5 py-2.5 text-xs text-rose-700 dark:text-rose-300">
-                    Terminated: {exam.terminationReason}
-                  </div>
-                )}
-              </div>
-
-              <div className="flex items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
-                {exam.status === 'Upcoming' ? (
-                  <>
-                    <div className="flex items-center gap-2 text-xs text-slate-500">
-                      <span>Starts in:</span>
-                      <Countdown
-                        targetUtc={exam.startTimeUtc}
-                        getServerNowMs={getServerNowMs}
-                        onExpire={() => examsQ.refetch()}
-                      />
-                    </div>
-                    <Button disabled size="sm">
-                      Not Open Yet
-                    </Button>
-                  </>
-                ) : exam.status === 'Available' ? (
-                  <>
-                    <span className="text-xs text-emerald-600 dark:text-emerald-400 font-medium">Ready to begin</span>
-                    <Button
-                      onClick={() => navigate(`/student/exams/${exam.id}/instructions`)}
-                      leftIcon={<Play className="w-4 h-4" />}
-                    >
-                      Start Exam
-                    </Button>
-                  </>
-                ) : exam.status === 'InProgress' ? (
-                  <>
-                    <span className="text-xs text-sky-600 dark:text-sky-400 font-medium">Attempt in progress</span>
-                    <Button
-                      onClick={() => navigate(`/student/attempts/${exam.attemptId}`)}
-                      leftIcon={<RotateCcw className="w-4 h-4" />}
-                    >
-                      Resume Exam
-                    </Button>
-                  </>
-                ) : exam.status === 'Terminated' ? (
-                  <>
-                    <span className="text-xs font-medium text-rose-600 dark:text-rose-400">
-                      Disqualified — retake blocked
-                    </span>
-                    <Button disabled variant="danger" title="Not allowed to retake">
-                      Retake Blocked
-                    </Button>
-                  </>
-                ) : exam.status === 'Completed' ? (
-                  <>
-                    <span className="text-xs text-slate-500">
-                      {exam.isResultPublished ? 'Results published' : 'Results not published yet'}
-                    </span>
-                    <Button
-                      variant="outline"
-                      onClick={() => navigate(`/student/results/${exam.attemptId}`)}
-                      leftIcon={<Award className="w-4 h-4" />}
-                    >
-                      {exam.isResultPublished ? 'View Result' : 'Check Status'}
-                    </Button>
-                  </>
-                ) : (
-                  <>
-                    <span className="text-xs text-amber-600 dark:text-amber-400">Window closed</span>
-                    <Button disabled variant="outline">
-                      Missed
-                    </Button>
-                  </>
-                )}
-              </div>
-            </motion.div>
+              exam={exam}
+              displayTimezone={displayTimezone}
+              getServerNowMs={getServerNowMs}
+              index={idx}
+              variant={viewMode}
+              onStart={(id) => navigate(`/student/exams/${id}/instructions`)}
+              onResume={(attemptId) => navigate(`/student/attempts/${attemptId}`)}
+              onViewResult={(attemptId) => navigate(`/student/results/${attemptId}`)}
+              onCountdownExpire={() => examsQ.refetch()}
+            />
           ))}
         </div>
       )}

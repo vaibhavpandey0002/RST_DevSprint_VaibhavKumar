@@ -5,6 +5,7 @@ import {
   Award,
   Bell,
   BookOpen,
+  CalendarDays,
   CheckCheck,
   Clock,
   FileCheck2,
@@ -20,6 +21,7 @@ import {
   Settings,
   ShieldCheck,
   Sun,
+  TrendingUp,
   Users,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -49,7 +51,7 @@ interface NavGroup {
 }
 
 function getRouteBreadcrumbs(pathname: string, role?: string): BreadcrumbItem[] {
-  const home = role === 'Student' ? '/student/exams' : '/dashboard';
+  const home = role === 'Student' ? '/student/dashboard' : '/dashboard';
   const crumbs: BreadcrumbItem[] = [{ label: 'ExamSphere', to: home }];
 
   const map: Record<string, string> = {
@@ -166,10 +168,21 @@ export function AppLayout() {
 
   const unreadCount = unreadQ.data?.count ?? 0;
 
-  // Grouped sidebar navigation (Step 2 wires current working routes cleanly; Steps 4 & 7 add newly implemented routes)
   const navGroups: NavGroup[] = useMemo(() => {
     if (user?.role === 'Student') {
       return [
+        {
+          section: 'Overview',
+          items: [
+            { to: '/student/dashboard', label: 'Dashboard', icon: <LayoutDashboard className="w-4 h-4" /> },
+            {
+              to: '/student/notifications',
+              label: 'Notifications',
+              icon: <Bell className="w-4 h-4" />,
+              badgeCount: unreadCount > 0 ? unreadCount : undefined,
+            },
+          ],
+        },
         {
           section: 'Assessments',
           items: [
@@ -179,7 +192,16 @@ export function AppLayout() {
               icon: <FileCheck2 className="w-4 h-4" />,
               badgeCount: availableExamsCount > 0 ? availableExamsCount : undefined,
             },
+            { to: '/student/subjects', label: 'Subjects', icon: <BookOpen className="w-4 h-4" /> },
+            { to: '/student/schedule', label: 'Schedule', icon: <CalendarDays className="w-4 h-4" /> },
+          ],
+        },
+        {
+          section: 'Insights & Readiness',
+          items: [
             { to: '/student/results', label: 'My Results', icon: <Award className="w-4 h-4" /> },
+            { to: '/student/performance', label: 'Performance', icon: <TrendingUp className="w-4 h-4" /> },
+            { to: '/student/system-check', label: 'Rules & System Check', icon: <ShieldCheck className="w-4 h-4" /> },
           ],
         },
         {
@@ -220,7 +242,7 @@ export function AppLayout() {
     });
 
     return groups;
-  }, [user?.role, availableExamsCount]);
+  }, [user?.role, availableExamsCount, unreadCount]);
 
   const mobileTabs = useMemo(() => {
     return navGroups.flatMap((g) => g.items).slice(0, 4);
@@ -241,7 +263,7 @@ export function AppLayout() {
       {/* Brand */}
       <div className="flex h-16 items-center justify-between px-4 border-b border-slate-200/80 dark:border-slate-800/80">
         <Link
-          to={user?.role === 'Student' ? '/student/exams' : '/dashboard'}
+          to={user?.role === 'Student' ? '/student/dashboard' : '/dashboard'}
           className="flex items-center gap-2.5 overflow-hidden"
           onClick={() => mobile && setMobileMenuOpen(false)}
         >
@@ -467,11 +489,11 @@ export function AppLayout() {
                       type="button"
                       onClick={() => {
                         close();
-                        navigate(user?.role === 'Student' ? '/student/exams' : '/dashboard');
+                        navigate(user?.role === 'Student' ? '/student/notifications' : '/notifications');
                       }}
                       className="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline"
                     >
-                      View workspace
+                      View all notifications
                     </button>
                   </div>
                 </div>

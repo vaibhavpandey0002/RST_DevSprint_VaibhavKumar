@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate, useParams } from 'react-router-dom';
 import toast from 'react-hot-toast';
-import { ArrowLeft, Clock, Maximize2, Play, ShieldAlert } from 'lucide-react';
+import { ArrowLeft, Clock, Maximize2, Play, ShieldAlert, ShieldCheck } from 'lucide-react';
 import { attemptsApi, studentExamsApi } from '../../api/endpoints';
 import { useServerClock } from '../../hooks/useServerClock';
 import { formatHumanDuration, formatUtcInTimezone } from '../../utils/time';
@@ -162,19 +162,24 @@ export function ExamInstructionsPage() {
           </span>
         </label>
 
-        <div className="flex items-center justify-end gap-3">
-          <Button variant="outline" onClick={() => navigate('/student/exams')}>
-            Cancel
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <Button variant="ghost" onClick={() => navigate('/student/system-check')} leftIcon={<ShieldCheck className="w-4 h-4" />}>
+            Run System Check
           </Button>
-          <Button
-            disabled={!agreed || (exam.status !== 'Available' && exam.status !== 'InProgress')}
-            isLoading={starting}
-            onClick={handleStart}
-            leftIcon={<Play className="w-4 h-4" />}
-            size="lg"
-          >
-            {exam.status === 'InProgress' ? 'Resume Exam' : 'Start Exam'}
-          </Button>
+          <div className="flex items-center gap-3">
+            <Button variant="outline" onClick={() => navigate('/student/exams')}>
+              Cancel
+            </Button>
+            <Button
+              disabled={!agreed || (exam.status !== 'Available' && exam.status !== 'InProgress')}
+              isLoading={starting}
+              onClick={handleStart}
+              leftIcon={<Play className="w-4 h-4" />}
+              size="lg"
+            >
+              {exam.status === 'InProgress' ? 'Resume Exam' : 'Start Exam'}
+            </Button>
+          </div>
         </div>
       </div>
     </div>
