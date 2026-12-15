@@ -504,7 +504,7 @@ export function ExamWizardModal({ open, onClose, existingExam, onSaved }: ExamWi
                 size="sm"
                 onClick={() => setSelectedStudentIds((studentsQ.data ?? []).map((s) => s.id))}
               >
-                Select All
+                Assign to all active students
               </Button>
               <Button variant="ghost" size="sm" onClick={() => setSelectedStudentIds([])}>
                 Clear

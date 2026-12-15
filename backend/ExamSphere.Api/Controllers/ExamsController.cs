@@ -40,6 +40,13 @@ public class ExamsController : ControllerBase
         return CreatedAtAction(nameof(GetExamById), new { id = created.Id }, created);
     }
 
+    [HttpPost("generate")]
+    public async Task<ActionResult<ExamDetailDto>> GenerateExam([FromBody] GenerateExamRequest request, CancellationToken ct)
+    {
+        var created = await _examService.GenerateExamAsync(request, User.GetUserId(), User.GetRole(), ct);
+        return CreatedAtAction(nameof(GetExamById), new { id = created.Id }, created);
+    }
+
     [HttpPut("{id:guid}")]
     public async Task<ActionResult<ExamDetailDto>> UpdateExam(Guid id, [FromBody] UpdateExamRequest request, CancellationToken ct)
     {

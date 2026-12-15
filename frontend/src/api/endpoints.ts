@@ -111,11 +111,35 @@ export interface UpsertExamPayload {
   requireFullscreen: boolean;
 }
 
+export interface GenerateExamPayload {
+  title: string;
+  description?: string;
+  instructions?: string;
+  subjectId: string;
+  easyCount: number;
+  mediumCount: number;
+  hardCount: number;
+  durationMinutes?: number | null;
+  timingMode: TimingMode;
+  startTimeUtc: string;
+  endTimeUtc: string;
+  passingPercentage: number;
+  negativeMarkPerWrong: number;
+  unansweredMarks: number;
+  enforceProctoring: boolean;
+  maxViolations: number;
+  requireFullscreen: boolean;
+  assignToAllStudents: boolean;
+  studentIds: string[];
+  publish: boolean;
+}
+
 export const examsApi = {
   list: (params: { status?: string; search?: string; page?: number; pageSize?: number }) =>
     api.get<PagedResult<ExamSummaryDto>>('/exams', { params }).then((r) => r.data),
   get: (id: string) => api.get<ExamDetailDto>(`/exams/${id}`).then((r) => r.data),
   create: (data: UpsertExamPayload) => api.post<ExamDetailDto>('/exams', data).then((r) => r.data),
+  generate: (data: GenerateExamPayload) => api.post<ExamDetailDto>('/exams/generate', data).then((r) => r.data),
   update: (id: string, data: UpsertExamPayload) => api.put<ExamDetailDto>(`/exams/${id}`, data).then((r) => r.data),
   remove: (id: string) => api.delete(`/exams/${id}`),
   setQuestions: (id: string, questionIds: string[]) =>

@@ -169,3 +169,27 @@ public class StudentExamInstructionDto : StudentExamListItemDto
     public decimal UnansweredMarks { get; set; }
     public DateTime ComputedEffectiveDeadlineIfStartedNowUtc { get; set; }
 }
+
+public class GenerateExamRequest
+{
+    public string Title { get; set; } = string.Empty;
+    public string? Description { get; set; }
+    public string? Instructions { get; set; }
+    public Guid SubjectId { get; set; }
+    public int EasyCount { get; set; }
+    public int MediumCount { get; set; }
+    public int HardCount { get; set; }
+    public int? DurationMinutes { get; set; }
+    public TimingMode TimingMode { get; set; } = TimingMode.PerStudentDuration;
+    public DateTime StartTimeUtc { get; set; }
+    public DateTime EndTimeUtc { get; set; }
+    public decimal PassingPercentage { get; set; } = 40m;
+    public decimal NegativeMarkPerWrong { get; set; }
+    public decimal UnansweredMarks { get; set; }
+    public bool EnforceProctoring { get; set; } = true;
+    public int MaxViolations { get; set; } = 1;
+    public bool RequireFullscreen { get; set; } = true;
+    public bool AssignToAllStudents { get; set; } = true;
+    public List<Guid> StudentIds { get; set; } = new();
+    public bool Publish { get; set; } = true;
+}

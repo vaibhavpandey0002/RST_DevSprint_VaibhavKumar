@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
-import { Eye, Globe, Lock, Plus, Send, Trash2 } from 'lucide-react';
+import { Eye, Globe, Lock, Plus, Send, Sparkles, Trash2 } from 'lucide-react';
 import { examsApi } from '../../api/endpoints';
 import { useServerClock } from '../../hooks/useServerClock';
 import { formatUtcInTimezone } from '../../utils/time';
@@ -14,6 +14,7 @@ import { DataTable, type Column } from '../../components/ui/DataTable';
 import { Tabs } from '../../components/ui/Tabs';
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
 import { ExamWizardModal } from '../../components/exams/ExamWizardModal';
+import { QuickGenerateExamModal } from '../../components/exams/QuickGenerateExamModal';
 
 export function ExamsPage() {
   const navigate = useNavigate();
@@ -24,6 +25,7 @@ export function ExamsPage() {
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
   const [wizardOpen, setWizardOpen] = useState(false);
+  const [quickGenOpen, setQuickGenOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<ExamSummaryDto | null>(null);
 
   const examsQ = useQuery({
@@ -193,9 +195,14 @@ export function ExamsPage() {
             Schedule exams, configure strict proctoring policies, assign students, and publish results.
           </p>
         </div>
-        <Button onClick={() => setWizardOpen(true)} leftIcon={<Plus className="w-4 h-4" />}>
-          Create Exam
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button variant="outline" onClick={() => setQuickGenOpen(true)} leftIcon={<Sparkles className="w-4 h-4" />}>
+            Quick Generate from Bank
+          </Button>
+          <Button onClick={() => setWizardOpen(true)} leftIcon={<Plus className="w-4 h-4" />}>
+            Create Exam
+          </Button>
+        </div>
       </div>
 
       <Tabs
@@ -230,6 +237,7 @@ export function ExamsPage() {
       />
 
       <ExamWizardModal open={wizardOpen} onClose={() => setWizardOpen(false)} />
+      <QuickGenerateExamModal open={quickGenOpen} onClose={() => setQuickGenOpen(false)} />
 
       <ConfirmDialog
         open={Boolean(deleteTarget)}

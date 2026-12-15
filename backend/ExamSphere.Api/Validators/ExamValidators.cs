@@ -63,3 +63,34 @@ public class SetExamAssignmentsRequestValidator : AbstractValidator<SetExamAssig
             .WithMessage("Duplicate student IDs are not allowed.");
     }
 }
+
+public class GenerateExamRequestValidator : AbstractValidator<GenerateExamRequest>
+{
+    public GenerateExamRequestValidator()
+    {
+        RuleFor(x => x.Title).NotEmpty().MaximumLength(200);
+        RuleFor(x => x.Description).MaximumLength(2000);
+        RuleFor(x => x.Instructions).MaximumLength(4000);
+        RuleFor(x => x.SubjectId).NotEmpty();
+        RuleFor(x => x.EasyCount).GreaterThanOrEqualTo(0);
+        RuleFor(x => x.MediumCount).GreaterThanOrEqualTo(0);
+        RuleFor(x => x.HardCount).GreaterThanOrEqualTo(0);
+        RuleFor(x => x)
+            .Must(x => x.EasyCount + x.MediumCount + x.HardCount > 0)
+            .WithMessage("At least one question must be requested across Easy, Medium, or Hard.");
+
+        RuleFor(x => x.PassingPercentage).InclusiveBetween(0m, 100m);
+        RuleFor(x => x.NegativeMarkPerWrong).GreaterThanOrEqualTo(0m);
+        RuleFor(x => x.MaxViolations).InclusiveBetween(1, 10);
+
+        RuleFor(x => x.EndTimeUtc)
+            .GreaterThan(x => x.StartTimeUtc)
+            .WithMessage("End time must be strictly after start time.");
+
+        RuleFor(x => x.TimingMode).IsInEnum();
+        RuleFor(x => x.DurationMinutes)
+            .NotNull().WithMessage("DurationMinutes is required when TimingMode is PerStudentDuration.")
+            .GreaterThan(0).WithMessage("DurationMinutes must be greater than 0.")
+            .When(x => x.TimingMode == TimingMode.PerStudentDuration);
+    }
+}

@@ -182,6 +182,157 @@ public class ExamService : IExamService
         return await GetExamByIdAsync(exam.Id, actorId, UserRole.Administrator, ct);
     }
 
+    public async Task<ExamDetailDto> GenerateExamAsync(
+        GenerateExamRequest request,
+        Guid actorId,
+        UserRole actorRole,
+        CancellationToken ct = default)
+    {
+        if (request.EasyCount < 0 || request.MediumCount < 0 || request.HardCount < 0)
+            throw new UnprocessableEntityException("Question counts cannot be negative.");
+
+        if (request.EasyCount + request.MediumCount + request.HardCount <= 0)
+            throw new UnprocessableEntityException("At least one question must be requested.");
+
+        if (request.PassingPercentage is < 0m or > 100m)
+            throw new UnprocessableEntityException("PassingPercentage must be between 0 and 100.");
+
+        if (!await _db.Subjects.AnyAsync(s => s.Id == request.SubjectId && s.IsActive, ct))
+            throw new NotFoundException("Subject not found or inactive.");
+
+        var startUtc = TimeHelper.EnsureUtc(request.StartTimeUtc);
+        var endUtc = TimeHelper.EnsureUtc(request.EndTimeUtc);
+        if (endUtc <= startUtc)
+            throw new UnprocessableEntityException("EndTimeUtc must be strictly after StartTimeUtc.");
+
+        var duration = request.TimingMode == TimingMode.FixedWindow ? null : request.DurationMinutes;
+        if (request.TimingMode == TimingMode.PerStudentDuration && (duration is null || duration <= 0))
+            throw new UnprocessableEntityException("DurationMinutes must be > 0 for PerStudentDuration timing mode.");
+
+        var questionQuery = _db.Questions
+            .AsNoTracking()
+            .Where(q => q.SubjectId == request.SubjectId && q.IsActive);
+
+        // Examiners can only generate exams using their own question bank items; Administrators see all.
+        if (actorRole == UserRole.Examiner)
+            questionQuery = questionQuery.Where(q => q.CreatedById == actorId);
+
+        var candidates = await questionQuery
+            .Select(q => new { q.Id, q.Difficulty, q.Marks })
+            .ToListAsync(ct);
+
+        var easyPool = candidates.Where(q => q.Difficulty == QuestionDifficulty.Easy).ToList();
+        var mediumPool = candidates.Where(q => q.Difficulty == QuestionDifficulty.Medium).ToList();
+        var hardPool = candidates.Where(q => q.Difficulty == QuestionDifficulty.Hard).ToList();
+
+        var shortfalls = new List<string>();
+        if (request.EasyCount > easyPool.Count)
+            shortfalls.Add($"Easy: requested {request.EasyCount}, available {easyPool.Count}");
+        if (request.MediumCount > mediumPool.Count)
+            shortfalls.Add($"Medium: requested {request.MediumCount}, available {mediumPool.Count}");
+        if (request.HardCount > hardPool.Count)
+            shortfalls.Add($"Hard: requested {request.HardCount}, available {hardPool.Count}");
+
+        if (shortfalls.Count > 0)
+        {
+            throw new UnprocessableEntityException(
+                "Not enough questions in the subject bank for the requested difficulty distribution (" +
+                string.Join("; ", shortfalls) + ").");
+        }
+
+        var selected = new List<(Guid Id, decimal Marks)>();
+        selected.AddRange(easyPool.OrderBy(_ => Random.Shared.Next()).Take(request.EasyCount).Select(q => (q.Id, q.Marks)));
+        selected.AddRange(mediumPool.OrderBy(_ => Random.Shared.Next()).Take(request.MediumCount).Select(q => (q.Id, q.Marks)));
+        selected.AddRange(hardPool.OrderBy(_ => Random.Shared.Next()).Take(request.HardCount).Select(q => (q.Id, q.Marks)));
+
+        var totalMarks = selected.Sum(q => q.Marks);
+        var passingMarks = Math.Min(
+            Math.Round(totalMarks * (request.PassingPercentage / 100m), 2, MidpointRounding.AwayFromZero),
+            totalMarks);
+
+        var now = _timeProvider.GetUtcNow().UtcDateTime;
+
+        await using var transaction = await _db.Database.BeginTransactionAsync(ct);
+
+        var exam = new Examination
+        {
+            Id = Guid.NewGuid(),
+            Title = request.Title.Trim(),
+            Description = request.Description?.Trim(),
+            Instructions = string.IsNullOrWhiteSpace(request.Instructions)
+                ? "Read each question carefully. Only one option is correct. Your answers are auto-saved as you progress."
+                : request.Instructions.Trim(),
+            SubjectId = request.SubjectId,
+            CreatedById = actorId,
+            TotalMarks = totalMarks,
+            PassingMarks = passingMarks,
+            StartTimeUtc = startUtc,
+            EndTimeUtc = endUtc,
+            TimingMode = request.TimingMode,
+            DurationMinutes = duration,
+            NegativeMarkPerWrong = request.NegativeMarkPerWrong,
+            UnansweredMarks = request.UnansweredMarks,
+            EnforceProctoring = request.EnforceProctoring,
+            MaxViolations = request.MaxViolations,
+            RequireFullscreen = request.RequireFullscreen,
+            IsPublished = request.Publish,
+            IsResultPublished = false,
+            CreatedAtUtc = now,
+            UpdatedAtUtc = now
+        };
+
+        for (int i = 0; i < selected.Count; i++)
+        {
+            exam.ExamQuestions.Add(new ExamQuestion
+            {
+                ExamId = exam.Id,
+                QuestionId = selected[i].Id,
+                DisplayOrder = i + 1
+            });
+        }
+
+        _db.Examinations.Add(exam);
+        await _db.SaveChangesAsync(ct);
+
+        List<Guid> targetStudentIds;
+        if (request.AssignToAllStudents)
+        {
+            targetStudentIds = await _db.Users
+                .Where(u => u.Role == UserRole.Student && u.IsActive)
+                .Select(u => u.Id)
+                .ToListAsync(ct);
+        }
+        else
+        {
+            var distinctIds = request.StudentIds.Distinct().ToList();
+            targetStudentIds = await _db.Users
+                .Where(u => distinctIds.Contains(u.Id) && u.Role == UserRole.Student && u.IsActive)
+                .Select(u => u.Id)
+                .ToListAsync(ct);
+
+            if (targetStudentIds.Count != distinctIds.Count)
+            {
+                throw new NotFoundException("One or more specified student accounts were not found or are inactive.");
+            }
+        }
+
+        foreach (var studentId in targetStudentIds)
+        {
+            _db.ExamAssignments.Add(new ExamAssignment
+            {
+                Id = Guid.NewGuid(),
+                ExamId = exam.Id,
+                StudentId = studentId,
+                AssignedAtUtc = now
+            });
+        }
+
+        await _db.SaveChangesAsync(ct);
+        await transaction.CommitAsync(ct);
+
+        return await GetExamByIdAsync(exam.Id, actorId, actorRole, ct);
+    }
+
     public async Task<ExamDetailDto> UpdateExamAsync(Guid id, UpdateExamRequest request, Guid actorId, UserRole actorRole, CancellationToken ct = default)
     {
         var exam = await _db.Examinations.FirstOrDefaultAsync(e => e.Id == id, ct)
