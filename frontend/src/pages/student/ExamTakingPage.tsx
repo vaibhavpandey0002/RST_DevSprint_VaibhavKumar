@@ -20,11 +20,13 @@ import { attemptsApi } from '../../api/endpoints';
 import { useServerClock } from '../../hooks/useServerClock';
 import { useExamMonitor } from '../../hooks/useExamMonitor';
 import { getApiErrorMessage } from '../../utils/errors';
+import { getSubjectVisual } from '../../utils/subjects';
 import type { AttemptDetailDto } from '../../types';
 import { Button } from '../../components/ui/Button';
 import { Badge } from '../../components/ui/Badge';
 import { Countdown } from '../../components/ui/Countdown';
 import { Modal } from '../../components/ui/Modal';
+import { ProgressRing } from '../../components/ui/ProgressRing';
 import { CardSkeletonGrid } from '../../components/ui/Skeleton';
 
 export function ExamTakingPage() {
@@ -262,12 +264,12 @@ export function ExamTakingPage() {
   // Full-page Terminated Lock Screen
   if (terminatedReason || attempt.status === 'Terminated') {
     return (
-      <div className="min-h-screen flex items-center justify-center p-6 bg-rose-50 dark:bg-slate-950">
-        <div className="max-w-lg w-full rounded-2xl border border-rose-300 dark:border-rose-800 bg-white dark:bg-slate-900 p-8 text-center shadow-2xl space-y-5">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-rose-100 text-rose-600 dark:bg-rose-950/70 dark:text-rose-400">
+      <div className="min-h-screen flex items-center justify-center p-6 bg-[#F6F7FB] dark:bg-[#0B1020]">
+        <div className="max-w-lg w-full gradient-border p-8 text-center shadow-2xl space-y-5">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-rose-500/15 border border-rose-500/30 text-rose-500">
             <AlertOctagon className="w-9 h-9" />
           </div>
-          <h1 className="text-2xl font-bold text-rose-700 dark:text-rose-400">Exam Terminated</h1>
+          <h1 className="text-2xl font-bold text-rose-600 dark:text-rose-400">Exam Terminated</h1>
           <p className="text-sm font-medium text-slate-800 dark:text-slate-200">
             {terminatedReason || attempt.terminationReason}
           </p>
@@ -285,9 +287,9 @@ export function ExamTakingPage() {
   // Auto-submitted screen
   if (autoSubmitted || attempt.status === 'AutoSubmitted') {
     return (
-      <div className="min-h-screen flex items-center justify-center p-6 bg-slate-50 dark:bg-slate-950">
-        <div className="max-w-lg w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-center shadow-xl space-y-5">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-100 text-amber-600 dark:bg-amber-950/70 dark:text-amber-400">
+      <div className="min-h-screen flex items-center justify-center p-6 bg-[#F6F7FB] dark:bg-[#0B1020]">
+        <div className="max-w-lg w-full gradient-border p-8 text-center shadow-2xl space-y-5">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-500">
             <Clock className="w-9 h-9" />
           </div>
           <h1 className="text-2xl font-bold">Time&apos;s Up — Attempt Submitted Automatically</h1>
@@ -310,15 +312,17 @@ export function ExamTakingPage() {
   // Resume fullscreen interstitial (after page refresh)
   if (needsFullscreenGate) {
     return (
-      <div className="min-h-screen flex items-center justify-center p-6 bg-slate-900 text-white no-print-exam">
-        <div className="max-w-md w-full rounded-2xl border border-slate-700 bg-slate-800 p-8 text-center space-y-5 shadow-2xl">
-          <Maximize2 className="w-12 h-12 text-indigo-400 mx-auto" />
+      <div className="min-h-screen flex items-center justify-center p-6 bg-[#0B1020] text-white no-print-exam">
+        <div className="max-w-md w-full gradient-border p-8 text-center space-y-5 shadow-2xl">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400">
+            <Maximize2 className="w-7 h-7" />
+          </div>
           <h1 className="text-xl font-bold">Resume Examination in Fullscreen</h1>
           <p className="text-sm text-slate-300">
             Your timer continues running on the server. Click below to re-enter fullscreen and resume your attempt.
           </p>
           <div className="flex justify-center">
-            <Countdown targetUtc={attempt.deadlineUtc} getServerNowMs={getServerNowMs} onExpire={handleTimerExpire} />
+            <Countdown targetUtc={attempt.deadlineUtc} getServerNowMs={getServerNowMs} onExpire={handleTimerExpire} className="!text-base !px-4 !py-2" />
           </div>
           <Button onClick={enterFullscreen} size="lg" className="w-full" leftIcon={<Maximize2 className="w-4 h-4" />}>
             Resume Exam
@@ -328,15 +332,24 @@ export function ExamTakingPage() {
     );
   }
 
+  const subjectVis = getSubjectVisual(undefined, attempt.subjectName);
+  const progressPct = counts.total > 0 ? Math.round((counts.answered / counts.total) * 100) : 0;
+  const optionLetters = ['A', 'B', 'C', 'D'];
+
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 no-print-exam">
-      {/* Top Focus Bar */}
-      <header className="sticky top-0 z-20 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-base sm:text-lg font-bold">{attempt.examTitle}</h1>
-          <p className="text-xs text-slate-500">
-            {attempt.subjectName} · Answered {counts.answered} / {counts.total}
-          </p>
+    <div className="min-h-screen flex flex-col bg-[#F6F7FB] dark:bg-[#0B1020] text-slate-900 dark:text-slate-100 no-print-exam">
+      {/* Slim Glass Top Focus Bar */}
+      <header className="sticky top-0 z-20 border-b border-slate-200/80 dark:border-slate-800/80 surface-glass px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className={`hidden sm:flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${subjectVis.bg} ${subjectVis.text} ${subjectVis.border}`}>
+            {subjectVis.icon}
+          </div>
+          <div className="min-w-0">
+            <h1 className="text-base sm:text-lg font-bold truncate">{attempt.examTitle}</h1>
+            <p className="text-xs text-slate-500 dark:text-slate-400 font-mono">
+              {attempt.subjectName} · Answered {counts.answered} / {counts.total}
+            </p>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
@@ -362,6 +375,7 @@ export function ExamTakingPage() {
             targetUtc={attempt.deadlineUtc}
             getServerNowMs={getServerNowMs}
             onExpire={handleTimerExpire}
+            className="!text-sm !px-3.5 !py-1.5"
           />
 
           <Button onClick={() => setSubmitConfirmOpen(true)} leftIcon={<Send className="w-4 h-4" />}>
@@ -372,16 +386,18 @@ export function ExamTakingPage() {
 
       {/* Main Content */}
       <div className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-4 gap-6">
-        {/* Question Card */}
+        {/* Centered Question Card with Subject Accent */}
         <div
-          className="lg:col-span-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm flex flex-col justify-between select-none"
+          className="lg:col-span-3 surface-card rounded-2xl overflow-hidden flex flex-col justify-between select-none"
           onDragStart={(e) => e.preventDefault()}
         >
+          <div className={`h-1.5 w-full bg-gradient-to-r ${subjectVis.bar}`} />
+          <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
           {currentQuestion ? (
             <div className="space-y-6">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/70 dark:border-slate-800 pb-4">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-sm font-bold text-indigo-600 dark:text-indigo-400">
+                  <span className="font-mono text-sm font-bold text-indigo-600 dark:text-indigo-300">
                     Question {currentIndex + 1} of {attempt.questions.length}
                   </span>
                   <Badge tone={currentQuestion.difficulty === 'Easy' ? 'emerald' : currentQuestion.difficulty === 'Medium' ? 'amber' : 'rose'}>
@@ -405,18 +421,18 @@ export function ExamTakingPage() {
                       onClick={() => persistAnswer(currentQuestion.questionId, opt.id)}
                       className={`w-full text-left rounded-2xl border p-4 transition-all flex items-center gap-3.5 ${
                         selected
-                          ? 'border-indigo-600 bg-indigo-50/80 dark:bg-indigo-950/50 ring-2 ring-indigo-500/20'
-                          : 'border-slate-200 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700'
+                          ? 'border-indigo-500 bg-indigo-500/10 dark:bg-indigo-500/20 ring-2 ring-indigo-500/25 shadow-sm'
+                          : 'border-slate-200 dark:border-slate-800 hover:border-indigo-400/60 hover:bg-slate-50/70 dark:hover:bg-[#18224A]/60'
                       }`}
                     >
                       <span
-                        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-bold ${
+                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl font-mono text-xs font-bold ${
                           selected
-                            ? 'bg-indigo-600 text-white'
-                            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                            ? 'bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-sm'
+                            : 'bg-slate-100 dark:bg-[#18224A] text-slate-600 dark:text-slate-300'
                         }`}
                       >
-                        {idx + 1}
+                        {optionLetters[idx] ?? idx + 1}
                       </span>
                       <span className="text-sm sm:text-base">{opt.text}</span>
                     </button>
@@ -427,7 +443,7 @@ export function ExamTakingPage() {
           ) : null}
 
           {/* Controls */}
-          <div className="mt-8 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <div className="mt-8 pt-4 border-t border-slate-200/70 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <Button
                 variant="outline"
@@ -472,11 +488,18 @@ export function ExamTakingPage() {
               </Button>
             </div>
           </div>
+          </div>
         </div>
 
-        {/* Question Palette */}
-        <aside className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm space-y-4 h-fit">
-          <h2 className="text-sm font-semibold">Question Palette</h2>
+        {/* Question Palette + Progress Ring */}
+        <aside className="surface-card rounded-2xl p-5 space-y-4 h-fit">
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <h2 className="text-sm font-bold">Question Palette</h2>
+              <p className="text-[11px] text-slate-500 font-mono">{counts.answered} of {counts.total} answered</p>
+            </div>
+            <ProgressRing value={progressPct} size={48} strokeWidth={5} tone="indigo" />
+          </div>
           <div className="grid grid-cols-5 gap-2">
             {attempt.questions.map((q, idx) => {
               const isAnswered = Boolean(answers[q.questionId]);
@@ -490,29 +513,29 @@ export function ExamTakingPage() {
                   aria-label={`Jump to question ${idx + 1}`}
                   className={`relative h-10 rounded-xl font-mono text-xs font-semibold transition-all ${
                     isAnswered
-                      ? 'bg-emerald-500 text-white'
-                      : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
-                  } ${isCurrent ? 'ring-2 ring-indigo-600 ring-offset-2 dark:ring-offset-slate-900' : ''}`}
+                      ? 'bg-emerald-500 text-white shadow-sm'
+                      : 'bg-slate-100 dark:bg-[#18224A] text-slate-700 dark:text-slate-300'
+                  } ${isCurrent ? 'ring-2 ring-indigo-500 ring-offset-2 dark:ring-offset-[#121A33]' : ''}`}
                 >
                   {idx + 1}
                   {isFlagged && (
-                    <span className="absolute -top-1 -right-1 h-3 w-3 rounded-full bg-amber-400 border border-white dark:border-slate-900" />
+                    <span className="absolute -top-1 -right-1 h-3 w-3 rounded-full bg-amber-400 border border-white dark:border-[#121A33]" />
                   )}
                 </button>
               );
             })}
           </div>
-          <div className="pt-3 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 space-y-1.5">
+          <div className="pt-3 border-t border-slate-200/70 dark:border-slate-800 text-xs text-slate-500 space-y-1.5">
             <div className="flex items-center justify-between">
-              <span>Answered</span>
+              <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-emerald-500" /> Answered</span>
               <span className="font-mono font-semibold text-emerald-600">{counts.answered}</span>
             </div>
             <div className="flex items-center justify-between">
-              <span>Unanswered</span>
+              <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-slate-300 dark:bg-slate-700" /> Unanswered</span>
               <span className="font-mono font-semibold">{counts.unanswered}</span>
             </div>
             <div className="flex items-center justify-between">
-              <span>Flagged for review</span>
+              <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-amber-400" /> Flagged</span>
               <span className="font-mono font-semibold text-amber-600">{counts.flagged}</span>
             </div>
           </div>
