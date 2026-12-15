@@ -92,9 +92,12 @@ export function ExamInstructionsPage() {
             <p className="font-semibold">
               {exam.timingMode === 'FixedWindow'
                 ? `This exam ends at ${formatUtcInTimezone(exam.endTimeUtc, displayTimezone)} for everyone.`
-                : `You have ${exam.durationMinutes} minutes (capped at ${formatUtcInTimezone(exam.endTimeUtc, displayTimezone)}).`}
+                : `You will have ${exam.durationMinutes} minutes once you start. The timer cannot be paused.`}
             </p>
             <p className="text-xs text-indigo-700 dark:text-indigo-300">
+              {exam.timingMode === 'PerStudentDuration'
+                ? `Capped at ${formatUtcInTimezone(exam.endTimeUtc, displayTimezone)}. `
+                : ''}
               If you start right now, you will have <strong>{formatHumanDuration(remainingIfStartNowMs)}</strong> until{' '}
               {formatUtcInTimezone(exam.computedEffectiveDeadlineIfStartedNowUtc, displayTimezone)} ({displayTimezone}).
             </p>

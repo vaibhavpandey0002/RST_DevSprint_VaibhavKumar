@@ -92,8 +92,8 @@ export function MyExamsPage() {
                   <div className="flex items-center justify-between">
                     <span className="text-slate-500">Format</span>
                     <span>
-                      {exam.questionCount} Questions · {exam.totalMarks} Marks ·{' '}
-                      {exam.timingMode === 'FixedWindow' ? 'Fixed Window' : `${exam.durationMinutes} min`}
+                      {exam.timingMode === 'FixedWindow' ? 'Fixed Window' : `${exam.durationMinutes} min`} ·{' '}
+                      {exam.questionCount} questions · {exam.totalMarks} marks
                     </span>
                   </div>
                   {exam.enforceProctoring && (

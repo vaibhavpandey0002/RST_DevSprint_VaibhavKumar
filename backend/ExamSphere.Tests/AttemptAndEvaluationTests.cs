@@ -349,4 +349,36 @@ public class AttemptAndEvaluationTests
         Assert.Equal(end, attempt.SubmittedAtUtc);
         Assert.Equal(1, await verifyDb.ExamResults.CountAsync());
     }
+
+    [Fact]
+    public async Task PerStudentDuration_1410Gives1440_WindowEnd1425CapsAt1425_AndResumePreservesDeadline()
+    {
+        using var testDb = new SqliteTestDb();
+        var start = new DateTime(2026, 12, 15, 14, 0, 0, DateTimeKind.Utc);
+        var openEnd = new DateTime(2026, 12, 15, 16, 0, 0, DateTimeKind.Utc);
+        var (_, student1, exam1, _) = await SeedExamScenarioAsync(testDb, start, openEnd, TimingMode.PerStudentDuration, durationMinutes: 30);
+
+        var clock = new FakeTimeProvider(new DateTime(2026, 12, 15, 14, 10, 0, DateTimeKind.Utc));
+        await using var db = testDb.CreateContext();
+        var service = new AttemptService(db, clock, NullLogger<AttemptService>.Instance);
+
+        var (firstStart, createdFirst) = await service.StartOrResumeAsync(exam1.Id, student1.Id);
+        Assert.True(createdFirst);
+        Assert.False(firstStart.IsResumed);
+        Assert.Equal(new DateTime(2026, 12, 15, 14, 40, 0, DateTimeKind.Utc), firstStart.DeadlineUtc);
+
+        // Resuming 12 minutes later (refresh simulation) keeps original 14:40 deadline (never resets timer)
+        clock.Advance(TimeSpan.FromMinutes(12));
+        var (resumed, createdSecond) = await service.StartOrResumeAsync(exam1.Id, student1.Id);
+        Assert.False(createdSecond);
+        Assert.True(resumed.IsResumed);
+        Assert.Equal(new DateTime(2026, 12, 15, 14, 40, 0, DateTimeKind.Utc), resumed.DeadlineUtc);
+
+        // Window ending at 14:25 caps a 30-min exam started at 14:10 to 14:25
+        var cappedEnd = new DateTime(2026, 12, 15, 14, 25, 0, DateTimeKind.Utc);
+        var (_, student2, exam2, _) = await SeedExamScenarioAsync(testDb, start, cappedEnd, TimingMode.PerStudentDuration, durationMinutes: 30);
+        clock.SetUtcNow(new DateTime(2026, 12, 15, 14, 10, 0, DateTimeKind.Utc));
+        var (cappedAttempt, _) = await service.StartOrResumeAsync(exam2.Id, student2.Id);
+        Assert.Equal(cappedEnd, cappedAttempt.DeadlineUtc);
+    }
 }
