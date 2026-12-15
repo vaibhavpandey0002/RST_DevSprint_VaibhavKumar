@@ -14,12 +14,14 @@ test.describe('ExamSphere E2E Flows', () => {
   const e2eStudentPassword = 'E2eStudent@123';
   let normalExamTitle = '';
   let strictExamTitle = '';
+  let lenientExamTitle = '';
 
   test.beforeAll(async ({ request }) => {
     const suffix = Date.now();
     e2eStudentEmail = `e2e.student.${suffix}@examsphere.com`;
     normalExamTitle = `E2E Normal Exam ${suffix}`;
     strictExamTitle = `E2E Strict Exam ${suffix}`;
+    lenientExamTitle = `E2E Lenient Exam ${suffix}`;
 
     const adminRes = await request.post(`${API_BASE}/auth/login`, {
       data: { email: 'admin@examsphere.com', password: 'Admin@123' },
@@ -61,8 +63,9 @@ test.describe('ExamSphere E2E Flows', () => {
     const endUtc = new Date(now + 60 * 60_000).toISOString();
 
     for (const cfg of [
-      { title: normalExamTitle, enforceProctoring: false, requireFullscreen: false },
-      { title: strictExamTitle, enforceProctoring: true, requireFullscreen: false },
+      { title: normalExamTitle, enforceProctoring: false, maxViolations: 1, requireFullscreen: false },
+      { title: strictExamTitle, enforceProctoring: true, maxViolations: 1, requireFullscreen: false },
+      { title: lenientExamTitle, enforceProctoring: true, maxViolations: 3, requireFullscreen: false },
     ]) {
       const createExam = await request.post(`${API_BASE}/exams`, {
         headers: { Authorization: `Bearer ${examinerToken}` },
@@ -78,7 +81,7 @@ test.describe('ExamSphere E2E Flows', () => {
           negativeMarkPerWrong: 0,
           unansweredMarks: 0,
           enforceProctoring: cfg.enforceProctoring,
-          maxViolations: 1,
+          maxViolations: cfg.maxViolations,
           requireFullscreen: cfg.requireFullscreen,
         },
       });
@@ -178,10 +181,11 @@ test.describe('ExamSphere E2E Flows', () => {
     await expect(page.getByText('Results Not Published Yet')).toBeVisible();
   });
 
-  test('Student strict proctoring: violation terminates immediately and blocks retake', async ({ page }) => {
+  test('Student proctoring: strict termination, blocked retake, and 3-warning lenient flow', async ({ page }) => {
     await loginAs(page, e2eStudentEmail, e2eStudentPassword);
     await expect(page).toHaveURL(/\/student\/exams/);
 
+    // Part 1: Strict exam terminates immediately on restricted shortcut / contextmenu & blocks retake
     const strictCard = page.locator('div.rounded-2xl', { hasText: strictExamTitle });
     await expect(strictCard).toBeVisible();
     await strictCard.getByRole('button', { name: /Start Exam/i }).click();
@@ -190,10 +194,8 @@ test.describe('ExamSphere E2E Flows', () => {
     await page.getByRole('checkbox').check();
     await page.getByRole('button', { name: /Start Exam/i }).click();
     await expect(page).toHaveURL(/\/student\/attempts\//);
-
     await expect(page.getByText(/Question 1 of/)).toBeVisible();
 
-    // Right-click triggers ContextMenu violation on strict exam
     await page.getByText(/Question 1 of/).click({ button: 'right' });
     await expect(page.getByRole('heading', { name: 'Exam Terminated' })).toBeVisible({ timeout: 10000 });
 
@@ -201,6 +203,38 @@ test.describe('ExamSphere E2E Flows', () => {
     await expect(page).toHaveURL(/\/student\/exams/);
     const terminatedCard = page.locator('div.rounded-2xl', { hasText: strictExamTitle });
     await expect(terminatedCard.getByRole('button', { name: 'Retake Blocked' })).toBeDisabled();
+
+    // Part 2: Lenient exam warns on violation 1 (copy), violation 2 (paste), and terminates on violation 3 (shortcut F12)
+    const lenientCard = page.locator('div.rounded-2xl', { hasText: lenientExamTitle });
+    await expect(lenientCard).toBeVisible();
+    await lenientCard.getByRole('button', { name: /Start Exam/i }).click();
+    await expect(page).toHaveURL(/\/instructions/);
+
+    await page.getByRole('checkbox').check();
+    await page.getByRole('button', { name: /Start Exam/i }).click();
+    await expect(page).toHaveURL(/\/student\/attempts\//);
+    await expect(page.getByText(/Question 1 of/)).toBeVisible();
+
+    // Violation 1: copy event
+    await page.evaluate(() => document.dispatchEvent(new Event('copy', { bubbles: true, cancelable: true })));
+    await expect(page.getByText('Violations: 1/3')).toBeVisible({ timeout: 5000 });
+    await page.getByRole('button', { name: 'Continue Exam' }).click();
+
+    // Wait past 2s burst deduplication window, then Violation 2: blur event
+    await page.waitForTimeout(2200);
+    await page.evaluate(() => window.dispatchEvent(new Event('blur')));
+    await expect(page.getByText('Violations: 2/3')).toBeVisible({ timeout: 5000 });
+    await page.getByRole('button', { name: 'Continue Exam' }).click();
+
+    // Wait past 2s burst deduplication window, then Violation 3: restricted shortcut F12
+    await page.waitForTimeout(2200);
+    await page.keyboard.press('F12');
+    await expect(page.getByRole('heading', { name: 'Exam Terminated' })).toBeVisible({ timeout: 10000 });
+
+    await page.getByRole('button', { name: 'Back to Dashboard' }).click();
+    await expect(page).toHaveURL(/\/student\/exams/);
+    const lenientTerminatedCard = page.locator('div.rounded-2xl', { hasText: lenientExamTitle });
+    await expect(lenientTerminatedCard.getByRole('button', { name: 'Retake Blocked' })).toBeDisabled();
   });
 
   test('Self-registration & Remember Me persistence across reload', async ({ page }) => {

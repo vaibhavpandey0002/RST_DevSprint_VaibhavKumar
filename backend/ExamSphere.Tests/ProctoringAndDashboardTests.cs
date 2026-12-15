@@ -319,4 +319,83 @@ public class ProctoringAndDashboardTests
         Assert.False(res.Terminated);
         Assert.Equal(0, res.ViolationCount);
     }
+
+    [Theory]
+    [InlineData(ActivityEventType.TabSwitch)]
+    [InlineData(ActivityEventType.WindowBlur)]
+    [InlineData(ActivityEventType.FullscreenExit)]
+    [InlineData(ActivityEventType.Copy)]
+    [InlineData(ActivityEventType.Paste)]
+    [InlineData(ActivityEventType.Cut)]
+    [InlineData(ActivityEventType.ContextMenu)]
+    [InlineData(ActivityEventType.RestrictedShortcut)]
+    public async Task AllEightCountedViolationEventTypes_TerminateStrictAttempt(ActivityEventType eventType)
+    {
+        using var testDb = new SqliteTestDb();
+        var (_, student, exam, _) = await SeedProctoredExamAsync(testDb, enforceProctoring: true, maxViolations: 1);
+        var clock = new FakeTimeProvider(new DateTime(2026, 12, 15, 10, 5, 0, DateTimeKind.Utc));
+
+        await using var db = testDb.CreateContext();
+        var attemptService = new AttemptService(db, clock, NullLogger<AttemptService>.Instance);
+        var proctoringService = new ProctoringService(db, attemptService, clock);
+
+        var (attempt, _) = await attemptService.StartOrResumeAsync(exam.Id, student.Id);
+
+        var res = await proctoringService.RecordEventAsync(new MonitoringEventRequest
+        {
+            AttemptId = attempt.AttemptId,
+            EventType = eventType
+        }, student.Id);
+
+        Assert.True(res.CountedAsViolation);
+        Assert.True(res.Terminated);
+        Assert.Equal(AttemptStatus.Terminated, res.AttemptStatus);
+        Assert.Equal(1, await db.ExamResults.CountAsync(r => r.AttemptId == attempt.AttemptId && r.IsTerminated && !r.IsPassed));
+    }
+
+    [Fact]
+    public async Task ConcurrentViolationEvents_NeverCreateTwoResults()
+    {
+        using var testDb = new SqliteTestDb();
+        var (_, student, exam, _) = await SeedProctoredExamAsync(testDb, enforceProctoring: true, maxViolations: 1);
+        var clock = new FakeTimeProvider(new DateTime(2026, 12, 15, 10, 5, 0, DateTimeKind.Utc));
+
+        Guid attemptId;
+        await using (var setupDb = testDb.CreateContext())
+        {
+            var attemptSvc = new AttemptService(setupDb, clock, NullLogger<AttemptService>.Instance);
+            var (attempt, _) = await attemptSvc.StartOrResumeAsync(exam.Id, student.Id);
+            attemptId = attempt.AttemptId;
+        }
+
+        async Task TriggerEventAsync(ActivityEventType evt)
+        {
+            await using var ctx = testDb.CreateContext();
+            var attemptSvc = new AttemptService(ctx, clock, NullLogger<AttemptService>.Instance);
+            var proctoringSvc = new ProctoringService(ctx, attemptSvc, clock);
+            try
+            {
+                await proctoringSvc.RecordEventAsync(new MonitoringEventRequest
+                {
+                    AttemptId = attemptId,
+                    EventType = evt
+                }, student.Id);
+            }
+            catch (ConflictException)
+            {
+                // Expected for the losing concurrent call once the winner terminates the attempt
+            }
+        }
+
+        await Task.WhenAll(
+            TriggerEventAsync(ActivityEventType.TabSwitch),
+            TriggerEventAsync(ActivityEventType.WindowBlur),
+            TriggerEventAsync(ActivityEventType.Copy));
+
+        await using var verifyDb = testDb.CreateContext();
+        var results = await verifyDb.ExamResults.Where(r => r.AttemptId == attemptId).ToListAsync();
+        Assert.Single(results);
+        Assert.True(results[0].IsTerminated);
+        Assert.False(results[0].IsPassed);
+    }
 }
