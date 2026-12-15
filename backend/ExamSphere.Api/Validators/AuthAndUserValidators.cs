@@ -31,6 +31,24 @@ public class LoginRequestValidator : AbstractValidator<LoginRequest>
     }
 }
 
+public class RegisterRequestValidator : AbstractValidator<RegisterRequest>
+{
+    public RegisterRequestValidator()
+    {
+        RuleFor(x => x.FullName)
+            .NotEmpty().WithMessage("Full name is required.")
+            .MinimumLength(2).WithMessage("Full name must be at least 2 characters.")
+            .MaximumLength(150);
+
+        RuleFor(x => x.Email)
+            .NotEmpty().WithMessage("Email is required.")
+            .EmailAddress().WithMessage("A valid email address is required.")
+            .MaximumLength(256);
+
+        RuleFor(x => x.Password).StrongPassword();
+    }
+}
+
 public class ChangePasswordRequestValidator : AbstractValidator<ChangePasswordRequest>
 {
     public ChangePasswordRequestValidator()

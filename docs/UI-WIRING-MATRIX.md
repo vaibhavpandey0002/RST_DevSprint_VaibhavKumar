@@ -4,7 +4,7 @@ Every interactive control in the frontend is mapped to a real route or API call,
 
 | Page | Control | Who can see it | Action | API endpoint or route | Success feedback | Failure feedback | Verified |
 |---|---|---|---|---|---|---|---|
-| Login | Email / Password inputs & Sign In button | Unauthenticated | Validates with Zod & submits credentials | `POST /api/auth/login` | Welcome toast + redirect to `/dashboard` or `/student/exams` | Inline alert + error toast | ✅ |
+| Login | Sign In / Create Account tabs, Full Name, Email, Password + Eye toggle, Remember Me checkbox | Unauthenticated | Validates with Zod & submits login or student self-registration | `POST /api/auth/login`, `POST /api/auth/register` | Welcome toast + persists session (`localStorage` if Remember Me) + redirects | Inline alert + error toast | ✅ |
 | Login | Demo credential chips (Admin/Examiner 1/Examiner 2/Student 1) | Unauthenticated | Auto-fills login form fields | Local form state (`setValue`) | Inputs populated immediately | N/A | ✅ |
 | AppLayout | Role-filtered sidebar links | Authenticated (role-scoped) | Navigates to feature routes | `/dashboard`, `/users`, `/subjects`, `/questions`, `/exams`, `/results`, `/student/exams`, `/student/results`, `/settings` | Active route highlighted | `/forbidden` if unauthorized | ✅ |
 | AppLayout | Sidebar collapse toggle | Desktop authenticated | Toggles collapsed state & persists | `localStorage` (`examsphere_sidebar_collapsed`) | Sidebar animates width | N/A | ✅ |

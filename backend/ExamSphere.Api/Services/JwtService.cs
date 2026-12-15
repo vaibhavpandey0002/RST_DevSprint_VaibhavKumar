@@ -18,16 +18,19 @@ public class JwtService : IJwtService
         _timeProvider = timeProvider;
     }
 
-    public (string Token, DateTime ExpiresAtUtc) GenerateToken(User user)
+    public (string Token, DateTime ExpiresAtUtc) GenerateToken(User user, bool rememberMe = false)
     {
         var secretKey = _configuration["Jwt:SecretKey"]
             ?? throw new InvalidOperationException("Jwt:SecretKey is not configured.");
         var issuer = _configuration["Jwt:Issuer"] ?? "ExamSphere";
         var audience = _configuration["Jwt:Audience"] ?? "ExamSphereUsers";
         var expiryMinutes = int.TryParse(_configuration["Jwt:ExpiryMinutes"], out var mins) ? mins : 60;
+        var rememberDays = int.TryParse(_configuration["Jwt:RememberMeExpiryDays"], out var days) ? days : 7;
 
         var now = _timeProvider.GetUtcNow().UtcDateTime;
-        var expiresAtUtc = now.AddMinutes(expiryMinutes);
+        var expiresAtUtc = rememberMe
+            ? now.AddDays(rememberDays)
+            : now.AddMinutes(expiryMinutes);
 
         var claims = new List<Claim>
         {

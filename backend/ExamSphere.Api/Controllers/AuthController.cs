@@ -27,6 +27,15 @@ public class AuthController : ControllerBase
         return Ok(response);
     }
 
+    [HttpPost("register")]
+    [AllowAnonymous]
+    [EnableRateLimiting("register")]
+    public async Task<ActionResult<LoginResponse>> Register([FromBody] RegisterRequest request, CancellationToken ct)
+    {
+        var response = await _authService.RegisterAsync(request, ct);
+        return StatusCode(StatusCodes.Status201Created, response);
+    }
+
     [HttpGet("me")]
     [Authorize]
     public async Task<ActionResult<UserProfileDto>> Me(CancellationToken ct)

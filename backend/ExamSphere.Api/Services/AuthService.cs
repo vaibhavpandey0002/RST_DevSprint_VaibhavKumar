@@ -1,6 +1,8 @@
 using ExamSphere.Api.Data;
 using ExamSphere.Api.DTOs.Auth;
 using ExamSphere.Api.Middleware;
+using ExamSphere.Api.Models.Entities;
+using ExamSphere.Api.Models.Enums;
 using ExamSphere.Api.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
@@ -36,7 +38,43 @@ public class AuthService : IAuthService
         user.LastLoginAtUtc = now;
         await _db.SaveChangesAsync(ct);
 
-        var (token, expiresAtUtc) = _jwtService.GenerateToken(user);
+        var (token, expiresAtUtc) = _jwtService.GenerateToken(user, request.RememberMe);
+
+        return new LoginResponse
+        {
+            AccessToken = token,
+            ExpiresAtUtc = expiresAtUtc,
+            User = MapProfile(user)
+        };
+    }
+
+    public async Task<LoginResponse> RegisterAsync(RegisterRequest request, CancellationToken ct = default)
+    {
+        var email = request.Email.Trim().ToLowerInvariant();
+        if (await _db.Users.AnyAsync(u => u.Email == email, ct))
+        {
+            throw new ConflictException($"An account with email '{email}' already exists.");
+        }
+
+        var now = _timeProvider.GetUtcNow().UtcDateTime;
+        var user = new User
+        {
+            Id = Guid.NewGuid(),
+            FullName = request.FullName.Trim(),
+            Email = email,
+            PasswordHash = BCrypt.Net.BCrypt.HashPassword(request.Password, workFactor: BcryptWorkFactor),
+            // Public self-registration always creates a Student account to enforce least privilege
+            Role = UserRole.Student,
+            IsActive = true,
+            CreatedAtUtc = now,
+            UpdatedAtUtc = now,
+            LastLoginAtUtc = now
+        };
+
+        _db.Users.Add(user);
+        await _db.SaveChangesAsync(ct);
+
+        var (token, expiresAtUtc) = _jwtService.GenerateToken(user, request.RememberMe);
 
         return new LoginResponse
         {
@@ -71,7 +109,7 @@ public class AuthService : IAuthService
         await _db.SaveChangesAsync(ct);
     }
 
-    private static UserProfileDto MapProfile(Models.Entities.User user) => new()
+    private static UserProfileDto MapProfile(User user) => new()
     {
         Id = user.Id,
         FullName = user.FullName,

@@ -36,8 +36,10 @@ export const metaApi = {
 };
 
 export const authApi = {
-  login: (data: { email: string; password: string }) =>
+  login: (data: { email: string; password: string; rememberMe?: boolean }) =>
     api.post<LoginResponse>('/auth/login', data).then((r) => r.data),
+  register: (data: { fullName: string; email: string; password: string; rememberMe?: boolean }) =>
+    api.post<LoginResponse>('/auth/register', data).then((r) => r.data),
   me: () => api.get<UserProfile>('/auth/me').then((r) => r.data),
   changePassword: (data: { currentPassword: string; newPassword: string }) =>
     api.post('/auth/change-password', data),

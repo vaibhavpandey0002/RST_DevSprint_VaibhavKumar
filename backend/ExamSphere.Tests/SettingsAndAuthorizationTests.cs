@@ -94,6 +94,55 @@ public class SettingsAndAuthorizationTests
     }
 
     [Fact]
+    public async Task SelfRegistration_CreatesStudentAndRespectsRememberMeExpiry()
+    {
+        using var testDb = new SqliteTestDb();
+        var clock = new FakeTimeProvider(new DateTime(2026, 12, 15, 10, 0, 0, DateTimeKind.Utc));
+
+        var config = new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["Jwt:SecretKey"] = "Super_Secret_Unit_Test_Signing_Key_32_Chars!",
+                ["Jwt:Issuer"] = "ExamSphere",
+                ["Jwt:Audience"] = "ExamSphereUsers",
+                ["Jwt:ExpiryMinutes"] = "60",
+                ["Jwt:RememberMeExpiryDays"] = "7"
+            })
+            .Build();
+
+        await using var db = testDb.CreateContext();
+        var jwtService = new JwtService(config, clock);
+        var authService = new AuthService(db, jwtService, clock);
+
+        var reg = await authService.RegisterAsync(new RegisterRequest
+        {
+            FullName = "Custom User",
+            Email = "custom@example.com",
+            Password = "MyPassword@99",
+            RememberMe = true
+        });
+
+        Assert.Equal("Custom User", reg.User.FullName);
+        Assert.Equal(UserRole.Student, reg.User.Role);
+        Assert.Equal(clock.GetUtcNow().UtcDateTime.AddDays(7), reg.ExpiresAtUtc);
+
+        await Assert.ThrowsAsync<ConflictException>(() => authService.RegisterAsync(new RegisterRequest
+        {
+            FullName = "Duplicate",
+            Email = "custom@example.com",
+            Password = "MyPassword@99"
+        }));
+
+        var shortLogin = await authService.LoginAsync(new LoginRequest
+        {
+            Email = "custom@example.com",
+            Password = "MyPassword@99",
+            RememberMe = false
+        });
+        Assert.Equal(clock.GetUtcNow().UtcDateTime.AddMinutes(60), shortLogin.ExpiresAtUtc);
+    }
+
+    [Fact]
     public async Task PublishAndPublishResultsSettings_ControlStudentVisibility()
     {
         using var testDb = new SqliteTestDb();

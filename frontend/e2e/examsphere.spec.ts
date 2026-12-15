@@ -5,8 +5,8 @@ const API_BASE = process.env.E2E_API_URL || 'http://localhost:5000/api';
 async function loginAs(page: import('@playwright/test').Page, email: string, password: string) {
   await page.goto('/login');
   await page.getByLabel('Email address').fill(email);
-  await page.getByLabel('Password').fill(password);
-  await page.getByRole('button', { name: 'Sign In' }).click();
+  await page.getByLabel('Password', { exact: true }).fill(password);
+  await page.locator('button[type="submit"]').click();
 }
 
 test.describe('ExamSphere E2E Flows', () => {
@@ -131,6 +131,7 @@ test.describe('ExamSphere E2E Flows', () => {
 
     await page.getByRole('link', { name: 'Examinations' }).click();
     await expect(page).toHaveURL(/\/exams/);
+    await page.getByRole('tab', { name: 'Completed' }).click();
     await expect(page.getByText('C# Fundamentals Midterm')).toBeVisible();
     await expect(page.getByText('PostgreSQL Architecture Quiz')).toHaveCount(0);
 
@@ -200,5 +201,23 @@ test.describe('ExamSphere E2E Flows', () => {
     await expect(page).toHaveURL(/\/student\/exams/);
     const terminatedCard = page.locator('div.rounded-2xl', { hasText: strictExamTitle });
     await expect(terminatedCard.getByRole('button', { name: 'Retake Blocked' })).toBeDisabled();
+  });
+
+  test('Self-registration & Remember Me persistence across reload', async ({ page }) => {
+    const customEmail = `self.reg.${Date.now()}@example.com`;
+    await page.goto('/login');
+    await page.getByRole('button', { name: 'Create Account' }).click();
+    await page.getByLabel('Full Name').fill('Self Registered Student');
+    await page.getByLabel('Email address').fill(customEmail);
+    await page.getByLabel('Password', { exact: true }).fill('MyCustomPass@1');
+    await page.getByLabel('Confirm Password').fill('MyCustomPass@1');
+    await page.getByRole('button', { name: /Create Account & Sign In/i }).click();
+
+    await expect(page).toHaveURL(/\/student\/exams/);
+    // Reload & navigate to /login -> remembered session redirects automatically without filling credentials
+    await page.reload();
+    await expect(page).toHaveURL(/\/student\/exams/);
+    await page.goto('/login');
+    await expect(page).toHaveURL(/\/student\/exams/);
   });
 });

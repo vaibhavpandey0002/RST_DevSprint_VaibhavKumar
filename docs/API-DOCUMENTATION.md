@@ -14,7 +14,8 @@ Errors: RFC 7807 `application/problem+json`
 ## Auth
 | Method | Path | Auth | Description |
 |---|---|---|---|
-| `POST` | `/api/auth/login` | Public (10 req/min/IP) | Authenticate with `{ email, password }`, returns `{ accessToken, expiresAtUtc, user }` |
+| `POST` | `/api/auth/login` | Public (10 req/min/IP) | Authenticate with `{ email, password, rememberMe? }`, returns `{ accessToken, expiresAtUtc, user }` |
+| `POST` | `/api/auth/register` | Public (10 req/min/IP) | Self-register a Student with `{ fullName, email, password, rememberMe? }` (`201 Created` / `409`) |
 | `GET` | `/api/auth/me` | Any authenticated | Returns current user profile |
 | `POST` | `/api/auth/change-password` | Any authenticated | `{ currentPassword, newPassword }` → `204 No Content` |
 

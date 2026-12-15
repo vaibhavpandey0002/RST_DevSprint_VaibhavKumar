@@ -1,7 +1,15 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { authApi } from '../api/endpoints';
-import { registerUnauthorizedHandler, TOKEN_STORAGE_KEY, USER_STORAGE_KEY } from '../api/axios';
+import {
+  clearAuthStorage,
+  getStoredToken,
+  getStoredUserRaw,
+  registerUnauthorizedHandler,
+  saveAuthStorage,
+  TOKEN_STORAGE_KEY,
+  USER_STORAGE_KEY,
+} from '../api/axios';
 import type { UserProfile } from '../types';
 
 interface AuthContextValue {
@@ -9,7 +17,8 @@ interface AuthContextValue {
   token: string | null;
   isAuthenticated: boolean;
   isLoading: boolean;
-  login: (email: string, password: string) => Promise<UserProfile>;
+  login: (email: string, password: string, rememberMe?: boolean) => Promise<UserProfile>;
+  registerAccount: (fullName: string, email: string, password: string, rememberMe?: boolean) => Promise<UserProfile>;
   logout: () => void;
   refreshUser: () => Promise<void>;
 }
@@ -18,9 +27,9 @@ const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const queryClient = useQueryClient();
-  const [token, setToken] = useState<string | null>(() => localStorage.getItem(TOKEN_STORAGE_KEY));
+  const [token, setToken] = useState<string | null>(() => getStoredToken());
   const [user, setUser] = useState<UserProfile | null>(() => {
-    const raw = localStorage.getItem(USER_STORAGE_KEY);
+    const raw = getStoredUserRaw();
     if (!raw) return null;
     try {
       return JSON.parse(raw) as UserProfile;
@@ -28,11 +37,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       return null;
     }
   });
-  const [isLoading, setIsLoading] = useState<boolean>(() => Boolean(localStorage.getItem(TOKEN_STORAGE_KEY)));
+  const [isLoading, setIsLoading] = useState<boolean>(() => Boolean(getStoredToken()));
 
   const logout = useCallback(() => {
-    localStorage.removeItem(TOKEN_STORAGE_KEY);
-    localStorage.removeItem(USER_STORAGE_KEY);
+    clearAuthStorage();
     setToken(null);
     setUser(null);
     queryClient.clear();
@@ -43,14 +51,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [logout]);
 
   const refreshUser = useCallback(async () => {
-    if (!localStorage.getItem(TOKEN_STORAGE_KEY)) {
+    if (!getStoredToken()) {
       setIsLoading(false);
       return;
     }
     try {
       const profile = await authApi.me();
       setUser(profile);
-      localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(profile));
+      const targetStorage = localStorage.getItem(TOKEN_STORAGE_KEY) ? localStorage : sessionStorage;
+      targetStorage.setItem(USER_STORAGE_KEY, JSON.stringify(profile));
     } catch {
       logout();
     } finally {
@@ -66,10 +75,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, [token, refreshUser]);
 
-  const login = useCallback(async (email: string, password: string) => {
-    const res = await authApi.login({ email, password });
-    localStorage.setItem(TOKEN_STORAGE_KEY, res.accessToken);
-    localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(res.user));
+  const login = useCallback(async (email: string, password: string, rememberMe = true) => {
+    const res = await authApi.login({ email, password, rememberMe });
+    saveAuthStorage(res.accessToken, JSON.stringify(res.user), rememberMe);
+    setToken(res.accessToken);
+    setUser(res.user);
+    return res.user;
+  }, []);
+
+  const registerAccount = useCallback(async (fullName: string, email: string, password: string, rememberMe = true) => {
+    const res = await authApi.register({ fullName, email, password, rememberMe });
+    saveAuthStorage(res.accessToken, JSON.stringify(res.user), rememberMe);
     setToken(res.accessToken);
     setUser(res.user);
     return res.user;
@@ -83,6 +99,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         isAuthenticated: Boolean(token && user),
         isLoading,
         login,
+        registerAccount,
         logout,
         refreshUser,
       }}
