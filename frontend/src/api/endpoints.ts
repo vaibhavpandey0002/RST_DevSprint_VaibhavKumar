@@ -4,24 +4,31 @@ import type {
   ActivityLogDto,
   AttemptDetailDto,
   AttemptSubmissionDto,
+  AuditLogDto,
   DashboardSummaryDto,
+  ExamAnalyticsDto,
   ExamDetailDto,
   ExamMonitoringSummaryDto,
   ExamParticipationDto,
   ExamResultDto,
   ExamResultsSummaryDto,
   ExamSummaryDto,
+  LiveMonitorAttemptDto,
   LoginResponse,
+  NotificationDto,
   PagedResult,
   ProctoringActionResponse,
   QuestionDetailDto,
   QuestionDifficulty,
   SavedAnswerDto,
   StudentActivitySummaryDto,
+  StudentAnalyticsDto,
+  StudentDashboardDto,
   StudentExamInstructionDto,
   StudentExamListItemDto,
   StudentPickerDto,
   StudentResultViewDto,
+  StudentSubjectSummaryDto,
   SubjectDto,
   TimingMode,
   UserDto,
@@ -154,6 +161,19 @@ export const examsApi = {
 export const studentExamsApi = {
   list: () => api.get<StudentExamListItemDto[]>('/student/exams').then((r) => r.data),
   instructions: (id: string) => api.get<StudentExamInstructionDto>(`/student/exams/${id}`).then((r) => r.data),
+  dashboard: () => api.get<StudentDashboardDto>('/student/dashboard').then((r) => r.data),
+  analytics: () => api.get<StudentAnalyticsDto>('/student/analytics').then((r) => r.data),
+  subjects: () => api.get<StudentSubjectSummaryDto[]>('/student/subjects').then((r) => r.data),
+  schedule: (params?: { from?: string; to?: string }) =>
+    api.get<StudentExamListItemDto[]>('/student/schedule', { params }).then((r) => r.data),
+};
+
+export const notificationsApi = {
+  list: (params?: { unread?: boolean; page?: number; pageSize?: number }) =>
+    api.get<PagedResult<NotificationDto>>('/notifications', { params }).then((r) => r.data),
+  unreadCount: () => api.get<{ count: number }>('/notifications/unread-count').then((r) => r.data),
+  markRead: (id: string) => api.patch(`/notifications/${id}/read`),
+  markAllRead: () => api.patch('/notifications/read-all'),
 };
 
 export const attemptsApi = {
@@ -189,6 +209,18 @@ export const monitoringApi = {
     api.get<ActivityLogDto[]>(`/monitoring/attempts/${attemptId}/logs`).then((r) => r.data),
   examSummary: (examId: string) =>
     api.get<ExamMonitoringSummaryDto[]>(`/monitoring/exams/${examId}/summary`).then((r) => r.data),
+  live: () => api.get<LiveMonitorAttemptDto[]>('/monitoring/live').then((r) => r.data),
+};
+
+export const reportsApi = {
+  examAnalytics: (examId: string) => api.get<ExamAnalyticsDto>(`/reports/exams/${examId}/analytics`).then((r) => r.data),
+  exportCsv: (examId: string) =>
+    api.get<Blob>(`/reports/exams/${examId}/export`, { params: { format: 'csv' }, responseType: 'blob' }).then((r) => r.data),
+};
+
+export const auditLogsApi = {
+  list: (params: { page?: number; pageSize?: number; action?: string }) =>
+    api.get<PagedResult<AuditLogDto>>('/audit-logs', { params }).then((r) => r.data),
 };
 
 export const dashboardApi = {

@@ -195,6 +195,9 @@ export interface StudentExamListItemDto {
   terminationReason?: string | null;
   serverNowUtc: string;
   result?: StudentPublishedResultSummaryDto | null;
+  easyCount?: number;
+  mediumCount?: number;
+  hardCount?: number;
 }
 
 export interface StudentExamInstructionDto extends StudentExamListItemDto {
@@ -376,4 +379,136 @@ export interface StudentActivitySummaryDto {
   pageReloadCount: number;
   totalViolations: number;
   terminatedAttempts: number;
+}
+
+export type NotificationType =
+  | 'ExamAssigned'
+  | 'ExamPublished'
+  | 'ExamStartingSoon'
+  | 'ResultPublished'
+  | 'AttemptTerminated';
+
+export interface NotificationDto {
+  id: string;
+  type: NotificationType;
+  title: string;
+  message: string;
+  examId?: string | null;
+  isRead: boolean;
+  createdAtUtc: string;
+}
+
+export interface StudentRecentResultDto {
+  resultId: string;
+  attemptId: string;
+  examId: string;
+  examTitle: string;
+  subjectCode: string;
+  subjectName: string;
+  marksObtained: number;
+  totalMarks: number;
+  percentage: number;
+  isPassed: boolean;
+  isTerminated: boolean;
+  evaluatedAtUtc: string;
+}
+
+export interface StudentDashboardDto {
+  availableCount: number;
+  upcomingCount: number;
+  inProgressCount: number;
+  completedCount: number;
+  averagePercentage: number;
+  passRate: number;
+  nextExam?: StudentExamListItemDto | null;
+  inProgressExam?: StudentExamListItemDto | null;
+  recentResults: StudentRecentResultDto[];
+  weeklyActivity: { date: string; count: number }[];
+}
+
+export interface StudentAnalyticsDto {
+  scoreTrend: { date: string; examTitle: string; subjectCode: string; percentage: number; isPassed: boolean }[];
+  subjectStats: {
+    subjectId: string;
+    subjectCode: string;
+    subjectName: string;
+    attemptCount: number;
+    averagePercentage: number;
+    bestPercentage: number;
+    passedCount: number;
+  }[];
+  passedCount: number;
+  failedCount: number;
+  terminatedCount: number;
+  bestSubject?: string | null;
+  weakestSubject?: string | null;
+  averageTimeUsedMinutes: number;
+  averageAllowedMinutes: number;
+  strengthSummary: string;
+}
+
+export interface StudentSubjectSummaryDto {
+  subjectId: string;
+  code: string;
+  name: string;
+  description?: string | null;
+  assignedExamCount: number;
+  availableExamCount: number;
+  completedAttemptCount: number;
+  bestPercentage?: number | null;
+}
+
+export interface LiveMonitorAttemptDto {
+  attemptId: string;
+  examId: string;
+  examTitle: string;
+  subjectCode: string;
+  studentId: string;
+  studentName: string;
+  studentEmail: string;
+  startedAtUtc: string;
+  deadlineUtc: string;
+  serverNowUtc: string;
+  answeredCount: number;
+  totalQuestions: number;
+  violationCount: number;
+  maxViolations: number;
+  lastHeartbeatAtUtc?: string | null;
+}
+
+export interface ExamQuestionDifficultyStatDto {
+  questionId: string;
+  displayOrder: number;
+  text: string;
+  difficulty: QuestionDifficulty;
+  correctCount: number;
+  totalResponses: number;
+  correctRatePercentage: number;
+}
+
+export interface ExamAnalyticsDto {
+  examId: string;
+  examTitle: string;
+  subjectCode: string;
+  totalEvaluated: number;
+  averagePercentage: number;
+  medianPercentage: number;
+  highestPercentage: number;
+  lowestPercentage: number;
+  passRatePercentage: number;
+  averageTimeUsedMinutes: number;
+  scoreDistribution: { rangeLabel: string; count: number }[];
+  questionStats: ExamQuestionDifficultyStatDto[];
+}
+
+export interface AuditLogDto {
+  id: number;
+  actorId?: string | null;
+  actorName?: string | null;
+  actorEmail?: string | null;
+  action: string;
+  entityType: string;
+  entityId?: string | null;
+  summary: string;
+  occurredAtUtc: string;
 }

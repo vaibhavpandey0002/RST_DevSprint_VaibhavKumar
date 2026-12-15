@@ -58,3 +58,27 @@ export function toDatetimeLocalValue(isoUtc?: string | null): string {
   const pad = (n: number) => String(n).padStart(2, '0');
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
+
+export function formatShortDateTime(isoUtc?: string | null, timeZone = 'Asia/Kolkata'): string {
+  if (!isoUtc) return '—';
+  const date = new Date(isoUtc);
+  if (Number.isNaN(date.getTime())) return '—';
+  return new Intl.DateTimeFormat('en-IN', {
+    timeZone,
+    day: '2-digit',
+    month: 'short',
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true,
+  }).format(date);
+}
+
+export function formatRelativeRemaining(ms: number): string {
+  const totalMins = Math.max(0, Math.floor(ms / 60000));
+  const days = Math.floor(totalMins / (24 * 60));
+  const hrs = Math.floor((totalMins % (24 * 60)) / 60);
+  const mins = totalMins % 60;
+  if (days > 0) return `${days}d ${hrs}h`;
+  if (hrs > 0) return `${hrs}h ${mins}m`;
+  return `${mins}m`;
+}
