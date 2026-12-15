@@ -53,6 +53,7 @@ Errors: RFC 7807 `application/problem+json`
 | `GET` | `/api/exams?status=upcoming\|active\|completed&search=&page=&pageSize=` | Paginated exam summaries |
 | `GET` | `/api/exams/{id}` | Detailed exam view with questions & participants |
 | `POST` | `/api/exams` | Create exam shell |
+| `POST` | `/api/exams/generate` | Transactionally generate exam from subject question bank by `{ easyCount, mediumCount, hardCount, durationMinutes, timingMode, passingPercentage, enforceProctoring, maxViolations, requireFullscreen, assignToAllStudents, studentIds, publish }` (`422` if bank lacks enough questions; examiner-scoped to own questions) |
 | `PUT` | `/api/exams/{id}` | Update exam (`409` once attempts exist) |
 | `DELETE` | `/api/exams/{id}` | Delete exam (`409` once attempts exist) |
 | `PUT` | `/api/exams/{id}/questions` | `{ questionIds: Guid[] }` sets ordered questions & recomputes `totalMarks` |
@@ -84,8 +85,8 @@ Errors: RFC 7807 `application/problem+json`
 ## Monitoring & Dashboard
 | Method | Path | Auth | Description |
 |---|---|---|---|
-| `POST` | `/api/monitoring/events` | Student | Report event (`TabSwitch`, `WindowBlur`, `FullscreenExit`, `Copy`, `Paste`, `Cut`, `ContextMenu`, `RestrictedShortcut`, `PageReload`) |
-| `POST` | `/api/monitoring/heartbeat` | Student | 10s heartbeat `{ attemptId, isFullscreen, isVisible, hasFocus }` |
+| `POST` | `/api/monitoring/events` | Student | Report event (`TabSwitch`, `WindowBlur`, `FullscreenExit`, `Copy`, `Paste`, `Cut`, `ContextMenu`, `RestrictedShortcut`, `PageReload`); returns `{ countedAsViolation, violationCount, maxViolations, remainingWarnings, attemptStatus, terminated, message }` |
+| `POST` | `/api/monitoring/heartbeat` | Student | 10s heartbeat `{ attemptId, isFullscreen, isVisible, hasFocus }`; derives missed exit/switch events and logs gaps > 45s without terminating |
 | `GET` | `/api/monitoring/exams/{examId}/logs?studentId=&eventType=&page=&pageSize=` | Admin, Owning Examiner | Paginated event logs |
 | `GET` | `/api/monitoring/attempts/{attemptId}/logs` | Admin, Owning Examiner | Attempt-level timeline |
 | `GET` | `/api/monitoring/exams/{examId}/summary` | Admin, Owning Examiner | Per-student event counts |

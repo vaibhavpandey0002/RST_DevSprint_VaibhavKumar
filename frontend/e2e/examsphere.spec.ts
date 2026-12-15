@@ -135,6 +135,7 @@ test.describe('ExamSphere E2E Flows', () => {
     await page.getByRole('link', { name: 'Examinations' }).click();
     await expect(page).toHaveURL(/\/exams/);
     await page.getByRole('tab', { name: 'Completed' }).click();
+    await page.getByPlaceholder('Search exams by title or subject...').fill('C# Fundamentals Midterm');
     await expect(page.getByText('C# Fundamentals Midterm')).toBeVisible();
     await expect(page.getByText('PostgreSQL Architecture Quiz')).toHaveCount(0);
 
