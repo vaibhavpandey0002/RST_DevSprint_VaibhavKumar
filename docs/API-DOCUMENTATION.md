@@ -52,8 +52,8 @@ Errors: RFC 7807 `application/problem+json`
 |---|---|---|
 | `GET` | `/api/exams?status=upcoming\|active\|completed&search=&page=&pageSize=` | Paginated exam summaries |
 | `GET` | `/api/exams/{id}` | Detailed exam view with questions & participants |
-| `POST` | `/api/exams` | Create exam shell |
-| `POST` | `/api/exams/generate` | Transactionally generate exam from subject question bank by `{ easyCount, mediumCount, hardCount, durationMinutes, timingMode, passingPercentage, enforceProctoring, maxViolations, requireFullscreen, assignToAllStudents, studentIds, publish }` (`422` if bank lacks enough questions; examiner-scoped to own questions) |
+| `POST` | `/api/exams` | Create exam shell (`isResultPublished` defaults to `true`) |
+| `POST` | `/api/exams/generate` | Transactionally generate exam from subject question bank by `{ easyCount, mediumCount, hardCount, durationMinutes, timingMode, passingPercentage, enforceProctoring, maxViolations, requireFullscreen, assignToAllStudents, studentIds, publish, isResultPublished? }` (`422` if bank lacks enough questions; examiner-scoped to own questions) |
 | `PUT` | `/api/exams/{id}` | Update exam (`409` once attempts exist) |
 | `DELETE` | `/api/exams/{id}` | Delete exam (`409` once attempts exist) |
 | `PUT` | `/api/exams/{id}/questions` | `{ questionIds: Guid[] }` sets ordered questions & recomputes `totalMarks` |
@@ -71,7 +71,7 @@ Errors: RFC 7807 `application/problem+json`
 | `GET` | `/api/attempts/{id}` | Active questions (`StudentQuestionDto`, no `isCorrect`), saved answers, `deadlineUtc`, `serverNowUtc` |
 | `PUT` | `/api/attempts/{id}/answers/{questionId}` | `{ selectedOptionId \| null }` upsert answer (`409` if finalized/expired) |
 | `GET` | `/api/attempts/{id}/answers` | Saved answers for attempt |
-| `POST` | `/api/attempts/{id}/submit` | Manual submit → atomic evaluation (`409` if already finalized) |
+| `POST` | `/api/attempts/{id}/submit` | Manual submit → atomic evaluation & immediate `result` payload when `isResultPublished` is true (`409` if already finalized) |
 
 ## Results
 | Method | Path | Auth | Description |

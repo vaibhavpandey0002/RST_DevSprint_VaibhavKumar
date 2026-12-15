@@ -13,7 +13,7 @@ Online assessments frequently fail under clock skew, double submissions, prematu
 | Auth & Security | JWT Bearer (HS256), BCrypt.Net-Next (work factor 11), ASP.NET Core Rate Limiter, FluentValidation, ProblemDetails |
 | Background Processing | `ExamFinalizationWorker` (`BackgroundService`, 15s sweep + startup catch-up) |
 | Frontend | React 18, Vite, TypeScript, Tailwind CSS, TanStack Query, React Router 6, Recharts, Framer Motion, React Hook Form + Zod |
-| Testing & Docs | xUnit (40 automated tests), Playwright E2E, Dead-UI check script, Swagger/OpenAPI, Postman Collection |
+| Testing & Docs | xUnit (41 automated tests), Playwright E2E, Dead-UI check script, Swagger/OpenAPI, Postman Collection |
 
 ## Installation & Quick Start
 See [HOW-TO-RUN.md](docs/HOW-TO-RUN.md) for full prerequisites, PostgreSQL setup, EF Core migrations (`dotnet ef database update`), and troubleshooting.
@@ -40,6 +40,7 @@ npm run dev
 - **Examiner 1**: `examiner@examsphere.com` / `Examiner@123`
 - **Examiner 2** (ownership isolation): `examiner2@examsphere.com` / `Examiner@123`
 - **Students 1–8**: `student1@examsphere.com` … `student8@examsphere.com` / `Student@123`
+- **Self-Registration & Immediate Results**: Students can also create custom accounts via **Create Account** (with persistent **Remember me** login), and MCQ submissions show graded results immediately upon submission by default.
 
 ## Subject Question Bank & Seeded Assessments
 
