@@ -20,6 +20,7 @@ public class AppDbContext : DbContext
     public DbSet<StudentAnswer> StudentAnswers => Set<StudentAnswer>();
     public DbSet<ExamResult> ExamResults => Set<ExamResult>();
     public DbSet<ExamActivityLog> ExamActivityLogs => Set<ExamActivityLog>();
+    public DbSet<Notification> Notifications => Set<Notification>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

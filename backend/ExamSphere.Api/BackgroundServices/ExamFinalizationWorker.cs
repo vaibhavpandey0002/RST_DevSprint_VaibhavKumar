@@ -1,4 +1,5 @@
 using ExamSphere.Api.Data;
+using ExamSphere.Api.Models.Entities;
 using ExamSphere.Api.Models.Enums;
 using ExamSphere.Api.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
@@ -73,6 +74,53 @@ public class ExamFinalizationWorker : BackgroundService
                 catch (Exception ex)
                 {
                     _logger.LogError(ex, "Failed to auto-finalize expired attempt {AttemptId}", item.Id);
+                }
+            }
+
+            // Notify students for published exams starting within the next 15 minutes
+            var soonCutoff = now.AddMinutes(15);
+            var startingSoon = await db.Examinations
+                .AsNoTracking()
+                .Where(e => e.IsPublished && e.StartTimeUtc > now && e.StartTimeUtc <= soonCutoff)
+                .Select(e => new
+                {
+                    e.Id,
+                    e.Title,
+                    e.StartTimeUtc,
+                    StudentIds = e.ExamAssignments.Select(ea => ea.StudentId).ToList()
+                })
+                .ToListAsync(ct);
+
+            foreach (var upcoming in startingSoon)
+            {
+                if (upcoming.StudentIds.Count == 0) continue;
+
+                var alreadyNotified = await db.Notifications
+                    .AsNoTracking()
+                    .Where(n => n.ExamId == upcoming.Id && n.Type == NotificationType.ExamStartingSoon)
+                    .Select(n => n.UserId)
+                    .ToListAsync(ct);
+                var notifiedSet = alreadyNotified.ToHashSet();
+
+                var newNotifications = upcoming.StudentIds
+                    .Where(sid => !notifiedSet.Contains(sid))
+                    .Select(sid => new Notification
+                    {
+                        Id = Guid.NewGuid(),
+                        UserId = sid,
+                        Type = NotificationType.ExamStartingSoon,
+                        Title = $"Exam starting soon: {upcoming.Title}",
+                        Message = $"'{upcoming.Title}' opens within 15 minutes. Complete your System Check before starting.",
+                        ExamId = upcoming.Id,
+                        IsRead = false,
+                        CreatedAtUtc = now
+                    })
+                    .ToList();
+
+                if (newNotifications.Count > 0)
+                {
+                    db.Notifications.AddRange(newNotifications);
+                    await db.SaveChangesAsync(ct);
                 }
             }
         }

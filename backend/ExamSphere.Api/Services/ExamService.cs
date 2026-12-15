@@ -325,6 +325,20 @@ public class ExamService : IExamService
                 StudentId = studentId,
                 AssignedAtUtc = now
             });
+
+            _db.Notifications.Add(new Notification
+            {
+                Id = Guid.NewGuid(),
+                UserId = studentId,
+                Type = exam.IsPublished ? NotificationType.ExamPublished : NotificationType.ExamAssigned,
+                Title = exam.IsPublished ? $"New exam available: {exam.Title}" : $"Assigned to {exam.Title}",
+                Message = exam.IsPublished
+                    ? $"You have been assigned to '{exam.Title}'. Review instructions when ready."
+                    : $"You have been assigned to '{exam.Title}'. It will appear once published.",
+                ExamId = exam.Id,
+                IsRead = false,
+                CreatedAtUtc = now
+            });
         }
 
         await _db.SaveChangesAsync(ct);
@@ -517,6 +531,7 @@ public class ExamService : IExamService
         }
 
         var now = _timeProvider.GetUtcNow().UtcDateTime;
+        var existingAssignedIds = exam.ExamAssignments.Select(ea => ea.StudentId).ToHashSet();
         _db.ExamAssignments.RemoveRange(exam.ExamAssignments);
         var assignments = distinctIds.Select(studentId => new ExamAssignment
         {
@@ -526,6 +541,22 @@ public class ExamService : IExamService
             AssignedAtUtc = now
         });
         _db.ExamAssignments.AddRange(assignments);
+
+        foreach (var newlyAssignedId in distinctIds.Where(sid => !existingAssignedIds.Contains(sid)))
+        {
+            _db.Notifications.Add(new Notification
+            {
+                Id = Guid.NewGuid(),
+                UserId = newlyAssignedId,
+                Type = exam.IsPublished ? NotificationType.ExamPublished : NotificationType.ExamAssigned,
+                Title = exam.IsPublished ? $"Exam assigned & live: {exam.Title}" : $"Assigned to {exam.Title}",
+                Message = $"You were assigned to '{exam.Title}'.",
+                ExamId = exam.Id,
+                IsRead = false,
+                CreatedAtUtc = now
+            });
+        }
+
         exam.UpdatedAtUtc = now;
 
         await _db.SaveChangesAsync(ct);
@@ -546,8 +577,34 @@ public class ExamService : IExamService
             throw new UnprocessableEntityException("Cannot publish an examination without at least one question.");
         }
 
+        var now = _timeProvider.GetUtcNow().UtcDateTime;
+        var wasPublished = exam.IsPublished;
         exam.IsPublished = true;
-        exam.UpdatedAtUtc = _timeProvider.GetUtcNow().UtcDateTime;
+        exam.UpdatedAtUtc = now;
+
+        if (!wasPublished)
+        {
+            var assignedIds = await _db.ExamAssignments
+                .Where(ea => ea.ExamId == id)
+                .Select(ea => ea.StudentId)
+                .ToListAsync(ct);
+
+            foreach (var studentId in assignedIds)
+            {
+                _db.Notifications.Add(new Notification
+                {
+                    Id = Guid.NewGuid(),
+                    UserId = studentId,
+                    Type = NotificationType.ExamPublished,
+                    Title = $"Exam published: {exam.Title}",
+                    Message = $"'{exam.Title}' is now published. Check the schedule window to start.",
+                    ExamId = exam.Id,
+                    IsRead = false,
+                    CreatedAtUtc = now
+                });
+            }
+        }
+
         await _db.SaveChangesAsync(ct);
 
         return await GetExamByIdAsync(id, actorId, actorRole, ct);
@@ -574,8 +631,35 @@ public class ExamService : IExamService
 
         EnsureOwnership(exam, actorId, actorRole);
 
+        var now = _timeProvider.GetUtcNow().UtcDateTime;
+        var wasPublished = exam.IsResultPublished;
         exam.IsResultPublished = true;
-        exam.UpdatedAtUtc = _timeProvider.GetUtcNow().UtcDateTime;
+        exam.UpdatedAtUtc = now;
+
+        if (!wasPublished)
+        {
+            var participantIds = await _db.ExamAttempts
+                .Where(a => a.ExamId == id && a.Status != AttemptStatus.InProgress)
+                .Select(a => a.StudentId)
+                .Distinct()
+                .ToListAsync(ct);
+
+            foreach (var studentId in participantIds)
+            {
+                _db.Notifications.Add(new Notification
+                {
+                    Id = Guid.NewGuid(),
+                    UserId = studentId,
+                    Type = NotificationType.ResultPublished,
+                    Title = $"Results published: {exam.Title}",
+                    Message = $"Your evaluated result for '{exam.Title}' is now available to view.",
+                    ExamId = exam.Id,
+                    IsRead = false,
+                    CreatedAtUtc = now
+                });
+            }
+        }
+
         await _db.SaveChangesAsync(ct);
 
         return await GetExamByIdAsync(id, actorId, actorRole, ct);
@@ -609,8 +693,23 @@ public class ExamService : IExamService
             .OrderByDescending(x => x.Exam.StartTimeUtc)
             .ToListAsync(ct);
 
+        var examIds = assignedExams.Select(x => x.Exam.Id).ToList();
+        var difficultyCounts = await _db.ExamQuestions
+            .AsNoTracking()
+            .Where(eq => examIds.Contains(eq.ExamId))
+            .GroupBy(eq => eq.ExamId)
+            .Select(g => new
+            {
+                ExamId = g.Key,
+                Easy = g.Count(x => x.Question.Difficulty == QuestionDifficulty.Easy),
+                Medium = g.Count(x => x.Question.Difficulty == QuestionDifficulty.Medium),
+                Hard = g.Count(x => x.Question.Difficulty == QuestionDifficulty.Hard)
+            })
+            .ToDictionaryAsync(x => x.ExamId, ct);
+
         return assignedExams.Select(x =>
         {
+            difficultyCounts.TryGetValue(x.Exam.Id, out var mix);
             var status = ComputeStudentStatus(x.Exam.StartTimeUtc, x.Exam.EndTimeUtc, x.Attempt?.Status, x.Attempt?.DeadlineUtc, now);
             StudentPublishedResultSummaryDto? publishedResult = null;
             if (x.Exam.IsResultPublished && x.Attempt?.Result is not null)
@@ -653,7 +752,10 @@ public class ExamService : IExamService
                 DeadlineUtc = x.Attempt?.DeadlineUtc,
                 TerminationReason = x.Attempt?.TerminationReason,
                 ServerNowUtc = now,
-                Result = publishedResult
+                Result = publishedResult,
+                EasyCount = mix?.Easy ?? 0,
+                MediumCount = mix?.Medium ?? 0,
+                HardCount = mix?.Hard ?? 0
             };
         }).ToList();
     }

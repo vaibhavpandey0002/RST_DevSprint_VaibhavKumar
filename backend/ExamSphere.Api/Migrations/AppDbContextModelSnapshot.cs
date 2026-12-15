@@ -437,6 +437,61 @@ namespace ExamSphere.Api.Migrations
                         });
                 });
 
+            modelBuilder.Entity("ExamSphere.Api.Models.Entities.Notification", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at_utc");
+
+                    b.Property<Guid?>("ExamId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("exam_id");
+
+                    b.Property<bool>("IsRead")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("is_read");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("message");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("title");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("character varying(40)")
+                        .HasColumnName("type");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("user_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_notifications");
+
+                    b.HasIndex("ExamId", "Type")
+                        .HasDatabaseName("ix_notifications_exam_id_type");
+
+                    b.HasIndex("UserId", "IsRead", "CreatedAtUtc")
+                        .HasDatabaseName("ix_notifications_user_id_is_read_created_at_utc");
+
+                    b.ToTable("notifications", (string)null);
+                });
+
             modelBuilder.Entity("ExamSphere.Api.Models.Entities.Question", b =>
                 {
                     b.Property<Guid>("Id")
@@ -845,6 +900,26 @@ namespace ExamSphere.Api.Migrations
                     b.Navigation("CreatedBy");
 
                     b.Navigation("Subject");
+                });
+
+            modelBuilder.Entity("ExamSphere.Api.Models.Entities.Notification", b =>
+                {
+                    b.HasOne("ExamSphere.Api.Models.Entities.Examination", "Examination")
+                        .WithMany()
+                        .HasForeignKey("ExamId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_notifications_examinations_exam_id");
+
+                    b.HasOne("ExamSphere.Api.Models.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_notifications_users_user_id");
+
+                    b.Navigation("Examination");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("ExamSphere.Api.Models.Entities.Question", b =>

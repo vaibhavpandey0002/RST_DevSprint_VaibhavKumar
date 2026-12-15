@@ -467,6 +467,32 @@ public class ProctoringService : IProctoringService
                 FinalizedReason.ViolationLimit,
                 warningMessage,
                 ct);
+
+            _db.Notifications.Add(new Notification
+            {
+                Id = Guid.NewGuid(),
+                UserId = attempt.StudentId,
+                Type = NotificationType.AttemptTerminated,
+                Title = $"Attempt terminated: {exam.Title}",
+                Message = $"Your attempt was terminated due to a proctoring policy violation: {warningMessage}",
+                ExamId = exam.Id,
+                IsRead = false,
+                CreatedAtUtc = now
+            });
+
+            _db.Notifications.Add(new Notification
+            {
+                Id = Guid.NewGuid(),
+                UserId = exam.CreatedById,
+                Type = NotificationType.AttemptTerminated,
+                Title = $"Attempt terminated in {exam.Title}",
+                Message = $"A student attempt was terminated automatically ({warningMessage}).",
+                ExamId = exam.Id,
+                IsRead = false,
+                CreatedAtUtc = now
+            });
+
+            await _db.SaveChangesAsync(ct);
         }
 
         return new ProctoringActionResponse

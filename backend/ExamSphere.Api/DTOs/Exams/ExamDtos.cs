@@ -160,6 +160,9 @@ public class StudentExamListItemDto
     public string? TerminationReason { get; set; }
     public DateTime ServerNowUtc { get; set; }
     public StudentPublishedResultSummaryDto? Result { get; set; }
+    public int EasyCount { get; set; }
+    public int MediumCount { get; set; }
+    public int HardCount { get; set; }
 }
 
 public class StudentExamInstructionDto : StudentExamListItemDto
