@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # ExamSphere — Online Examination & Monitoring System
 
 ExamSphere is a full-stack online examination and browser activity monitoring platform built with **ASP.NET Core 8 (.NET 8)**, **PostgreSQL + EF Core 8**, and **React 18 + TypeScript**.
@@ -77,3 +78,7 @@ All 9 technical subjects live in JSON seed files under `backend/ExamSphere.Api/D
   - SignalR WebSocket live proctor feed for active exam sessions
   - Question bank import/export (QTI / CSV / JSON) and randomized question pools per student
   - Multi-section exams and descriptive/subjective manual grading workflows
+=======
+# RST_DevSprint_VaibhavKumar
+Online Examination &amp; Monitoring System
+>>>>>>> b0f9ce4cd996083661b4b7f3242e7196b3cd6ab2
