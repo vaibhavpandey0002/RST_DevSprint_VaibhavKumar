@@ -15,6 +15,11 @@ import { QuestionsPage } from './pages/staff/QuestionsPage';
 import { ExamsPage } from './pages/staff/ExamsPage';
 import { ExamDetailPage } from './pages/staff/ExamDetailPage';
 import { AllResultsPage } from './pages/staff/AllResultsPage';
+import { LiveMonitorPage } from './pages/staff/LiveMonitorPage';
+import { ExamAnalyticsPage } from './pages/staff/ExamAnalyticsPage';
+import { ActivityLogsPage } from './pages/staff/ActivityLogsPage';
+import { StudentsDirectoryPage } from './pages/staff/StudentsDirectoryPage';
+import { AuditLogsPage } from './pages/staff/AuditLogsPage';
 import { MyExamsPage } from './pages/student/MyExamsPage';
 import { ExamInstructionsPage } from './pages/student/ExamInstructionsPage';
 import { ExamTakingPage } from './pages/student/ExamTakingPage';
@@ -114,6 +119,46 @@ export default function App() {
             element={
               <ProtectedRoute allowedRoles={['Administrator']}>
                 <AllResultsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/monitoring/live"
+            element={
+              <ProtectedRoute allowedRoles={['Administrator', 'Examiner']}>
+                <LiveMonitorPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/monitoring/logs"
+            element={
+              <ProtectedRoute allowedRoles={['Administrator', 'Examiner']}>
+                <ActivityLogsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/analytics"
+            element={
+              <ProtectedRoute allowedRoles={['Administrator', 'Examiner']}>
+                <ExamAnalyticsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/students"
+            element={
+              <ProtectedRoute allowedRoles={['Administrator']}>
+                <StudentsDirectoryPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/audit-logs"
+            element={
+              <ProtectedRoute allowedRoles={['Administrator']}>
+                <AuditLogsPage />
               </ProtectedRoute>
             }
           />

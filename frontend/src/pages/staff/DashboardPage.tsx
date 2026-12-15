@@ -12,11 +12,16 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { Activity, AlertOctagon, CheckCircle2, FileCheck2, GraduationCap, ShieldAlert, Users } from 'lucide-react';
-import { dashboardApi } from '../../api/endpoints';
+import { Activity, AlertOctagon, ArrowRight, CheckCircle2, Clock, FileCheck2, GraduationCap, ShieldAlert, Users } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { dashboardApi, examsApi, monitoringApi } from '../../api/endpoints';
 import { useAuth } from '../../store/AuthContext';
+import { useServerClock } from '../../hooks/useServerClock';
+import { formatShortDateTime } from '../../utils/time';
+import { PageHeader } from '../../components/ui/Card';
 import { StatCard } from '../../components/ui/StatCard';
 import { Badge } from '../../components/ui/Badge';
+import { Button } from '../../components/ui/Button';
 import { CardSkeletonGrid, TableSkeleton } from '../../components/ui/Skeleton';
 import { EmptyState } from '../../components/ui/EmptyState';
 
@@ -24,13 +29,29 @@ const PIE_COLORS = ['#6366f1', '#10b981', '#64748b'];
 
 export function DashboardPage() {
   const { user } = useAuth();
+  const navigate = useNavigate();
+  const { getServerNowMs, displayTimezone } = useServerClock();
 
   const summaryQ = useQuery({ queryKey: ['dashboard-summary'], queryFn: dashboardApi.summary });
   const participationQ = useQuery({ queryKey: ['dashboard-participation'], queryFn: dashboardApi.participation });
   const resultsQ = useQuery({ queryKey: ['dashboard-results-summary'], queryFn: dashboardApi.resultsSummary });
   const activityQ = useQuery({ queryKey: ['dashboard-activity'], queryFn: dashboardApi.activity });
+  const upcomingExamsQ = useQuery({
+    queryKey: ['exams-upcoming-attention'],
+    queryFn: () => examsApi.list({ status: 'upcoming', page: 1, pageSize: 5 }),
+  });
+  const liveQ = useQuery({
+    queryKey: ['monitoring-live-dash'],
+    queryFn: monitoringApi.live,
+    refetchInterval: 15_000,
+  });
 
   const summary = summaryQ.data;
+  const terminatedStudents = (activityQ.data ?? []).filter((a) => a.terminatedAttempts > 0);
+  const soonExams = (upcomingExamsQ.data?.items ?? []).filter((e) => {
+    const diff = new Date(e.startTimeUtc).getTime() - getServerNowMs();
+    return diff > 0 && diff <= 24 * 3600 * 1000;
+  });
   const examStatusData = summary
     ? [
         { name: 'Upcoming', value: summary.upcomingExams },
@@ -41,16 +62,21 @@ export function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">
-            {user?.role === 'Administrator' ? 'Platform Overview' : 'Examiner Dashboard'}
-          </h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Real-time examination participation, outcomes, and proctoring activity metrics.
-          </p>
-        </div>
-      </div>
+      <PageHeader
+        title={user?.role === 'Administrator' ? 'Platform Overview' : 'Examiner Dashboard'}
+        subtitle="Real-time examination participation, outcomes, live monitoring, and proctoring alerts."
+        badge={<Badge tone="cyan" className="font-mono">{liveQ.data?.length ?? 0} Live Now</Badge>}
+        actions={
+          <div className="flex flex-wrap items-center gap-2">
+            <Button variant="outline" onClick={() => navigate('/monitoring/live')} leftIcon={<Activity className="w-4 h-4" />}>
+              Live Monitor
+            </Button>
+            <Button onClick={() => navigate('/exams')} leftIcon={<FileCheck2 className="w-4 h-4" />}>
+              Manage Exams
+            </Button>
+          </div>
+        }
+      />
 
       {summaryQ.isLoading ? (
         <CardSkeletonGrid count={4} />
@@ -147,28 +173,85 @@ export function DashboardPage() {
         </div>
       </div>
 
-      {/* Results Stacked Bar */}
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm">
-        <h2 className="text-sm font-semibold mb-4 flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-emerald-500" /> Pass vs Fail Summary per Examination
-        </h2>
-        {resultsQ.data && resultsQ.data.length > 0 ? (
-          <div className="h-64">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={resultsQ.data}>
-                <CartesianGrid strokeDasharray="3 3" strokeOpacity={0.2} />
-                <XAxis dataKey="examTitle" tick={{ fontSize: 11 }} />
-                <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
-                <Tooltip />
-                <Legend />
-                <Bar dataKey="passedCount" stackId="a" name="Passed" fill="#10b981" />
-                <Bar dataKey="failedCount" stackId="a" name="Failed / Terminated" fill="#f43f5e" />
-              </BarChart>
-            </ResponsiveContainer>
+      {/* Needs Attention & Results Bento Row */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-2 surface-card rounded-2xl p-5">
+          <h2 className="text-sm font-semibold mb-4 flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 text-emerald-500" /> Pass vs Fail Summary per Examination
+          </h2>
+          {resultsQ.data && resultsQ.data.length > 0 ? (
+            <div className="h-64">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={resultsQ.data}>
+                  <CartesianGrid strokeDasharray="3 3" strokeOpacity={0.2} />
+                  <XAxis dataKey="examTitle" tick={{ fontSize: 11 }} />
+                  <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
+                  <Tooltip />
+                  <Legend />
+                  <Bar dataKey="passedCount" stackId="a" name="Passed" fill="#10b981" />
+                  <Bar dataKey="failedCount" stackId="a" name="Failed / Terminated" fill="#f43f5e" />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          ) : (
+            <EmptyState title="No evaluated results yet" description="Results appear here once attempts are finalized." />
+          )}
+        </div>
+
+        {/* Needs Attention Card */}
+        <div className="gradient-border p-5 space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-sm font-bold flex items-center gap-2">
+              <AlertOctagon className="w-4 h-4 text-rose-500" /> Needs Attention
+            </h2>
+            <Badge tone={terminatedStudents.length + soonExams.length > 0 ? 'rose' : 'emerald'}>
+              {terminatedStudents.length + soonExams.length} Alert(s)
+            </Badge>
           </div>
-        ) : (
-          <EmptyState title="No evaluated results yet" description="Results appear here once attempts are finalized." />
-        )}
+
+          {terminatedStudents.length === 0 && soonExams.length === 0 ? (
+            <p className="text-xs text-slate-500 dark:text-slate-400 py-6 text-center">
+              No terminated attempts or imminent exam starts right now.
+            </p>
+          ) : (
+            <div className="space-y-2.5 max-h-60 overflow-y-auto pr-1">
+              {terminatedStudents.slice(0, 4).map((st) => (
+                <button
+                  key={st.studentId}
+                  type="button"
+                  onClick={() => navigate('/monitoring/logs')}
+                  className="w-full rounded-xl border border-rose-500/25 bg-rose-500/10 p-3 text-left flex items-center justify-between gap-2 hover:bg-rose-500/15 transition-colors"
+                >
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold text-rose-700 dark:text-rose-300 truncate">{st.studentName}</p>
+                    <p className="text-[11px] text-rose-600/80 dark:text-rose-400">
+                      {st.terminatedAttempts} terminated · {st.totalViolations} violation(s)
+                    </p>
+                  </div>
+                  <ArrowRight className="w-3.5 h-3.5 text-rose-500 shrink-0" />
+                </button>
+              ))}
+              {soonExams.slice(0, 3).map((ex) => (
+                <button
+                  key={ex.id}
+                  type="button"
+                  onClick={() => navigate(`/exams/${ex.id}`)}
+                  className="w-full rounded-xl border border-amber-500/25 bg-amber-500/10 p-3 text-left flex items-center justify-between gap-2 hover:bg-amber-500/15 transition-colors"
+                >
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold text-amber-800 dark:text-amber-300 truncate flex items-center gap-1">
+                      <Clock className="w-3 h-3 shrink-0" /> {ex.title}
+                    </p>
+                    <p className="text-[11px] text-amber-700/80 dark:text-amber-400">
+                      Opens {formatShortDateTime(ex.startTimeUtc, displayTimezone)}
+                    </p>
+                  </div>
+                  <ArrowRight className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Student Activity Summary Table */}

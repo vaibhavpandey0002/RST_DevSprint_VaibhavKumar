@@ -147,6 +147,7 @@ export const examsApi = {
   get: (id: string) => api.get<ExamDetailDto>(`/exams/${id}`).then((r) => r.data),
   create: (data: UpsertExamPayload) => api.post<ExamDetailDto>('/exams', data).then((r) => r.data),
   generate: (data: GenerateExamPayload) => api.post<ExamDetailDto>('/exams/generate', data).then((r) => r.data),
+  duplicate: (id: string) => api.post<ExamDetailDto>(`/exams/${id}/duplicate`).then((r) => r.data),
   update: (id: string, data: UpsertExamPayload) => api.put<ExamDetailDto>(`/exams/${id}`, data).then((r) => r.data),
   remove: (id: string) => api.delete(`/exams/${id}`),
   setQuestions: (id: string, questionIds: string[]) =>

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
-import { Eye, Globe, Lock, Plus, Send, Sparkles, Trash2 } from 'lucide-react';
+import { Eye, Globe, Lock, Plus, Send, Sparkles, Copy, Trash2 } from 'lucide-react';
 import { examsApi } from '../../api/endpoints';
 import { useServerClock } from '../../hooks/useServerClock';
 import { formatUtcInTimezone } from '../../utils/time';
@@ -76,6 +76,15 @@ export function ExamsPage() {
     onError: (err) => toast.error(getApiErrorMessage(err)),
   });
 
+  const duplicateMut = useMutation({
+    mutationFn: examsApi.duplicate,
+    onSuccess: (created) => {
+      toast.success(`Duplicated into "${created.title}"`);
+      queryClient.invalidateQueries({ queryKey: ['exams'] });
+    },
+    onError: (err) => toast.error(getApiErrorMessage(err)),
+  });
+
   const columns: Column<ExamSummaryDto>[] = [
     {
       key: 'title',
@@ -138,6 +147,16 @@ export function ExamsPage() {
         <div className="inline-flex items-center gap-1">
           <Button variant="ghost" size="sm" onClick={() => navigate(`/exams/${r.id}`)} title="View Details" aria-label={`View ${r.title}`}>
             <Eye className="w-4 h-4" />
+          </Button>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => duplicateMut.mutate(r.id)}
+            isLoading={duplicateMut.isPending && duplicateMut.variables === r.id}
+            title="Duplicate Exam"
+            aria-label={`Duplicate ${r.title}`}
+          >
+            <Copy className="w-4 h-4 text-cyan-500" />
           </Button>
           {r.isPublished ? (
             <Button

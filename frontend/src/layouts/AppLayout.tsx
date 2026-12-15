@@ -2,14 +2,18 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
+  Activity,
   Award,
+  BarChart3,
   Bell,
   BookOpen,
   CalendarDays,
   CheckCheck,
   Clock,
   FileCheck2,
+  GraduationCap,
   HelpCircle,
+  History,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -19,6 +23,7 @@ import {
   PanelLeftOpen,
   Search,
   Settings,
+  ShieldAlert,
   ShieldCheck,
   Sun,
   TrendingUp,
@@ -214,7 +219,15 @@ export function AppLayout() {
     const groups: NavGroup[] = [
       {
         section: 'Overview',
-        items: [{ to: '/dashboard', label: 'Dashboard', icon: <LayoutDashboard className="w-4 h-4" /> }],
+        items: [
+          { to: '/dashboard', label: 'Dashboard', icon: <LayoutDashboard className="w-4 h-4" /> },
+          {
+            to: '/notifications',
+            label: 'Notifications',
+            icon: <Bell className="w-4 h-4" />,
+            badgeCount: unreadCount > 0 ? unreadCount : undefined,
+          },
+        ],
       },
       {
         section: 'Assessments',
@@ -224,21 +237,42 @@ export function AppLayout() {
           { to: '/subjects', label: 'Subjects', icon: <BookOpen className="w-4 h-4" /> },
         ],
       },
+      {
+        section: 'Monitoring',
+        items: [
+          { to: '/monitoring/live', label: 'Live Monitor', icon: <Activity className="w-4 h-4" /> },
+          { to: '/monitoring/logs', label: 'Activity Logs', icon: <ShieldAlert className="w-4 h-4" /> },
+        ],
+      },
+      {
+        section: 'Insights',
+        items: [
+          { to: '/analytics', label: 'Exam Analytics', icon: <BarChart3 className="w-4 h-4" /> },
+          ...(user?.role === 'Administrator'
+            ? [{ to: '/results', label: 'All Results', icon: <Award className="w-4 h-4" /> }]
+            : []),
+        ],
+      },
     ];
 
     if (user?.role === 'Administrator') {
       groups.push({
-        section: 'People & Insights',
+        section: 'People',
         items: [
-          { to: '/results', label: 'All Results', icon: <Award className="w-4 h-4" /> },
           { to: '/users', label: 'Users', icon: <Users className="w-4 h-4" /> },
+          { to: '/students', label: 'Students', icon: <GraduationCap className="w-4 h-4" /> },
         ],
       });
     }
 
     groups.push({
       section: 'System',
-      items: [{ to: '/settings', label: 'Settings', icon: <Settings className="w-4 h-4" /> }],
+      items: [
+        ...(user?.role === 'Administrator'
+          ? [{ to: '/audit-logs', label: 'Audit Log', icon: <History className="w-4 h-4" /> }]
+          : []),
+        { to: '/settings', label: 'Settings', icon: <Settings className="w-4 h-4" /> },
+      ],
     });
 
     return groups;
