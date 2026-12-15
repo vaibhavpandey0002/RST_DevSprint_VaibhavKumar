@@ -151,13 +151,19 @@ export function useExamMonitor({
     [attemptId, isInProgress, handleServerResponse, enqueueEvent, onTerminated]
   );
 
-  // Flush queued events whenever connection comes back online
+  // Flush queued events whenever connection comes back online or periodically if transient errors occurred
   useEffect(() => {
     const onOnline = () => {
       flushQueue();
     };
     window.addEventListener('online', onOnline);
-    return () => window.removeEventListener('online', onOnline);
+    const retryTimer = window.setInterval(() => {
+      if (navigator.onLine) flushQueue();
+    }, 15000);
+    return () => {
+      window.removeEventListener('online', onOnline);
+      window.clearInterval(retryTimer);
+    };
   }, [flushQueue]);
 
   // 10-second heartbeat while attempt is active and armed

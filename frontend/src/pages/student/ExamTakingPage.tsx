@@ -310,7 +310,7 @@ export function ExamTakingPage() {
   // Resume fullscreen interstitial (after page refresh)
   if (needsFullscreenGate) {
     return (
-      <div className="min-h-screen flex items-center justify-center p-6 bg-slate-900 text-white">
+      <div className="min-h-screen flex items-center justify-center p-6 bg-slate-900 text-white no-print-exam">
         <div className="max-w-md w-full rounded-2xl border border-slate-700 bg-slate-800 p-8 text-center space-y-5 shadow-2xl">
           <Maximize2 className="w-12 h-12 text-indigo-400 mx-auto" />
           <h1 className="text-xl font-bold">Resume Examination in Fullscreen</h1>

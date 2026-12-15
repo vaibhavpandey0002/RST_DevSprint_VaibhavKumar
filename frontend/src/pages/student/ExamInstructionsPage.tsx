@@ -33,7 +33,7 @@ export function ExamInstructionsPage() {
     if (!infoQ.data) return;
     const exam = infoQ.data;
 
-    if (exam.requireFullscreen && typeof document.documentElement.requestFullscreen !== 'function') {
+    if (exam.requireFullscreen && (!document.fullscreenEnabled || typeof document.documentElement.requestFullscreen !== 'function')) {
       toast.error('Please use desktop Chrome, Edge or Firefox (Fullscreen API is required for this exam).');
       return;
     }
@@ -138,9 +138,10 @@ export function ExamInstructionsPage() {
           <p className="text-xs text-rose-700 dark:text-rose-300 leading-relaxed">
             {exam.enforceProctoring
               ? exam.maxViolations === 1
-                ? 'Strict Proctoring Active: Switching tabs, losing window focus, leaving fullscreen, copy/paste, right-click, or restricted developer shortcuts will END your exam immediately, evaluate saved answers, and block retakes.'
-                : `Proctoring Active: Tab switches, focus loss, fullscreen exits, copy/paste, right-click, and restricted shortcuts are recorded and enforced. Reaching ${exam.maxViolations} violations will terminate your exam with no retake.`
-              : 'Monitoring Notice: Tab switches, fullscreen exits, and copy/paste events are recorded for examiner review.'}
+                ? 'Strict Proctoring Active: Switching tabs, losing window focus, leaving fullscreen, copy/cut/paste, right-click, or restricted shortcuts will END your exam immediately, evaluate saved answers, and block retakes.'
+                : `Proctoring Active: Tab switches, focus loss, fullscreen exits, copy/cut/paste, right-click, and restricted shortcuts are recorded and enforced. Reaching ${exam.maxViolations} violations will terminate your exam with no retake.`
+              : 'Monitoring Notice: Tab switches, fullscreen exits, and copy/cut/paste events are recorded for examiner review.'}{' '}
+            Browser monitoring records and enforces rules on a best-effort basis and cannot guarantee prevention against external devices.
           </p>
           {exam.requireFullscreen && (
             <p className="text-xs text-rose-700 dark:text-rose-300 flex items-center gap-1.5">
