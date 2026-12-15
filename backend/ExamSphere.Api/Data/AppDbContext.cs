@@ -21,6 +21,7 @@ public class AppDbContext : DbContext
     public DbSet<ExamResult> ExamResults => Set<ExamResult>();
     public DbSet<ExamActivityLog> ExamActivityLogs => Set<ExamActivityLog>();
     public DbSet<Notification> Notifications => Set<Notification>();
+    public DbSet<AuditLog> AuditLogs => Set<AuditLog>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

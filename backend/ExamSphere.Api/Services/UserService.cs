@@ -92,6 +92,14 @@ public class UserService : IUserService
         };
 
         _db.Users.Add(user);
+        _db.AuditLogs.Add(new AuditLog
+        {
+            Action = "UserCreated",
+            EntityType = "User",
+            EntityId = user.Id.ToString(),
+            Summary = $"Created {user.Role} account '{user.Email}'.",
+            OccurredAtUtc = now
+        });
         await _db.SaveChangesAsync(ct);
 
         return MapDto(user);
@@ -117,7 +125,18 @@ public class UserService : IUserService
         user.Email = email;
         user.Role = request.Role;
         user.IsActive = request.IsActive;
-        user.UpdatedAtUtc = _timeProvider.GetUtcNow().UtcDateTime;
+        var updateNow = _timeProvider.GetUtcNow().UtcDateTime;
+        user.UpdatedAtUtc = updateNow;
+
+        _db.AuditLogs.Add(new AuditLog
+        {
+            ActorId = currentUserId,
+            Action = "UserUpdated",
+            EntityType = "User",
+            EntityId = user.Id.ToString(),
+            Summary = $"Updated user '{user.Email}' (Role: {user.Role}, Active: {user.IsActive}).",
+            OccurredAtUtc = updateNow
+        });
 
         await _db.SaveChangesAsync(ct);
         return MapDto(user);
@@ -134,7 +153,18 @@ public class UserService : IUserService
             ?? throw new NotFoundException("User not found.");
 
         user.IsActive = isActive;
-        user.UpdatedAtUtc = _timeProvider.GetUtcNow().UtcDateTime;
+        var statusNow = _timeProvider.GetUtcNow().UtcDateTime;
+        user.UpdatedAtUtc = statusNow;
+
+        _db.AuditLogs.Add(new AuditLog
+        {
+            ActorId = currentUserId,
+            Action = isActive ? "UserActivated" : "UserDeactivated",
+            EntityType = "User",
+            EntityId = user.Id.ToString(),
+            Summary = $"{(isActive ? "Activated" : "Deactivated")} user '{user.Email}'.",
+            OccurredAtUtc = statusNow
+        });
 
         await _db.SaveChangesAsync(ct);
         return MapDto(user);

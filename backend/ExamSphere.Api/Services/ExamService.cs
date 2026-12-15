@@ -177,9 +177,87 @@ public class ExamService : IExamService
         };
 
         _db.Examinations.Add(exam);
+        await AddAuditAsync(actorId, "ExamCreated", "Examination", exam.Id.ToString(), $"Created examination '{exam.Title}'.", now, ct);
         await _db.SaveChangesAsync(ct);
 
         return await GetExamByIdAsync(exam.Id, actorId, UserRole.Administrator, ct);
+    }
+
+    public async Task<ExamDetailDto> DuplicateExamAsync(Guid id, Guid actorId, UserRole actorRole, CancellationToken ct = default)
+    {
+        var source = await _db.Examinations
+            .AsNoTracking()
+            .Include(e => e.ExamQuestions)
+            .Include(e => e.ExamAssignments)
+            .FirstOrDefaultAsync(e => e.Id == id, ct)
+            ?? throw new NotFoundException("Examination not found.");
+
+        EnsureOwnership(source, actorId, actorRole);
+
+        var now = _timeProvider.GetUtcNow().UtcDateTime;
+        var windowDuration = source.EndTimeUtc - source.StartTimeUtc;
+        if (windowDuration <= TimeSpan.Zero) windowDuration = TimeSpan.FromDays(7);
+
+        var startUtc = source.EndTimeUtc > now ? source.StartTimeUtc : now.AddMinutes(5);
+        var endUtc = startUtc.Add(windowDuration);
+
+        var copyTitle = source.Title.StartsWith("Copy of ", StringComparison.OrdinalIgnoreCase)
+            ? source.Title
+            : $"Copy of {source.Title}";
+        if (copyTitle.Length > 200) copyTitle = copyTitle[..200];
+
+        var copy = new Examination
+        {
+            Id = Guid.NewGuid(),
+            Title = copyTitle,
+            Description = source.Description,
+            Instructions = source.Instructions,
+            SubjectId = source.SubjectId,
+            CreatedById = actorId,
+            TotalMarks = source.TotalMarks,
+            PassingMarks = source.PassingMarks,
+            StartTimeUtc = startUtc,
+            EndTimeUtc = endUtc,
+            TimingMode = source.TimingMode,
+            DurationMinutes = source.DurationMinutes,
+            NegativeMarkPerWrong = source.NegativeMarkPerWrong,
+            UnansweredMarks = source.UnansweredMarks,
+            EnforceProctoring = source.EnforceProctoring,
+            MaxViolations = source.MaxViolations,
+            RequireFullscreen = source.RequireFullscreen,
+            IsPublished = false,
+            IsResultPublished = false,
+            CreatedAtUtc = now,
+            UpdatedAtUtc = now
+        };
+
+        foreach (var eq in source.ExamQuestions.OrderBy(q => q.DisplayOrder))
+        {
+            copy.ExamQuestions.Add(new ExamQuestion
+            {
+                ExamId = copy.Id,
+                QuestionId = eq.QuestionId,
+                DisplayOrder = eq.DisplayOrder,
+                MarksOverride = eq.MarksOverride
+            });
+        }
+
+        foreach (var ea in source.ExamAssignments)
+        {
+            copy.ExamAssignments.Add(new ExamAssignment
+            {
+                Id = Guid.NewGuid(),
+                ExamId = copy.Id,
+                StudentId = ea.StudentId,
+                AssignedAtUtc = now
+            });
+        }
+
+        _db.Examinations.Add(copy);
+        await AddAuditAsync(actorId, "ExamDuplicated", "Examination", copy.Id.ToString(), $"Duplicated '{source.Title}' into '{copy.Title}'.", now, ct);
+        await _db.SaveChangesAsync(ct);
+
+        return await GetExamByIdAsync(copy.Id, actorId, actorRole, ct);
     }
 
     public async Task<ExamDetailDto> GenerateExamAsync(
@@ -341,6 +419,7 @@ public class ExamService : IExamService
             });
         }
 
+        await AddAuditAsync(actorId, "ExamGenerated", "Examination", exam.Id.ToString(), $"Generated '{exam.Title}' ({selected.Count} questions).", now, ct);
         await _db.SaveChangesAsync(ct);
         await transaction.CommitAsync(ct);
 
@@ -416,6 +495,7 @@ public class ExamService : IExamService
         }
 
         _db.Examinations.Remove(exam);
+        await AddAuditAsync(actorId, "ExamDeleted", "Examination", exam.Id.ToString(), $"Deleted examination '{exam.Title}'.", _timeProvider.GetUtcNow().UtcDateTime, ct);
         await _db.SaveChangesAsync(ct);
     }
 
@@ -605,6 +685,7 @@ public class ExamService : IExamService
             }
         }
 
+        await AddAuditAsync(actorId, "ExamPublished", "Examination", exam.Id.ToString(), $"Published examination '{exam.Title}'.", now, ct);
         await _db.SaveChangesAsync(ct);
 
         return await GetExamByIdAsync(id, actorId, actorRole, ct);
@@ -617,8 +698,10 @@ public class ExamService : IExamService
 
         EnsureOwnership(exam, actorId, actorRole);
 
+        var now = _timeProvider.GetUtcNow().UtcDateTime;
         exam.IsPublished = false;
-        exam.UpdatedAtUtc = _timeProvider.GetUtcNow().UtcDateTime;
+        exam.UpdatedAtUtc = now;
+        await AddAuditAsync(actorId, "ExamUnpublished", "Examination", exam.Id.ToString(), $"Unpublished examination '{exam.Title}'.", now, ct);
         await _db.SaveChangesAsync(ct);
 
         return await GetExamByIdAsync(id, actorId, actorRole, ct);
@@ -660,6 +743,7 @@ public class ExamService : IExamService
             }
         }
 
+        await AddAuditAsync(actorId, "ResultsPublished", "Examination", exam.Id.ToString(), $"Published results for '{exam.Title}'.", now, ct);
         await _db.SaveChangesAsync(ct);
 
         return await GetExamByIdAsync(id, actorId, actorRole, ct);
@@ -946,5 +1030,26 @@ public class ExamService : IExamService
                 })
                 .ToList()
         };
+    }
+
+    private async Task AddAuditAsync(Guid actorId, string action, string entityType, string entityId, string summary, DateTime nowUtc, CancellationToken ct)
+    {
+        var actor = await _db.Users
+            .AsNoTracking()
+            .Where(u => u.Id == actorId)
+            .Select(u => new { u.FullName, u.Email })
+            .FirstOrDefaultAsync(ct);
+
+        _db.AuditLogs.Add(new AuditLog
+        {
+            ActorId = actorId,
+            ActorName = actor?.FullName,
+            ActorEmail = actor?.Email,
+            Action = action,
+            EntityType = entityType,
+            EntityId = entityId,
+            Summary = summary.Length > 500 ? summary[..500] : summary,
+            OccurredAtUtc = nowUtc
+        });
     }
 }

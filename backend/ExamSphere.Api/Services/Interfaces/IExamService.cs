@@ -10,6 +10,7 @@ public interface IExamService
     Task<ExamDetailDto> GetExamByIdAsync(Guid id, Guid actorId, UserRole actorRole, CancellationToken ct = default);
     Task<ExamDetailDto> CreateExamAsync(CreateExamRequest request, Guid actorId, CancellationToken ct = default);
     Task<ExamDetailDto> GenerateExamAsync(GenerateExamRequest request, Guid actorId, UserRole actorRole, CancellationToken ct = default);
+    Task<ExamDetailDto> DuplicateExamAsync(Guid id, Guid actorId, UserRole actorRole, CancellationToken ct = default);
     Task<ExamDetailDto> UpdateExamAsync(Guid id, UpdateExamRequest request, Guid actorId, UserRole actorRole, CancellationToken ct = default);
     Task DeleteExamAsync(Guid id, Guid actorId, UserRole actorRole, CancellationToken ct = default);
     Task<ExamDetailDto> SetExamQuestionsAsync(Guid id, SetExamQuestionsRequest request, Guid actorId, UserRole actorRole, CancellationToken ct = default);

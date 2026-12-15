@@ -12,10 +12,12 @@ namespace ExamSphere.Api.Controllers;
 public class MonitoringController : ControllerBase
 {
     private readonly IProctoringService _proctoringService;
+    private readonly IStaffReportsService _reportsService;
 
-    public MonitoringController(IProctoringService proctoringService)
+    public MonitoringController(IProctoringService proctoringService, IStaffReportsService reportsService)
     {
         _proctoringService = proctoringService;
+        _reportsService = reportsService;
     }
 
     [HttpPost("events")]
@@ -67,5 +69,13 @@ public class MonitoringController : ControllerBase
     {
         var summary = await _proctoringService.GetExamSummaryAsync(examId, User.GetUserId(), User.GetRole(), ct);
         return Ok(summary);
+    }
+
+    [HttpGet("live")]
+    [Authorize(Roles = "Administrator,Examiner")]
+    public async Task<IActionResult> GetLiveAttempts(CancellationToken ct)
+    {
+        var live = await _reportsService.GetLiveAttemptsAsync(User.GetUserId(), User.GetRole(), ct);
+        return Ok(live);
     }
 }

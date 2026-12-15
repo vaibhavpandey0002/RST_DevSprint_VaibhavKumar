@@ -47,6 +47,13 @@ public class ExamsController : ControllerBase
         return CreatedAtAction(nameof(GetExamById), new { id = created.Id }, created);
     }
 
+    [HttpPost("{id:guid}/duplicate")]
+    public async Task<ActionResult<ExamDetailDto>> DuplicateExam(Guid id, CancellationToken ct)
+    {
+        var created = await _examService.DuplicateExamAsync(id, User.GetUserId(), User.GetRole(), ct);
+        return CreatedAtAction(nameof(GetExamById), new { id = created.Id }, created);
+    }
+
     [HttpPut("{id:guid}")]
     public async Task<ActionResult<ExamDetailDto>> UpdateExam(Guid id, [FromBody] UpdateExamRequest request, CancellationToken ct)
     {
