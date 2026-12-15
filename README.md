@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # ExamSphere — Online Examination & Monitoring System
 
 ExamSphere is a full-stack online examination and browser activity monitoring platform built with **ASP.NET Core 8 (.NET 8)**, **PostgreSQL + EF Core 8**, and **React 18 + TypeScript**.
@@ -14,7 +13,7 @@ Online assessments frequently fail under clock skew, double submissions, prematu
 | Auth & Security | JWT Bearer (HS256), BCrypt.Net-Next (work factor 11), ASP.NET Core Rate Limiter, FluentValidation, ProblemDetails |
 | Background Processing | `ExamFinalizationWorker` (`BackgroundService`, 15s sweep + startup catch-up) |
 | Frontend | React 18, Vite, TypeScript, Tailwind CSS, TanStack Query, React Router 6, Recharts, Framer Motion, React Hook Form + Zod |
-| Testing & Docs | xUnit (36 automated tests), Playwright E2E, Dead-UI check script, Swagger/OpenAPI, Postman Collection |
+| Testing & Docs | xUnit (40 automated tests), Playwright E2E, Dead-UI check script, Swagger/OpenAPI, Postman Collection |
 
 ## Installation & Quick Start
 See [HOW-TO-RUN.md](docs/HOW-TO-RUN.md) for full prerequisites, PostgreSQL setup, EF Core migrations (`dotnet ef database update`), and troubleshooting.
@@ -78,7 +77,9 @@ All 9 technical subjects live in JSON seed files under `backend/ExamSphere.Api/D
   - SignalR WebSocket live proctor feed for active exam sessions
   - Question bank import/export (QTI / CSV / JSON) and randomized question pools per student
   - Multi-section exams and descriptive/subjective manual grading workflows
-=======
-# RST_DevSprint_VaibhavKumar
-Online Examination &amp; Monitoring System
->>>>>>> b0f9ce4cd996083661b4b7f3242e7196b3cd6ab2
+
+## Screenshots
+
+![Staff Dashboard (Dark Mode)](docs/screenshots/staff-dashboard-dark.png)
+![Student Dashboard (Dark Mode)](docs/screenshots/student-dashboard-dark.png)
+![Student Dashboard (Light Mode)](docs/screenshots/student-dashboard-light.png)

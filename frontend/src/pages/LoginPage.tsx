@@ -86,7 +86,7 @@ export function LoginPage() {
     try {
       const profile = await registerAccount(data.fullName, data.email, data.password, data.rememberMe);
       toast.success(`Account created! Welcome, ${profile.fullName}`);
-      navigate('/student/exams', { replace: true });
+      navigate('/student/dashboard', { replace: true });
     } catch (err) {
       const msg = getApiErrorMessage(err, 'Unable to create account.');
       setServerError(msg);

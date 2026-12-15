@@ -94,3 +94,28 @@ Errors: RFC 7807 `application/problem+json`
 | `GET` | `/api/dashboard/participation` | Admin, Examiner | Per-exam assigned/started/submitted/terminated counts |
 | `GET` | `/api/dashboard/results-summary` | Admin, Examiner | Per-exam pass/fail & average % |
 | `GET` | `/api/dashboard/activity` | Admin, Examiner | Per-student activity summary |
+
+## Notifications (Authenticated User — Strictly Owner-Scoped)
+| Method | Path | Auth | Description |
+|---|---|---|---|
+| `GET` | `/api/notifications?unread=&page=&pageSize=` | Any authenticated | Paginated notifications (`ExamAssigned`, `ExamPublished`, `ExamStartingSoon`, `ResultPublished`, `AttemptTerminated`) |
+| `GET` | `/api/notifications/unread-count` | Any authenticated | Unread notification count `{ count }` |
+| `PATCH` | `/api/notifications/{id}/read` | Owner only | Marks notification read (`403` for another user's ID) |
+| `PATCH` | `/api/notifications/read-all` | Any authenticated | Marks all unread notifications read for caller |
+
+## Student Insights & Schedule (Student)
+| Method | Path | Auth | Description |
+|---|---|---|---|
+| `GET` | `/api/student/dashboard` | Student | Available/upcoming/in-progress/completed counts, average %, pass rate, next exam, in-progress attempt, 5 recent results, 7-day cadence |
+| `GET` | `/api/student/analytics` | Student | Score trend, subject stats, pass/fail/terminated counts, best/weakest subject, average time used vs allowed, strengths summary |
+| `GET` | `/api/student/subjects` | Student | Active subjects with assigned/available/completed counts and student's best percentage |
+| `GET` | `/api/student/schedule?from=&to=` | Student | Assigned published exam windows in optional UTC range |
+
+## Staff Monitoring Extensions, Reports & Audit Log
+| Method | Path | Auth | Description |
+|---|---|---|---|
+| `GET` | `/api/monitoring/live` | Admin, Owning Examiner | Active `InProgress` attempts with deadline, answered count, violations & last heartbeat |
+| `POST` | `/api/exams/{id}/duplicate` | Admin, Owning Examiner | Clones exam shell, questions & assignments into a new Draft examination |
+| `GET` | `/api/reports/exams/{id}/analytics` | Admin, Owning Examiner | Score distribution histogram, average/median/high/low/pass rate, per-question difficulty % |
+| `GET` | `/api/reports/exams/{id}/export?format=csv` | Admin, Owning Examiner | Downloads CSV export of evaluated exam results |
+| `GET` | `/api/audit-logs?action=&page=&pageSize=` | Administrator | Paginated system audit trail of user, exam, and publish lifecycle events |

@@ -12,9 +12,11 @@ async function loginAs(page: import('@playwright/test').Page, email: string, pas
 test.describe('ExamSphere E2E Flows', () => {
   let e2eStudentEmail = '';
   const e2eStudentPassword = 'E2eStudent@123';
+  let normalExamId = '';
   let normalExamTitle = '';
   let strictExamTitle = '';
   let lenientExamTitle = '';
+  let examinerAuthToken = '';
 
   test.beforeAll(async ({ request }) => {
     const suffix = Date.now();
@@ -47,6 +49,7 @@ test.describe('ExamSphere E2E Flows', () => {
     expect(examinerRes.ok()).toBeTruthy();
     const examinerToken = (await examinerRes.json()).accessToken as string;
 
+    examinerAuthToken = examinerToken;
     const subjectsRes = await request.get(`${API_BASE}/subjects`, {
       headers: { Authorization: `Bearer ${examinerToken}` },
     });
@@ -87,6 +90,7 @@ test.describe('ExamSphere E2E Flows', () => {
       });
       expect(createExam.ok()).toBeTruthy();
       const examId = (await createExam.json()).id as string;
+      if (cfg.title === normalExamTitle) normalExamId = examId;
 
       await request.put(`${API_BASE}/exams/${examId}/questions`, {
         headers: { Authorization: `Bearer ${examinerToken}` },
@@ -103,11 +107,26 @@ test.describe('ExamSphere E2E Flows', () => {
   });
 
   test('Admin flow: dashboard, users, subjects, results, theme & logout', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
     await loginAs(page, 'admin@examsphere.com', 'Admin@123');
     await expect(page).toHaveURL(/\/dashboard/);
     await expect(page.getByText('Platform Overview')).toBeVisible();
+    await page.screenshot({ path: '../docs/screenshots/staff-dashboard-dark.png', fullPage: true });
 
-    await page.getByRole('link', { name: 'Users' }).click();
+    await page.getByRole('link', { name: 'Live Monitor' }).click();
+    await expect(page).toHaveURL(/\/monitoring\/live/);
+
+    await page.getByRole('link', { name: 'Exam Analytics' }).click();
+    await expect(page).toHaveURL(/\/analytics/);
+
+    await page.getByRole('link', { name: 'Students', exact: true }).click();
+    await expect(page).toHaveURL(/\/students/);
+
+    await page.getByRole('link', { name: 'Audit Log' }).click();
+    await expect(page).toHaveURL(/\/audit-logs/);
+
+    await page.getByRole('link', { name: 'Users', exact: true }).click();
     await expect(page).toHaveURL(/\/users/);
     await expect(page.getByText('User Management')).toBeVisible();
 
@@ -123,6 +142,7 @@ test.describe('ExamSphere E2E Flows', () => {
     await expect(page.locator('html')).toHaveClass(/dark/);
     await page.getByRole('button', { name: 'Light', exact: true }).click();
     await expect(page.locator('html')).not.toHaveClass(/dark/);
+    expect(errors).toEqual([]);
   });
 
   test('Examiner flow: question bank, exam detail tabs & ownership isolation', async ({ page }) => {
@@ -132,7 +152,7 @@ test.describe('ExamSphere E2E Flows', () => {
     await page.getByRole('link', { name: 'Question Bank' }).click();
     await expect(page).toHaveURL(/\/questions/);
 
-    await page.getByRole('link', { name: 'Examinations' }).click();
+    await page.getByRole('link', { name: 'Exams', exact: true }).click();
     await expect(page).toHaveURL(/\/exams/);
     await page.getByRole('tab', { name: 'Completed' }).click();
     await page.getByPlaceholder('Search exams by title or subject...').fill('C# Fundamentals Midterm');
@@ -147,15 +167,28 @@ test.describe('ExamSphere E2E Flows', () => {
     await expect(page.getByText('Per-Student Monitoring Summary')).toBeVisible();
   });
 
-  test('Student flow: route guard, taking exam, autosave, submit & results pending', async ({ page }) => {
+  test('Student flow: dashboard, system check, exams, submit & performance analytics', async ({ page, request }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
     await loginAs(page, e2eStudentEmail, e2eStudentPassword);
-    await expect(page).toHaveURL(/\/student\/exams/);
+    await expect(page).toHaveURL(/\/student\/dashboard/);
+    await expect(page.getByText(/Welcome back/)).toBeVisible();
+    await page.screenshot({ path: '../docs/screenshots/student-dashboard-dark.png', fullPage: true });
 
     await page.goto('/users');
     await expect(page).toHaveURL(/\/forbidden/);
 
+    await page.goto('/student/system-check');
+    await expect(page.getByText('Fullscreen API Support')).toBeVisible();
+
+    await page.goto('/student/subjects');
+    await expect(page.getByRole('heading', { name: 'Subjects' })).toBeVisible();
+
+    await page.goto('/student/schedule');
+    await expect(page.getByRole('heading', { name: 'Exam Schedule' })).toBeVisible();
+
     await page.goto('/student/exams');
-    const demoCard = page.locator('div.rounded-2xl', { hasText: normalExamTitle });
+    const demoCard = page.locator('article', { hasText: normalExamTitle });
     await expect(demoCard).toBeVisible();
     await demoCard.getByRole('button', { name: /Start Exam/i }).click();
     await expect(page).toHaveURL(/\/instructions/);
@@ -180,14 +213,30 @@ test.describe('ExamSphere E2E Flows', () => {
     await page.getByRole('button', { name: 'Confirm Submit' }).click();
     await expect(page).toHaveURL(/\/student\/results\//);
     await expect(page.getByText('Results Not Published Yet')).toBeVisible();
+
+    // Publish results & verify Performance Analytics reflects the submitted attempt
+    const pubRes = await request.patch(`${API_BASE}/exams/${normalExamId}/publish-results`, {
+      headers: { Authorization: `Bearer ${examinerAuthToken}` },
+    });
+    expect(pubRes.ok()).toBeTruthy();
+
+    await page.goto('/student/performance');
+    await expect(page.getByText('Score Trend Over Time (%)')).toBeVisible();
+
+    // Toggle light theme on dashboard for light screenshot verification
+    await page.getByRole('button', { name: /Theme:/i }).click();
+    await page.goto('/student/dashboard');
+    await page.screenshot({ path: '../docs/screenshots/student-dashboard-light.png', fullPage: true });
+    expect(errors).toEqual([]);
   });
 
   test('Student proctoring: strict termination, blocked retake, and 3-warning lenient flow', async ({ page }) => {
     await loginAs(page, e2eStudentEmail, e2eStudentPassword);
-    await expect(page).toHaveURL(/\/student\/exams/);
+    await expect(page).toHaveURL(/\/student\/dashboard/);
+    await page.goto('/student/exams');
 
     // Part 1: Strict exam terminates immediately on restricted shortcut / contextmenu & blocks retake
-    const strictCard = page.locator('div.rounded-2xl', { hasText: strictExamTitle });
+    const strictCard = page.locator('article', { hasText: strictExamTitle });
     await expect(strictCard).toBeVisible();
     await strictCard.getByRole('button', { name: /Start Exam/i }).click();
     await expect(page).toHaveURL(/\/instructions/);
@@ -202,11 +251,11 @@ test.describe('ExamSphere E2E Flows', () => {
 
     await page.getByRole('button', { name: 'Back to Dashboard' }).click();
     await expect(page).toHaveURL(/\/student\/exams/);
-    const terminatedCard = page.locator('div.rounded-2xl', { hasText: strictExamTitle });
+    const terminatedCard = page.locator('article', { hasText: strictExamTitle });
     await expect(terminatedCard.getByRole('button', { name: 'Retake Blocked' })).toBeDisabled();
 
-    // Part 2: Lenient exam warns on violation 1 (copy), violation 2 (paste), and terminates on violation 3 (shortcut F12)
-    const lenientCard = page.locator('div.rounded-2xl', { hasText: lenientExamTitle });
+    // Part 2: Lenient exam warns on violation 1 (copy), violation 2 (blur), and terminates on violation 3 (shortcut F12)
+    const lenientCard = page.locator('article', { hasText: lenientExamTitle });
     await expect(lenientCard).toBeVisible();
     await lenientCard.getByRole('button', { name: /Start Exam/i }).click();
     await expect(page).toHaveURL(/\/instructions/);
@@ -234,7 +283,7 @@ test.describe('ExamSphere E2E Flows', () => {
 
     await page.getByRole('button', { name: 'Back to Dashboard' }).click();
     await expect(page).toHaveURL(/\/student\/exams/);
-    const lenientTerminatedCard = page.locator('div.rounded-2xl', { hasText: lenientExamTitle });
+    const lenientTerminatedCard = page.locator('article', { hasText: lenientExamTitle });
     await expect(lenientTerminatedCard.getByRole('button', { name: 'Retake Blocked' })).toBeDisabled();
   });
 
@@ -248,11 +297,11 @@ test.describe('ExamSphere E2E Flows', () => {
     await page.getByLabel('Confirm Password').fill('MyCustomPass@1');
     await page.getByRole('button', { name: /Create Account & Sign In/i }).click();
 
-    await expect(page).toHaveURL(/\/student\/exams/);
+    await expect(page).toHaveURL(/\/student\/dashboard/);
     // Reload & navigate to /login -> remembered session redirects automatically without filling credentials
     await page.reload();
-    await expect(page).toHaveURL(/\/student\/exams/);
+    await expect(page).toHaveURL(/\/student\/dashboard/);
     await page.goto('/login');
-    await expect(page).toHaveURL(/\/student\/exams/);
+    await expect(page).toHaveURL(/\/student\/dashboard/);
   });
 });
